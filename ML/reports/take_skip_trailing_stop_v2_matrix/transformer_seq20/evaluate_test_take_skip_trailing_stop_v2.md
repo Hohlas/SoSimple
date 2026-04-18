@@ -6,8 +6,8 @@
 ## Summary
 
 - row_count: **9378**
-- val_score: **-0.0221**
-- bce: **0.0221**
+- val_score: **-0.0497**
+- bce: **0.0497**
 
 ## Artifacts
 
