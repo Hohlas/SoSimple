@@ -1341,12 +1341,17 @@
     "ready_for_locked_test"
   ],
   "allowed_max_verdict": "research_only",
-  "canonical_current_artifact": "ML/reports/fractal0_entry_exit_grid_m5_winner.json",
+  "canonical_current_artifact": "ML/reports/fractal0_entry_exit_grid_m5_full.json",
   "post_review_artifacts": [
     {
       "path": "ML/reports/fractal0_entry_exit_grid_m5_winner.json",
       "scope": "previous_winner_only",
       "purpose": "post_review_m5_execution_ordering_and_ml_exit_ambiguity_semantics"
+    },
+    {
+      "path": "ML/reports/fractal0_entry_exit_grid_m5_full.json",
+      "scope": "full_grid",
+      "purpose": "canonical_full_m5_execution_ordering_rerun"
     }
   ],
   "superseded_fields": [
@@ -1355,10 +1360,12 @@
         "lifecycle_status",
         "reasons",
         "ambiguous_same_bar_rate",
-        "val_eval_winner_metrics.ambiguous_same_bar_rate"
+        "selected_winner",
+        "val_select_winner_metrics",
+        "val_eval_winner_metrics"
       ],
-      "reason": "Primary H1 artifact counted hypothetical fixed TP ambiguity for ML-exit winner; M5 winner-only artifact is current for winner ambiguity status.",
-      "replacement_artifact": "ML/reports/fractal0_entry_exit_grid_m5_winner.json"
+      "reason": "Primary H1 artifact is superseded by full M5 execution-ordering rerun for current winner and verdict interpretation.",
+      "replacement_artifact": "ML/reports/fractal0_entry_exit_grid_m5_full.json"
     }
   ],
   "known_artifact_limitations": [
@@ -1366,7 +1373,8 @@
     "effective_profit_years in old full-grid summary/progress artifacts was produced by the old profitable-year count semantics; rerun with current runner for corrected all-config values."
   ],
   "yearly_artifact_semantics": {
-    "fractal0_entry_exit_grid_yearly.csv": "all_configs_all_splits_global_diagnostic_from_old_trades_without_per_trade_spread",
-    "fractal0_entry_exit_grid_m5_winner_yearly.csv": "current_previous_winner_val_eval_canonical_spread"
+    "fractal0_entry_exit_grid_yearly.csv": "old_all_configs_all_splits_global_diagnostic_from_old_trades_without_per_trade_spread",
+    "fractal0_entry_exit_grid_m5_winner_winner_yearly.csv": "previous_ml_exit_winner_val_eval_canonical_spread",
+    "fractal0_entry_exit_grid_m5_full_winner_yearly.csv": "current_full_m5_winner_val_eval_canonical_spread"
   }
 }
