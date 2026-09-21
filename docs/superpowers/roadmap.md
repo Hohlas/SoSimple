@@ -16,14 +16,16 @@
 
 ### OCO-straddle kill-test (idea-02)
 
-Status: план исполняется (`docs/superpowers/plans/2026-09-03-oco-straddle.md`).
-Предрегистрированный четырёхступенчатый поиск прибыльной амплитудной OCO-системы
-(A-потолок → B-каноны → C-калибровка входа → D-адаптивный выход)
-на окнах замороженного movement-фильтра (simple_combined/H3/top5%/extra_trees_small),
-RESEARCH_ONLY / DIAGNOSTIC_ONLY, без `locked_test`.
-Бюджет: ~20–25 оценок (Stage C — одна калиброванная логистическая модель входа, не грид).
+Status: Stage A/B/C/D исполнены (`docs/superpowers/plans/2026-09-03-oco-straddle.md`,
+отчёт `docs/reports/2026-09-03-oco-straddle.md`). Итог: Stage A ROOM; Stage B лучший
+канон PF_net 1.230 / BS_p05 0.831 (BELOW_BAR); Stage C ΔAUC +0.0017 (DIAGNOSTIC_ONLY);
+Stage D двухрежимный трейлинг хуже timeout_only (DIAGNOSTIC_ONLY). CANDIDATE нет,
+`locked_test` не открывался.
 
-Next action: исполнение плана по задачам; вердикты — по разделу exit_decisions плана.
+Next action (направление, не следующий запуск): издержки — узкое место (PF_gross 1.463 →
+net 1.230; stress 0.8 → 1.092); вход Stage C не добавляет над hour+ATR; варианты — другой
+инструмент/геометрия входа (новый план) или идея 3 роэдмэпа (детектор смены режима) по
+решению пользователя. Проверочный цикл с frozen OCO-правилом не открывается без CANDIDATE.
 
 ---
 

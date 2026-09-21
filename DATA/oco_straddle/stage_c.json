@@ -1,0 +1,17 @@
+{
+  "status": "OK",
+  "target_rate_train": 0.07495640752734437,
+  "target_rate_in_gate": true,
+  "auc_meta_oos_val_select": 0.8231388057726696,
+  "auc_hour_atr_oos_val_select": 0.8214881007934554,
+  "delta_auc_vs_hour_atr": 0.001650704979214268,
+  "cutoff": 0.22770627512548194,
+  "n_fit": 44159,
+  "n_val_eval_selected": 700,
+  "downstream_pf": 0.8427339001612582,
+  "frozen_pf": 1.2299326208383001,
+  "gate_c1_delta_auc": false,
+  "gate_c2_n_val_eval": true,
+  "verdict": "DIAGNOSTIC_ONLY",
+  "allowed_max_verdict": "RESEARCH_ONLY"
+}

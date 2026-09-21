@@ -912,3 +912,8 @@
 
 - Ingested closed stage `docs/reports/2026-08-27-pair-spread.md` (Pair-Spread Kill-Test idea-01, FAIL): created `wiki/research/pair-spread-kill-test.md`; added row to `wiki/index.md`. Decision `close` — тема парного стат. арбитража данного класса (лог-спред, OLS-β, z-score mean-reversion) закрыта; все 7 кандидатов убиты на Stage 1 по M5 и H1, Stage 2 пропущена.
 - Key synthesis: EG-тест (autolag=bic, maxlag=20) не отвергает H₀ коинтеграции для 6/7 пар; AUDCAD (p=0.002) неоперационален по half-life (65 суток) и эпизодам/год (0.38); β нестабильна между половинами train (drift 7–332%); класс инструментов не обладает mean-reversion свойством для торговли лог-спредом.
+
+# 2026-09-03
+
+- Ingested stage `docs/reports/2026-09-03-oco-straddle.md` (OCO-стрэддл idea-02, BELOW_BAR/DIAGNOSTIC_ONLY): created `wiki/research/oco-straddle.md`; added row to `wiki/index.md`. Итог: Stage A ROOM (median already 0.408 < 0.5), Stage B лучший канон PF_net 1.230 при BS_p05 0.831 (N=146, stress 0.8 → 1.092), Stage C ΔAUC +0.0017 над hour+ATR, Stage D two_regime хуже timeout_only (1.020 vs 1.214). CANDIDATE нет, `locked_test=not_opened`, ACTIVE остаётся.
+- Key synthesis: потолок не убит, но canonical-издержки съедают конверсию (PF_gross 1.463 → net 1.230); входной meta-learner не добавляет к hour+ATR; адаптивный выход не бьёт timeout_only. Издержки — узкое место.

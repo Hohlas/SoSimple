@@ -15,6 +15,14 @@
 ```
 ---
 
+## [2026-09-03] — OCO-стрэддл Stage A/B/C/D (idea-02) (BELOW_BAR / DIAGNOSTIC_ONLY)
+- **report**: `docs/reports/2026-09-03-oco-straddle.md`
+- **topics**: `oco-straddle`, `amplitude`, `frozen-movement-filter`, `pessimistic-fill`, `stationary-bootstrap`, `meta-learner-entry`, `hazard-exit`
+- **summary**: Предрегистрированный четырёхступенчатый поиск прибыльной амплитудной OCO-системы на окнах замороженного movement-фильтра (simple_combined/H3/top5%/extra_trees_small). Stage A — ROOM (медиана already-доли 0.408 < 0.5, oracle-payoff положителен). Stage B — лучший канон (d=0.8, placement close, семья quiet) PF_net 1.230 при BS_p05 0.831, N=146; PF_gross 1.463 → издержки съедают канон, stress 0.8 → 1.092; BELOW_BAR. Stage C — ΔAUC +0.0017 над hour+ATR, downstream PF 0.843; DIAGNOSTIC_ONLY. Stage D — двухрежимный трейлинг PF 1.020 против timeout_only 1.214; DIAGNOSTIC_ONLY. CANDIDATE нет ни на одной стадии; `locked_test` не открывался.
+- **artifacts**: `DATA/oco_straddle/{data_check,stage_a,canonical,stage_b,stage_c,stage_d}.json`, `statistics/oco_straddle/{frozen_loader,check_data,stage_a,stage_b,stage_c,stage_d,run_oco_straddle}.py`, `tests/test_oco_straddle_*.py` (74 теста PASS)
+- **decision**: вердикт семейства — BELOW_BAR/DIAGNOSTIC_ONLY. ACTIVE-трек остаётся с указанием направления (издержки — узкое место; вход Stage C не добавляет; другой инструмент/идея 3). Проверочный цикл с frozen OCO-правилом не открывается — CANDIDATE нет.
+- **notes**: `locked_test=not_opened`; allowed_max_verdict=RESEARCH_ONLY. Раскрытия: Q1 (val_eval 2023-2025 vs протокол 2022-12…2026-06), U8 (Stage A cost 0.6 vs 2×спред 0.8), corridor-размещение в Stage A не пробивается (median −0.6), двойной ATR-источник, 141 бар scores вне H1-среза.
+
 ## [2026-08-27] — Pair-Spread Kill-Test (idea-01) (FAIL)
 - **report**: `docs/reports/2026-08-27-pair-spread.md`
 - **topics**: `pair-spread`, `statistical-arbitrage`, `kill-test`, `cointegration`, `engle-granger`, `z-score`, `stationary-bootstrap`
