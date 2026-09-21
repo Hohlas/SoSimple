@@ -1,0 +1,87 @@
+{
+  "coverage": {
+    "train": {
+      "total_n": 44159,
+      "selected_n": 2208
+    },
+    "val_select": {
+      "total_n": 6648,
+      "selected_n": 333
+    },
+    "val_eval": {
+      "total_n": 6646,
+      "selected_n": 333
+    },
+    "low_n_disclosure": {
+      "total_n": 1162,
+      "selected_n": 59
+    }
+  },
+  "daily_top5_sample": {
+    "dates": 5215,
+    "avg_k": 0.7904122722914669
+  },
+  "ohlc_path": "/home/hohla/git/SoSimple/MT/MQL4/Files/XAUUSD_H1_OHLC.csv",
+  "ohlc_rows": 128594,
+  "quiet_stats": {
+    "1.15": {
+      "share_pre_oos": 0.1698407684732725,
+      "N_val_eval_est": 1129
+    },
+    "1.2": {
+      "share_pre_oos": 0.13011649727801416,
+      "N_val_eval_est": 865
+    },
+    "1.25": {
+      "share_pre_oos": 0.09470281117036101,
+      "N_val_eval_est": 629
+    },
+    "1.3": {
+      "share_pre_oos": 0.07521227773545643,
+      "N_val_eval_est": 500
+    }
+  },
+  "quiet_recommended_x": 1.25,
+  "quiet_status": "OK",
+  "entry_match_rate": 1.0,
+  "duplicate_time_keys": {
+    "ohlc": 0,
+    "scores": 3557
+  },
+  "warnings": [
+    "overall_missing_ohlc_bars=141"
+  ],
+  "param_stats": {
+    "n_triggered": 7335,
+    "n_clean": 6111,
+    "d_star": 0.3,
+    "exits": {
+      "SL_atr": 3.7891049876399605,
+      "TP_atr": 1.4580095887171445,
+      "n_winners": 5870,
+      "status": "OK"
+    },
+    "hazard": {
+      "bars": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "hazard": [
+        0.46048109965635736,
+        0.4693176239567992,
+        0.46588119783996074,
+        0.47308132875143183
+      ],
+      "timeout_bars": 6
+    },
+    "skipped": {
+      "missing_time": 0,
+      "missing_atr": 0,
+      "missing_close": 0,
+      "no_trigger_in_TTL": 693
+    }
+  },
+  "param_stats_status": "OK"
+}

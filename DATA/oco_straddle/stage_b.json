@@ -1,0 +1,753 @@
+{
+  "status": "READY",
+  "canonicals": [
+    {
+      "d": 0.3,
+      "sl_atr": 3.7891049876399605,
+      "tp_atr": 1.4580095887171445,
+      "timeout_bars": 6,
+      "placement": "close",
+      "source": "isotonic_task2"
+    },
+    {
+      "d": 0.8,
+      "sl_atr": 3.7891049876399605,
+      "tp_atr": 1.4580095887171445,
+      "timeout_bars": 6,
+      "placement": "close",
+      "source": "isotonic_task2"
+    }
+  ],
+  "n_families": [
+    "global",
+    "daily",
+    "quiet"
+  ],
+  "runs": [
+    {
+      "n_trades": 172,
+      "n_months": 7,
+      "pf_gross": 0.6675733613623854,
+      "pf_net": 0.6268460084527997,
+      "bs_p05_net": 0.4388623756543015,
+      "yearly_pf": {
+        "2025": 0.6268460084527997
+      },
+      "yearly": [
+        {
+          "year": 2025,
+          "n_trades": 172,
+          "gross_profit": 1304.3645899856083,
+          "gross_loss": 2080.8373546241132,
+          "net": -776.4727646385061,
+          "pf": 0.6268460084527997
+        }
+      ],
+      "effective_profit_years": 1.0,
+      "ambiguous_same_bar_rate": 0.29651162790697677,
+      "skipped": {
+        "missing_atr": 0,
+        "missing_close": 0,
+        "no_trigger": 0,
+        "incomplete_horizon": 0,
+        "overlap": 161,
+        "missing_corridor": 0
+      },
+      "spread": 0.4,
+      "mean_pnl_net": -4.5143765385959655,
+      "d": 0.3,
+      "sl_atr": 3.7891049876399605,
+      "tp_atr": 1.4580095887171445,
+      "timeout_bars": 6,
+      "placement": "close",
+      "family": "global"
+    },
+    {
+      "n_trades": 452,
+      "n_months": 30,
+      "pf_gross": 0.5600897019298381,
+      "pf_net": 0.5043418454664346,
+      "bs_p05_net": 0.40384610194717,
+      "yearly_pf": {
+        "2023": 0.2734360782590832,
+        "2024": 0.42531632858568524,
+        "2025": 0.609181332159564
+      },
+      "yearly": [
+        {
+          "year": 2023,
+          "n_trades": 80,
+          "gross_profit": 120.92938191473547,
+          "gross_loss": 442.25832481459804,
+          "net": -321.32894289986257,
+          "pf": 0.2734360782590832
+        },
+        {
+          "year": 2024,
+          "n_trades": 187,
+          "gross_profit": 538.1278070431952,
+          "gross_loss": 1265.2413530245703,
+          "net": -727.1135459813759,
+          "pf": 0.42531632858568524
+        },
+        {
+          "year": 2025,
+          "n_trades": 185,
+          "gross_profit": 1174.361104099939,
+          "gross_loss": 1927.7693555329374,
+          "net": -753.4082514329994,
+          "pf": 0.609181332159564
+        }
+      ],
+      "effective_profit_years": 1.9968893358588635,
+      "ambiguous_same_bar_rate": 0.4247787610619469,
+      "skipped": {
+        "missing_atr": 0,
+        "missing_close": 0,
+        "no_trigger": 0,
+        "incomplete_horizon": 0,
+        "overlap": 0,
+        "missing_corridor": 0
+      },
+      "spread": 0.4,
+      "mean_pnl_net": -3.986395443173093,
+      "d": 0.3,
+      "sl_atr": 3.7891049876399605,
+      "tp_atr": 1.4580095887171445,
+      "timeout_bars": 6,
+      "placement": "close",
+      "family": "daily"
+    },
+    {
+      "n_trades": 170,
+      "n_months": 15,
+      "pf_gross": 0.8787852704902184,
+      "pf_net": 0.7457713521133412,
+      "bs_p05_net": 0.5682187355329259,
+      "yearly_pf": {
+        "2023": 0.3625841594290626,
+        "2024": 0.8385060233849384,
+        "2025": 0.8388157610248332
+      },
+      "yearly": [
+        {
+          "year": 2023,
+          "n_trades": 38,
+          "gross_profit": 51.084675166083336,
+          "gross_loss": 140.89053213610603,
+          "net": -89.80585697002266,
+          "pf": 0.3625841594290626
+        },
+        {
+          "year": 2024,
+          "n_trades": 91,
+          "gross_profit": 245.4235565110857,
+          "gross_loss": 292.6914651374156,
+          "net": -47.26790862632978,
+          "pf": 0.8385060233849384
+        },
+        {
+          "year": 2025,
+          "n_trades": 41,
+          "gross_profit": 242.01176810784136,
+          "gross_loss": 288.5160000000007,
+          "net": -46.50423189215927,
+          "pf": 0.8388157610248332
+        }
+      ],
+      "effective_profit_years": 2.388591259545955,
+      "ambiguous_same_bar_rate": 0.18235294117647058,
+      "skipped": {
+        "missing_atr": 0,
+        "missing_close": 0,
+        "no_trigger": 0,
+        "incomplete_horizon": 0,
+        "overlap": 179,
+        "missing_corridor": 0
+      },
+      "spread": 0.4,
+      "mean_pnl_net": -1.0798705734618341,
+      "d": 0.3,
+      "sl_atr": 3.7891049876399605,
+      "tp_atr": 1.4580095887171445,
+      "timeout_bars": 6,
+      "placement": "close",
+      "family": "quiet"
+    },
+    {
+      "n_trades": 88,
+      "n_months": 7,
+      "pf_gross": 1.0982972492496115,
+      "pf_net": 1.033537952165848,
+      "bs_p05_net": 0.6576779743246909,
+      "yearly_pf": {
+        "2025": 1.033537952165848
+      },
+      "yearly": [
+        {
+          "year": 2025,
+          "n_trades": 88,
+          "gross_profit": 879.2289287941068,
+          "gross_loss": 850.6982515268293,
+          "net": 28.530677267277596,
+          "pf": 1.033537952165848
+        }
+      ],
+      "effective_profit_years": 1.0,
+      "ambiguous_same_bar_rate": 0.0,
+      "skipped": {
+        "missing_atr": 0,
+        "missing_close": 0,
+        "no_trigger": 145,
+        "incomplete_horizon": 0,
+        "overlap": 100,
+        "missing_corridor": 0
+      },
+      "spread": 0.4,
+      "mean_pnl_net": 0.32421224167360907,
+      "d": 0.3,
+      "sl_atr": 3.7891049876399605,
+      "tp_atr": 1.4580095887171445,
+      "timeout_bars": 6,
+      "placement": "corridor",
+      "family": "global"
+    },
+    {
+      "n_trades": 295,
+      "n_months": 30,
+      "pf_gross": 0.9109433731031555,
+      "pf_net": 0.8001679521043998,
+      "bs_p05_net": 0.6211645443349572,
+      "yearly_pf": {
+        "2023": 0.7608904731763113,
+        "2024": 0.7627511373160696,
+        "2025": 0.8324658352169855
+      },
+      "yearly": [
+        {
+          "year": 2023,
+          "n_trades": 60,
+          "gross_profit": 128.1210605422154,
+          "gross_loss": 168.38305256652563,
+          "net": -40.2619920243103,
+          "pf": 0.7608904731763113
+        },
+        {
+          "year": 2024,
+          "n_trades": 123,
+          "gross_profit": 410.5553725625134,
+          "gross_loss": 538.2559952741009,
+          "net": -127.70062271158733,
+          "pf": 0.7627511373160696
+        },
+        {
+          "year": 2025,
+          "n_trades": 112,
+          "gross_profit": 689.5610947262102,
+          "gross_loss": 828.3356091682409,
+          "net": -138.77451444203075,
+          "pf": 0.8324658352169855
+        }
+      ],
+      "effective_profit_years": 2.28409819502991,
+      "ambiguous_same_bar_rate": 0.013559322033898305,
+      "skipped": {
+        "missing_atr": 0,
+        "missing_close": 0,
+        "no_trigger": 157,
+        "incomplete_horizon": 0,
+        "overlap": 0,
+        "missing_corridor": 0
+      },
+      "spread": 0.4,
+      "mean_pnl_net": -1.039786878569249,
+      "d": 0.3,
+      "sl_atr": 3.7891049876399605,
+      "tp_atr": 1.4580095887171445,
+      "timeout_bars": 6,
+      "placement": "corridor",
+      "family": "daily"
+    },
+    {
+      "n_trades": 70,
+      "n_months": 15,
+      "pf_gross": 1.1105344596717954,
+      "pf_net": 0.9244558778241392,
+      "bs_p05_net": 0.598054692102024,
+      "yearly_pf": {
+        "2023": 1.0831139330692177,
+        "2024": 0.6722968243752079,
+        "2025": 1.222664852249846
+      },
+      "yearly": [
+        {
+          "year": 2023,
+          "n_trades": 18,
+          "gross_profit": 45.04919029088696,
+          "gross_loss": 41.59229136978338,
+          "net": 3.4568989211035897,
+          "pf": 1.0831139330692177
+        },
+        {
+          "year": 2024,
+          "n_trades": 35,
+          "gross_profit": 79.54492232279291,
+          "gross_loss": 118.31815864475809,
+          "net": -38.773236321965214,
+          "pf": 0.6722968243752079
+        },
+        {
+          "year": 2025,
+          "n_trades": 17,
+          "gross_profit": 95.26840339260026,
+          "gross_loss": 77.91865711792997,
+          "net": 17.349746274670274,
+          "pf": 1.222664852249846
+        }
+      ],
+      "effective_profit_years": 2.7728918101516866,
+      "ambiguous_same_bar_rate": 0.0,
+      "skipped": {
+        "missing_atr": 0,
+        "missing_close": 0,
+        "no_trigger": 172,
+        "incomplete_horizon": 0,
+        "overlap": 107,
+        "missing_corridor": 0
+      },
+      "spread": 0.4,
+      "mean_pnl_net": -0.25666558751701923,
+      "d": 0.3,
+      "sl_atr": 3.7891049876399605,
+      "tp_atr": 1.4580095887171445,
+      "timeout_bars": 6,
+      "placement": "corridor",
+      "family": "quiet"
+    },
+    {
+      "n_trades": 160,
+      "n_months": 7,
+      "pf_gross": 0.9641533697833247,
+      "pf_net": 0.9046661483196616,
+      "bs_p05_net": 0.6965883204331484,
+      "yearly_pf": {
+        "2025": 0.9046661483196616
+      },
+      "yearly": [
+        {
+          "year": 2025,
+          "n_trades": 160,
+          "gross_profit": 1437.7511492701083,
+          "gross_loss": 1589.2615767049597,
+          "net": -151.51042743485274,
+          "pf": 0.9046661483196616
+        }
+      ],
+      "effective_profit_years": 1.0,
+      "ambiguous_same_bar_rate": 0.05,
+      "skipped": {
+        "missing_atr": 0,
+        "missing_close": 0,
+        "no_trigger": 4,
+        "incomplete_horizon": 0,
+        "overlap": 169,
+        "missing_corridor": 0
+      },
+      "spread": 0.4,
+      "mean_pnl_net": -0.9469401714678296,
+      "d": 0.8,
+      "sl_atr": 3.7891049876399605,
+      "tp_atr": 1.4580095887171445,
+      "timeout_bars": 6,
+      "placement": "close",
+      "family": "global"
+    },
+    {
+      "n_trades": 448,
+      "n_months": 30,
+      "pf_gross": 1.0769306144174096,
+      "pf_net": 0.9574659072496579,
+      "bs_p05_net": 0.7809168961529342,
+      "yearly_pf": {
+        "2023": 0.5563995033438264,
+        "2024": 0.7718006673879482,
+        "2025": 1.2123463879443828
+      },
+      "yearly": [
+        {
+          "year": 2023,
+          "n_trades": 80,
+          "gross_profit": 167.2321470126648,
+          "gross_loss": 300.56128017304127,
+          "net": -133.3291331603764,
+          "pf": 0.5563995033438264
+        },
+        {
+          "year": 2024,
+          "n_trades": 185,
+          "gross_profit": 692.2489433061761,
+          "gross_loss": 896.9271115675454,
+          "net": -204.6781682613692,
+          "pf": 0.7718006673879482
+        },
+        {
+          "year": 2025,
+          "n_trades": 183,
+          "gross_profit": 1365.47208049364,
+          "gross_loss": 1126.3052326232378,
+          "net": 239.16684787040106,
+          "pf": 1.2123463879443828
+        }
+      ],
+      "effective_profit_years": 2.087295682203512,
+      "ambiguous_same_bar_rate": 0.10714285714285714,
+      "skipped": {
+        "missing_atr": 0,
+        "missing_close": 0,
+        "no_trigger": 4,
+        "incomplete_horizon": 0,
+        "overlap": 0,
+        "missing_corridor": 0
+      },
+      "spread": 0.4,
+      "mean_pnl_net": -0.22062601239139404,
+      "d": 0.8,
+      "sl_atr": 3.7891049876399605,
+      "tp_atr": 1.4580095887171445,
+      "timeout_bars": 6,
+      "placement": "close",
+      "family": "daily"
+    },
+    {
+      "n_trades": 146,
+      "n_months": 15,
+      "pf_gross": 1.4628604328978196,
+      "pf_net": 1.2299326208383001,
+      "bs_p05_net": 0.83084072602523,
+      "yearly_pf": {
+        "2023": 0.7046353247356832,
+        "2024": 2.0916387214432417,
+        "2025": 0.8887337456048429
+      },
+      "yearly": [
+        {
+          "year": 2023,
+          "n_trades": 32,
+          "gross_profit": 65.15862623352677,
+          "gross_loss": 92.47141598807656,
+          "net": -27.312789754549783,
+          "pf": 0.7046353247356832
+        },
+        {
+          "year": 2024,
+          "n_trades": 80,
+          "gross_profit": 290.42056809924236,
+          "gross_loss": 138.84834179147853,
+          "net": 151.5722263077639,
+          "pf": 2.0916387214432417
+        },
+        {
+          "year": 2025,
+          "n_trades": 34,
+          "gross_profit": 185.12259501644849,
+          "gross_loss": 208.29927515631823,
+          "net": -23.176680139869788,
+          "pf": 0.8887337456048429
+        }
+      ],
+      "effective_profit_years": 2.379603777460845,
+      "ambiguous_same_bar_rate": 0.00684931506849315,
+      "skipped": {
+        "missing_atr": 0,
+        "missing_close": 0,
+        "no_trigger": 16,
+        "incomplete_horizon": 0,
+        "overlap": 187,
+        "missing_corridor": 0
+      },
+      "spread": 0.4,
+      "mean_pnl_net": 0.6923476466667419,
+      "d": 0.8,
+      "sl_atr": 3.7891049876399605,
+      "tp_atr": 1.4580095887171445,
+      "timeout_bars": 6,
+      "placement": "close",
+      "family": "quiet"
+    },
+    {
+      "n_trades": 68,
+      "n_months": 7,
+      "pf_gross": 1.047264814217948,
+      "pf_net": 0.9854492059143225,
+      "bs_p05_net": 0.6301191538141885,
+      "yearly_pf": {
+        "2025": 0.9854492059143225
+      },
+      "yearly": [
+        {
+          "year": 2025,
+          "n_trades": 68,
+          "gross_profit": 663.9862658181619,
+          "gross_loss": 673.7904519412547,
+          "net": -9.804186123092533,
+          "pf": 0.9854492059143225
+        }
+      ],
+      "effective_profit_years": 1.0,
+      "ambiguous_same_bar_rate": 0.0,
+      "skipped": {
+        "missing_atr": 0,
+        "missing_close": 0,
+        "no_trigger": 181,
+        "incomplete_horizon": 0,
+        "overlap": 84,
+        "missing_corridor": 0
+      },
+      "spread": 0.4,
+      "mean_pnl_net": -0.14417920769253725,
+      "d": 0.8,
+      "sl_atr": 3.7891049876399605,
+      "tp_atr": 1.4580095887171445,
+      "timeout_bars": 6,
+      "placement": "corridor",
+      "family": "global"
+    },
+    {
+      "n_trades": 236,
+      "n_months": 30,
+      "pf_gross": 0.913675783741376,
+      "pf_net": 0.8063504270067976,
+      "bs_p05_net": 0.5381562392090041,
+      "yearly_pf": {
+        "2023": 0.6102119300851135,
+        "2024": 0.741407875255343,
+        "2025": 0.8985976143729103
+      },
+      "yearly": [
+        {
+          "year": 2023,
+          "n_trades": 50,
+          "gross_profit": 100.6158400017209,
+          "gross_loss": 164.88671401046977,
+          "net": -64.27087400874895,
+          "pf": 0.6102119300851135
+        },
+        {
+          "year": 2024,
+          "n_trades": 99,
+          "gross_profit": 327.5081734998851,
+          "gross_loss": 441.7381908535708,
+          "net": -114.23001735368544,
+          "pf": 0.741407875255343
+        },
+        {
+          "year": 2025,
+          "n_trades": 87,
+          "gross_profit": 594.4878131705142,
+          "gross_loss": 661.572881634434,
+          "net": -67.08506846391965,
+          "pf": 0.8985976143729103
+        }
+      ],
+      "effective_profit_years": 2.221182932463248,
+      "ambiguous_same_bar_rate": 0.00423728813559322,
+      "skipped": {
+        "missing_atr": 0,
+        "missing_close": 0,
+        "no_trigger": 216,
+        "incomplete_horizon": 0,
+        "overlap": 0,
+        "missing_corridor": 0
+      },
+      "spread": 0.4,
+      "mean_pnl_net": -1.0406184738404833,
+      "d": 0.8,
+      "sl_atr": 3.7891049876399605,
+      "tp_atr": 1.4580095887171445,
+      "timeout_bars": 6,
+      "placement": "corridor",
+      "family": "daily"
+    },
+    {
+      "n_trades": 52,
+      "n_months": 15,
+      "pf_gross": 0.9581656121682874,
+      "pf_net": 0.8157655292083482,
+      "bs_p05_net": 0.47203018560174986,
+      "yearly_pf": {
+        "2023": 0.6372054007700596,
+        "2024": 0.46988831119891944,
+        "2025": 2.3028326062324878
+      },
+      "yearly": [
+        {
+          "year": 2023,
+          "n_trades": 14,
+          "gross_profit": 37.044875196182105,
+          "gross_loss": 58.13647397120858,
+          "net": -21.091598775026476,
+          "pf": 0.6372054007700596
+        },
+        {
+          "year": 2024,
+          "n_trades": 27,
+          "gross_profit": 57.0217981639551,
+          "gross_loss": 121.35181234549982,
+          "net": -64.33001418154475,
+          "pf": 0.46988831119891944
+        },
+        {
+          "year": 2025,
+          "n_trades": 11,
+          "gross_profit": 81.07352473502107,
+          "gross_loss": 35.206000000000046,
+          "net": 45.867524735021014,
+          "pf": 2.3028326062324878
+        }
+      ],
+      "effective_profit_years": 2.739559105736211,
+      "ambiguous_same_bar_rate": 0.0,
+      "skipped": {
+        "missing_atr": 0,
+        "missing_close": 0,
+        "no_trigger": 225,
+        "incomplete_horizon": 0,
+        "overlap": 72,
+        "missing_corridor": 0
+      },
+      "spread": 0.4,
+      "mean_pnl_net": -0.7606555427221198,
+      "d": 0.8,
+      "sl_atr": 3.7891049876399605,
+      "tp_atr": 1.4580095887171445,
+      "timeout_bars": 6,
+      "placement": "corridor",
+      "family": "quiet"
+    }
+  ],
+  "allowed_max_verdict": "RESEARCH_ONLY",
+  "best": {
+    "n_trades": 146,
+    "n_months": 15,
+    "pf_gross": 1.4628604328978196,
+    "pf_net": 1.2299326208383001,
+    "bs_p05_net": 0.83084072602523,
+    "yearly_pf": {
+      "2023": 0.7046353247356832,
+      "2024": 2.0916387214432417,
+      "2025": 0.8887337456048429
+    },
+    "yearly": [
+      {
+        "year": 2023,
+        "n_trades": 32,
+        "gross_profit": 65.15862623352677,
+        "gross_loss": 92.47141598807656,
+        "net": -27.312789754549783,
+        "pf": 0.7046353247356832
+      },
+      {
+        "year": 2024,
+        "n_trades": 80,
+        "gross_profit": 290.42056809924236,
+        "gross_loss": 138.84834179147853,
+        "net": 151.5722263077639,
+        "pf": 2.0916387214432417
+      },
+      {
+        "year": 2025,
+        "n_trades": 34,
+        "gross_profit": 185.12259501644849,
+        "gross_loss": 208.29927515631823,
+        "net": -23.176680139869788,
+        "pf": 0.8887337456048429
+      }
+    ],
+    "effective_profit_years": 2.379603777460845,
+    "ambiguous_same_bar_rate": 0.00684931506849315,
+    "skipped": {
+      "missing_atr": 0,
+      "missing_close": 0,
+      "no_trigger": 16,
+      "incomplete_horizon": 0,
+      "overlap": 187,
+      "missing_corridor": 0
+    },
+    "spread": 0.4,
+    "mean_pnl_net": 0.6923476466667419,
+    "d": 0.8,
+    "sl_atr": 3.7891049876399605,
+    "tp_atr": 1.4580095887171445,
+    "timeout_bars": 6,
+    "placement": "close",
+    "family": "quiet"
+  },
+  "stress": {
+    "n_trades": 146,
+    "n_months": 15,
+    "pf_gross": 1.4628604328978196,
+    "pf_net": 1.0923475344318498,
+    "bs_p05_net": 0.7382354906819578,
+    "yearly_pf": {
+      "2023": 0.5959280991885144,
+      "2024": 1.803315810365375,
+      "2025": 0.8282083882419765
+    },
+    "yearly": [
+      {
+        "year": 2023,
+        "n_trades": 32,
+        "gross_profit": 59.158626233526775,
+        "gross_loss": 99.27141598807657,
+        "net": -40.112789754549794,
+        "pf": 0.5959280991885144
+      },
+      {
+        "year": 2024,
+        "n_trades": 80,
+        "gross_profit": 268.4205680992425,
+        "gross_loss": 148.84834179147856,
+        "net": 119.57222630776391,
+        "pf": 1.803315810365375
+      },
+      {
+        "year": 2025,
+        "n_trades": 34,
+        "gross_profit": 177.30059501644837,
+        "gross_loss": 214.07727515631814,
+        "net": -36.77668013986977,
+        "pf": 0.8282083882419765
+      }
+    ],
+    "effective_profit_years": 2.3826141045434452,
+    "ambiguous_same_bar_rate": 0.00684931506849315,
+    "skipped": {
+      "missing_atr": 0,
+      "missing_close": 0,
+      "no_trigger": 16,
+      "incomplete_horizon": 0,
+      "overlap": 187,
+      "missing_corridor": 0
+    },
+    "spread": 0.8,
+    "mean_pnl_net": 0.2923476466667421
+  },
+  "baseline": {
+    "pf_net": 1.2299326208383001,
+    "baseline_pf_net": 0.866108758141599,
+    "delta_pf": 0.3638238626967011,
+    "n_trades": 146,
+    "n_baseline": 1478
+  },
+  "verdict": "BELOW_BAR",
+  "epy_gate": 1.7999999999999998,
+  "n_years": 3,
+  "best_config": {
+    "d": 0.8,
+    "sl_atr": 3.7891049876399605,
+    "tp_atr": 1.4580095887171445,
+    "timeout_bars": 6,
+    "placement": "close",
+    "family": "quiet"
+  }
+}

@@ -36,6 +36,7 @@ Cross-report synthesis of experiment results and evolution of approaches.
 | [mt5-execution-loop.md](research/mt5-execution-loop.md) | MT5 Strategy Tester diagnostic contour: feasibility/runbook/design, single-rule run, OnTradeTransaction lifecycle, Nero parity, batch selection, execution hygiene, post-batch diagnostics and explicit timing contract | 9 reports (07-29 — 08-01) |
 | [mi-upper-bound.md](research/mi-upper-bound.md) | MI-потолок предсказуемости XAUUSD H1: amplitude предсказуема (p=0.005), direction нет (p=0.229); диагностический R²-потолок 0.006–0.030 кратно ниже legacy R²; rolling MI стабилен 2004–2026 | 1 report (08-11) |
 | [pair-spread-kill-test.md](research/pair-spread-kill-test.md) | Pair-spread kill-test (idea-01): предрегистрированный двухступенчатый тест парного стат. арбитража на 7 кандидатах — все убиты на Stage 1 (EG p, half-life, эпизоды/год); decision `close`, тема закрыта | 1 report (08-27) |
+| [oco-straddle.md](research/oco-straddle.md) | OCO-стрэддл (idea-02): четырёхступенчатый поиск прибыльной амплитудной OCO-системы на окнах замороженного movement-фильтра — Stage A ROOM, Stage B BELOW_BAR (PF_net 1.230 / BS_p05 0.831), Stage C/D DIAGNOSTIC_ONLY; CANDIDATE нет, `locked_test` не открывался | 1 report (09-03) |
 
 ## Concepts
 

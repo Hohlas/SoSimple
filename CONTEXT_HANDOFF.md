@@ -2,53 +2,47 @@
 
 ## Current Active State
 
-- **active track**: нет — pair-spread kill-test (idea-01) закрыт 2026-08-27 (decision `close`)
-- latest report: `docs/reports/2026-08-27-pair-spread.md`
-- latest plan (исполнен): `docs/superpowers/plans/2026-08-17-pair-spread.md`
-- latest spec: `docs/superpowers/specs/2026-08-17-pair-spread-design.md`
-- ветка: `feature/idea-01-pair-spread` (не замёрджена в `main`)
-- артефакты: `DATA/pair_spread/screening.json`; код `statistics/pair_spread/{pair_data,screening,backtest,run_pair_spread,check_data}.py` (31 тест PASS)
+- **active track**: OCO-straddle kill-test (idea-02) — Stage A/B/C/D исполнены 2026-09-03, CANDIDATE нет (BELOW_BAR/DIAGNOSTIC_ONLY); ACTIVE остаётся с указанием направления
+- latest report: `docs/reports/2026-09-03-oco-straddle.md`
+- latest plan (исполнен): `docs/superpowers/plans/2026-09-03-oco-straddle.md`
+- ветка: `feature/idea-02-oco-straddle` (не замёрджена в `main`)
+- артефакты: `DATA/oco_straddle/{data_check,stage_a,canonical,stage_b,stage_c,stage_d}.json` + `*.csv`; код `statistics/oco_straddle/*.py` (74 теста PASS)
 
 ## Decision
 
-Pair-spread kill-test (`RESEARCH_ONLY`, `close`):
+OCO-straddle (`RESEARCH_ONLY`, без `locked_test`):
 
-- Все 7 пар-кандидатов (AUDNZD, AUDCAD, NZDCAD, EURGBP, EURCHF, GBPCHF, XAUXAG) убиты на Stage 1 (скрининг на train 2005–2022) по M5 и H1.
-- EG-тест (autolag='bic', maxlag=20) уверенно не отвергает H₀ коинтеграции для 6/7 пар (p 0.22–0.88); AUDCAD формально коинтегрирован (p=0.002), но half-life 18 765 M5-баров (~65 суток) и 0.38 эпизода/год делают пару неоперациональной.
-- β нестабильна между половинами train: drift 7–332% (GBPCHF — 4.3× рост модуля при сохранении знака; пулированный β полного train противоположен по знаку обеим половинам).
-- EURCHF в окне SNB 12.2014–02.2015: структурный сдвиг спреда (диапазон 0.155 log-единиц), но не единственная причина провала EG.
-- Stage 2 пропущена (нет ни одного PASS). Decision: **тема парного статистического арбитража данного класса закрыта**.
+- **Stage A — ROOM**: медиана already-доли 0.408 (H3) < 0.5, oracle-payoff при `close` положителен; corridor-размещение не пробивается (median payoff_net −0.6).
+- **Stage B — BELOW_BAR**: лучший канон `d=0.8`, placement `close`, семья «затишье» (x=1.25): PF_net 1.230 при BS_p05 0.831, N=146, 15 месяцев, EPY 2.38. PF_gross 1.463 → издержки съедают канон; stress spread 0.8 → PF 1.092. Baseline (без фильтра) PF 0.866.
+- **Stage C — DIAGNOSTIC_ONLY**: ΔAUC +0.0017 над hour+ATR (гейт ≥+0.02 FAIL); N_val_eval 700; downstream PF 0.843 < frozen 1.230.
+- **Stage D — DIAGNOSTIC_ONLY**: two_regime_trailing PF 1.020 против timeout_only 1.214 (ΔPF −0.194); D2 exhaustion AUC 0.741 — только диагностика.
+- **Итог**: ни одного CANDIDATE; `locked_test=not_opened`; allowed_max_verdict=RESEARCH_ONLY. Проверочный цикл с frozen OCO-правилом не открывается.
 
-MT5 (`DIAGNOSTIC_ONLY`, отложен): single-position policy блокирует 99.2% OPEN_FAILED; fill rate — не причина `BATCH_NO_WINNER`; timing-контракт `feature_time <= time < feature_available_time <= decision_time`; `InpMT5_MaxPositions=1` — канонический режим.
+Pair-spread kill-test (idea-01, закрыт 2026-08-27, decision `close`): все 7 пар убиты на Stage 1, Stage 2 не запускалась. Не переоткрывать пересмотром порогов.
 
-MI Upper Bound (закрыт 2026-08-12): amplitude следующего бара предсказуема (MI 0.01–0.02 bits, p=0.005), direction — нет (p=0.229). Фокус следующих веток — amplitude.
+## Current Diagnostic Facts (OCO)
 
-## Current Diagnostic Facts
-
-- Screening.json: ни одной PASS-пары по 5 гейтам (EG p, half-life, episodes/year, cost<P75|Δs|, median deviation>cost). Согласованность M5↔H1 по pass/kill полная.
-- Episode counts: 1–9 эпизодов за 18 лет на M5 (AUDCAD максимум 9). Это не торговые эпизоды, а макро-режимы.
-- XAGUSD брокер отдаёт только с 2008-11-07: train XAUXAG ~14 лет вместо 18 (MIN_TRAIN_YEARS=10 проходит).
-- Pragmatic EG: `autolag='bic'`, `maxlag=20` (дефолт AIC с `maxlag~100` на 500k M5-барах считался десятки минут и 40GB RAM). Вердикт от выбора не зависит.
-- Pre-existing test failure: `test_mql_telemetry_params_csv_contract.py::test_tester_ini_selects_telemetry_backtest_row` (дрейф tester .ini, к pair-spread отношения не имеет).
+- `data_check.json`: `entry_match_rate=1.0`; дубли времени OHLC 0 / scores 3557 (разные фрактальные события бара); `overall_missing_ohlc_bars=141` (все non-selected).
+- Параметры Task 2 (train+val_select): `d_star=0.3` (нижняя граница), `SL=3.789`, `TP=1.458`, timeout 6; hazard не падает ниже 10% за 6 баров.
+- Издержки — узкое место: PF_gross→net падает 1.463→1.230, stress 0.8 → 1.092.
+- Stage C: `score`+fractal (cnt0/pwrsum0) не добавляют к календарю+ATR.
+- Раскрытия: Q1 (val_eval 2023-2025 vs протокол 2022-12…2026-06), U8 (Stage A cost 0.6 vs 2×спред 0.8), двойной ATR-источник, лучший канон выбран максимумом PF из 12 прогонов (мягкое прокручивание победителя; вердикт не меняет).
 
 ## Do Not Do
 
-- Не пытаться «спасти» pair-spread идею пересмотром порогов, окон или состава пар — тема закрыта по предрегистрированному протоколу. Переоткрытие требует нового плана и отдельной идеи.
-- Не трактовать AUDCAD EG p=0.002 как намёк на работоспособность: half-life и эпизоды/год убивают пару независимо.
-- Не смешивать MI Upper Bound (amplitude PASS, direction FAIL) с pair-spread (оба закрыты независимо).
+- Не трактовать Stage B PF_net 1.230 как прибыльную систему: BS_p05 0.831 < 1.0, PF < 1.3, stress 0.8 < 1.1.
 - Не открывать `locked_test` для нового выбора winner без frozen protocol.
 - Не делать торговых выводов из RESEARCH_ONLY/DIAGNOSTIC_ONLY результатов.
+- Не переоткрывать pair-spread пересмотром порогов/окон/состава пар.
 
 ## Next Step
 
-1. Определить следующий ACTIVE-трек: идея 2 роэдмэпа (OCO-стрэддл) или другой приоритет (`docs/superpowers/roadmap.md`, секция NEXT_AFTER_MT5_HYGIENE).
-2. Опционально: замёрджить `feature/idea-01-pair-spread` в `main` (код стабилен, 31 тест PASS, 13 коммитов опережают `main`).
-3. MI: probe joint MI (npeet, пониженная размерность, топ-признаки по MI) с замороженными условиями; далее amplitude-ветка моделей.
-4. Починить `statistics/data_contract_smoke_check.py` (устаревшие колонки `target_*_H6_val`).
-5. MT5 при возобновлении: план per-magic multiplexing (после исполненного closeout), max verdict `DIAGNOSTIC_ONLY`.
+1. Направление для ACTIVE OCO: издержки (снижение round-trip или более редкие/крупные сделки), либо другой вход/инструмент (Stage C не помогает), либо идея 3 роэдмэпа (детектор смены режима) по решению пользователя.
+2. Опционально: замёрджить `feature/idea-02-oco-straddle` в `main` (код стабилен, 74 теста PASS).
+3. Pre-existing: `tests/test_mql_telemetry_params_csv_contract.py::test_tester_ini_selects_telemetry_backtest_row` (дрейф tester .ini, к этапу не относится).
 
 ## Verification
 
-- `./.venv/bin/python -m pytest tests/test_pair_spread_*.py -q` → 31 passed.
-- Полный `./.venv/bin/python -m pytest tests/ -q` → 1636 passed, 1 failed (pre-existing `test_mql_telemetry_params_csv_contract.py`; к этапу отношения не имеет).
-- Stage 1 скрининг воспроизводим: `./.venv/bin/python statistics/pair_spread/run_pair_spread.py --stage 1` → `DATA/pair_spread/screening.json` (12 280 байт).
+- `./.venv/bin/python -m pytest tests/test_oco_straddle_*.py tests/test_entry_based_movement_filter_freeze.py -q` → 74 passed.
+- Полный прогон воспроизводим: `./.venv/bin/python statistics/oco_straddle/run_oco_straddle.py --stage all` → `DATA/oco_straddle/stage_{a,b,c,d}.json`.
+- `./.venv/bin/python statistics/oco_straddle/check_data.py` → `DATA/oco_straddle/data_check.json`.

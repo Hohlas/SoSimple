@@ -1,0 +1,22 @@
+{
+  "status": "OK",
+  "allowed_max_verdict": "RESEARCH_ONLY",
+  "timeout_only": {
+    "pf_net": 1.2140474236317784,
+    "n_trades": 131
+  },
+  "d1_two_regime": {
+    "pf_net": 1.0196397239124715,
+    "bs_p05_cluster": 0.6673086216634293,
+    "n_trades": 134,
+    "delta_pf_vs_timeout": -0.19440769971930694
+  },
+  "d2_exhaustion": {
+    "status": "DIAGNOSTIC_ONLY",
+    "n_fit_bars": 4336,
+    "exhaustion_rate_past": 0.6999538745387454,
+    "auc_exhaustion_val_eval": 0.7407603285216526,
+    "note": "in-cycle diagnostic; no exit rule derived from D2"
+  },
+  "verdict": "DIAGNOSTIC_ONLY"
+}

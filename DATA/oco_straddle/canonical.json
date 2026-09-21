@@ -1,0 +1,23 @@
+{
+  "canonicals": [
+    {
+      "d": 0.3,
+      "sl_atr": 3.7891049876399605,
+      "tp_atr": 1.4580095887171445,
+      "timeout_bars": 6,
+      "placement": "close",
+      "source": "isotonic_task2"
+    },
+    {
+      "d": 0.8,
+      "sl_atr": 3.7891049876399605,
+      "tp_atr": 1.4580095887171445,
+      "timeout_bars": 6,
+      "placement": "close",
+      "source": "isotonic_task2"
+    }
+  ],
+  "frozen_before_pnl": true,
+  "created_from": "DATA/oco_straddle/data_check.json",
+  "param_stats_status": "OK"
+}
