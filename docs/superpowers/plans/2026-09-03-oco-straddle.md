@@ -13,7 +13,7 @@ depends_on: docs/audit/best_ideas.md §2 (тир 1, идея 2), docs/archive/qo
 blocks: другие идеи роэдмэпа независимы; очерёдность — по результатам этого трека
 supersedes: нет
 exit_decisions: Stage A — проверка потолка (не kill): медианный already-moved ≥0.5 или медианный payoff_net ≤0 на всех d → вердикт NO_ROOM (прибыли негде взяться даже в oracle-потолке): Stage B не запускается, отчёт + decision memo «что чинить» (калибровка входа / другой инструмент), переход к идее 3 роэдмэпа; иначе ROOM → Stage B. Stage B — 2–3 статистических канона (параметры из MFE/MAE/хазарда Task 2, зафиксированы до просмотра val_eval PnL): лучший канон с canonical PF≥1.3, BS_p05>1.0, N≥100, effective_profit_years ≥ max(1.5, 0.6·n_years) по `11-robustness.md` → CANDIDATE (отдельный план production-контура MT5 parity + тиковая диагностика fill по разделу 3.3 pair-spread-спеки); иначе BELOW_BAR → Stage C (калибровка входа может поднять отбор) и Stage D (адаптивный выход может поднять конверсию) всё равно исполняются как предзарегистрированные диагностики — grid 396 запрещён, каждый следующий отбор только на train+val_select. Stage C CANDIDATE (калиброванный отбор бьёт hour+ATR baseline и N_val_eval≥100, см. Task 6) → новый проверочный цикл с frozen C-правилом; иначе DIAGNOSTIC_ONLY. Stage D CANDIDATE (адаптивный выход бьёт timeout_only net PF на val_eval, см. Task 7) → новый проверочный цикл с frozen D-правилом; иначе DIAGNOSTIC_ONLY. Stress-спред 0.8 — проверка прочности канона, не отдельный gate вердикта. Сделки имеют сторону BUY/SELL; баланс по сторонам и per-side PF/N раскрываются диагностически (не gate), т.к. стратегия беззнаковая, но перекос по сторонам содержательно важен
-locked_test_policy: не используется — этап RESEARCH_ONLY / DIAGNOSTIC_ONLY. locked_test остаётся not_opened (ML/reports/entry_based_movement_filter_freeze.json:99,122). Любой результат с PnL/PF на val_eval/low_n_disclosure — не кандидат до нового проверочного цикла с отдельным frozen OCO-правилом (методология 00-research-management, A4-verdicts).
+locked_test_policy: не используется — этап RESEARCH_ONLY / DIAGNOSTIC_ONLY. locked_test остаётся not_opened (ML/reports/entry_based_movement_filter_freeze.json:99,120). Любой результат с PnL/PF на val_eval/low_n_disclosure — не кандидат до нового проверочного цикла с отдельным frozen OCO-правилом (методология 00-research-management, A4-verdicts).
 ```
 
 > **Холодный старт для агента без истории диалога:** Проект SoSimple — 150+ проваленных экспериментов с PF≥1.3, главное узкое место — конверсия амплитудного сигнала в прибыль после издержек (2.11: 57% движения уже случилось к моменту сигнала, 2.12: спред 0.8 режет PF 3.27→1.32 и хронология fill убила locked-кандидата). Заморожен один movement-фильтр (`ML/reports/entry_based_movement_filter_freeze.json` → verdict `FROZEN_MOVEMENT_FILTER_FOR_NEXT_RESEARCH_PLAN`, `locked_test=not_opened`). Его правило: `profile=simple_combined`, `model=extra_trees_small`, `horizon=H3`, `target=max(entry_up_H, entry_dn_H)`, `top_fraction=0.05`, `seeds=[42,43,44]`, `score_agg=median`, `split: train≤2020 / val_select=2021-2023 / val_eval=2023-2025 / low_n_disclosure=2026`. Правило — batch-сегментация: в каждом батче берутся топ-5% по `score`. Это не фиксированный live-порог. Пороги по split лежат в `score_cutoffs.csv` (train 7.77 / val_select 9.02 / val_eval 14.31). Для OCO-теста окна — это строки `scores.csv` где `selected=true`. Ожидаемый OOS для OCO: `val_eval` (333 окна, 6646 строк, 2023-2025) как primary, `low_n_disclosure` (59 окон, 2026) как disclosure. Сигнал `selected` доступен в момент решения (`pre_entry_decision`, `available_at_decision_time=true`). Амплитудный OCO-стрэддл выставляет на `next_open` после сигнала два стопа на расстояниях `±d·ATR` (`d ∈ {0.5,1.0,1.5}` — по просьбе пользователя, `0.25` слишком мало) с OCO-отменой второй ноги. Размещение ног — два варианта (диверсификация): `от текущей цены close[t] ± d·ATR` и `от границ коридора (max high / min low коридора N баров) ± d·ATR`. Выходы — `fixed H3/H6`, `fixed SL/TP 1–3 ATR`, `trailing = SL` (подтягивается за ценой, см. Task 4). Издержки: canonical спред `0.4`, stress `0.8` для проверки прочности (не для перебора), slippage `0.2`, комиссия `0`. Внутрибаровая хронология fill — неразрешённый блокер проекта (`2.12`) — мандатно требует пессимистичного контракта и `M5` lower-timeframe diagnostic вместо тиков (по уточнению пользователя). План — четырёхступенчатый поиск прибыльной системы (A-потолок → B-каноны → C-калибровка входа → D-адаптивный выход), RESEARCH_ONLY до нового проверочного цикла, не торговый кандидат. Дополнительно: (а) дневной `топ-5%` вариант — отбор топ-5% `score` внутри каждых календарных суток (в дополнение к глобальному `топ-5% per split`), (б) обратная стратегия «затишье перед бурей» — `краткий ATR < долгий ATR / x`, где `x` выбирается статистикой так, чтобы ситуаций было достаточно (см. Task 2); те же варианты размещения стопов.
@@ -24,7 +24,7 @@ locked_test_policy: не используется — этап RESEARCH_ONLY / D
 - Все числа — заморожены этим планом до первого прогона Stage A/B; изменение после просмотра PnL — только документированным решением (методология 00, A3: автовыбор 2.4/2.12 убил кандидатов).
 - Сплит OCO-теста: frozen movement-фильтр уже зафиксирован (`train ≤2020`, `val_select 2021-2023` — выбор правила, `val_eval 2023-2025` — primary OOS для OCO, `low_n_disclosure 2026` — disclosure). Ни одна строка test-OOS не участвует в переоценке β/μ/σ/порогов. `locked_test` не открывается.
 - **Q1 (расхождение с протоколом, зафиксировано явно):** протокол брэйншторма предлагал `frozen test 2022-12..2026-06`; план использует `val_eval 2023-2025` (primary OOS по `split.freeze`) + `2026` как disclosure. Решение: правило фильтра выбрано на `val_select`, `val_eval` для него OOS, `2026` не участвует в отборе; расхождение границ раскрывается в отчёте (Split Disclosure).
-- Execution contract фиксируется до запуска: тип входа — `STOP` (BUY STOP / SELL STOP), цена входа — триггер `entry ± d·ATR` (`d ∈ {0.5,1.0,1.5}`) на следующем баре после сигнала, исполнение по триггер-цене + неблагоприятный сдвиг `spread/2 + slippage` (если OHLC — mid), отмена второй ноги OCO в тот же бар. Два варианта размещения: `от close[t]` и `от границ коридора (max high / min low за N=20 баров)`. Выход — `fixed H3/H6` или `fixed SL/TP ∈ [1,3] ATR` или `trailing = SL` (трейлинг подтягивается за экстремумом на расстоянии `SL`, см. пояснение в Task 4). `next-bar` / `same-bar` хронология — предвыбранный пессимистичный контракт с `M5` lower-timeframe diagnostic.
+- Execution contract фиксируется до запуска: тип входа — `STOP` (BUY STOP / SELL STOP), цена входа — триггер `entry ± d·ATR` (`d` — из канонов Task 4), TTL ордера = H баров (amendment К7, 2026-09-21, PnL не просматривался): ордер живёт бары `t+1..t+H`, срабатывает первое касание любой ноги, вторая нога снимается OCO в баре срабатывания; касание обеих ног на одном баре — пессимистичный whipsaw (худшая сторона), на разных барах — побеждает первое касание. Исполнение по триггер-цене + неблагоприятный сдвиг `spread/2 + slippage` (если OHLC — mid). Два варианта размещения: `от close[t]` и `от границ коридора (max high / min low за N=20 баров)`. Выход — `fixed H3/H6` или `fixed SL/TP ∈ [1,3] ATR` или `trailing = SL` (трейлинг подтягивается за экстремумом на расстоянии `SL`, см. пояснение в Task 4). `next-bar` / `same-bar` хронология — предвыбранный пессимистичный контракт с `M5` lower-timeframe diagnostic.
 - Canonical spread `0.4` — главный gate (методология 12); stress `0.8` — проверка прочности после выбора прибыльной комбинации, не отдельный перебор для вердикта; zero-spread — только `DIAGNOSTIC_ONLY` для геометрии.
 - `statistics/oco_straddle/` — без `__init__.py`.
 - Sample size gate (методология 06): `val_eval` выбранных окон 333 уже известен; для OCO сделок gate `N≥100` (для вердикта CANDIDATE) и минимум 50 окон/год уже проверены в freeze-гейте; Stage B дополнительно требует что сделки покрывают ≥3 месяца (иначе `DIAGNOSTIC_ONLY`).
@@ -40,7 +40,7 @@ locked_test_policy: не используется — этап RESEARCH_ONLY / D
 **Interfaces:**
 - Consumes: `## ACTIVE` (на момент написания плана — «нет активного трека»; pair-spread закрыт 2026-08-27).
 - Produces: единственный ACTIVE-трек «OCO-straddle kill-test (idea-02)» с полями `depends_on/blocks/exit_decisions/locked_test_policy` из шапки этого плана; прежние PARKED-направления не трогаются.
-- Статус: **уже исполнено** — commit `9a82bc4` «Register OCO-straddle kill-test as ACTIVE track (idea-02)»; `docs/superpowers/roadmap.md` содержит ACTIVE-блок дословно. Повторный запуск не нужен.
+- Статус: **первично исполнено** — commit `9a82bc4` «Register OCO-straddle kill-test as ACTIVE track (idea-02)»; **amendment В5 (2026-09-21, PnL не просматривался)**: формулировка обновлена на «четырёхступенчатый поиск (A/B/C/D), Stage C — одна калиброванная логистическая модель» — исходный текст «двухступенчатый ... без ML-обучения» противоречил содержанию плана с Task 6. Повторный запуск Task 0 не нужен, только синхронизация текста.
 
 **Методология:** `docs/methodology/00-research-management.md` — исследовательский уровень фиксируется до запуска, `level=RESEARCH_ONLY`, `allowed_max_verdict=RESEARCH_ONLY`; `docs/methodology/A4-verdicts-stop-conditions.md` — переход из поискового в проверочный требует нового плана (здесь остаётся поисковым).
 
@@ -54,9 +54,11 @@ locked_test_policy: не используется — этап RESEARCH_ONLY / D
 ### OCO-straddle kill-test (idea-02)
 
 Status: план исполняется (`docs/superpowers/plans/2026-09-03-oco-straddle.md`).
-Предрегистрированный двухступенчатый kill-тест амплитудного OCO-стрэддла
+Предрегистрированный четырёхступенчатый поиск прибыльной амплитудной OCO-системы
+(A-потолок → B-каноны → C-калибровка входа → D-адаптивный выход)
 на окнах замороженного movement-фильтра (simple_combined/H3/top5%/extra_trees_small),
-RESEARCH_ONLY / DIAGNOSTIC_ONLY, без `locked_test`, без ML-обучения.
+RESEARCH_ONLY / DIAGNOSTIC_ONLY, без `locked_test`.
+Бюджет: ~20–25 оценок (Stage C — одна калиброванная логистическая модель входа, не грид).
 
 Next action: исполнение плана по задачам; вердикты — по разделу exit_decisions плана.
 ```
@@ -82,7 +84,7 @@ git commit -m "Register OCO-straddle kill-test as ACTIVE track (idea-02)"
 
 **Interfaces:**
 - Consumes: `ML/reports/entry_based_movement_filter_freeze.json` (sha256 `52c3340150dde391e94db3d9023150275d94777ac76da6647505b4741155abaa`), `ML/reports/entry_based_movement_filter.json` (hash `b72f088c...`, он же `source_movement_filter_hash`), `ML/reports/entry_based_amplitude_movement.json` (hash `b79c7cc6...`), `ML/reports/entry_based_movement_filter_freeze_scores.csv` (с колонками `split,split_row_id,time,year,score,entry_movement_3,selected`), `*_score_cutoffs.csv`, `*_yearly.csv`, `*_random_baseline.csv`.
-- Produces: `load_frozen_artifacts(base_dir) -> dict` (проверенные `rule_hash 56361f121...`, `frozen_config_hash ee2701d..., contract_status.status==PASS`, `locked_test==not_opened`, `FROZEN_RULE` дословно); `load_selected_windows(split_filter) -> pd.DataFrame` (окна где `selected=true`, отсортированы по `time`, с `decision_time`/`score`/`cutoff`/ATR); `validate_oco_splits(artifacts) -> list[str]` (failures по `freeze_gate_failures`); `get_frozen_cutoffs() -> dict[split, float]`.
+- Produces: `load_frozen_artifacts(base_dir) -> dict` (проверенные `rule_hash 56361f121...`, `frozen_config_hash ee2701d..., contract_status.status==PASS`, `locked_test==not_opened`, `FROZEN_RULE` дословно); `load_selected_windows(split_filter) -> pd.DataFrame` (окна где `selected=true`, отсортированы по `time`; колонки — как в источнике: `split,split_row_id,time,year,score,entry_movement_3,selected` — ATR/close там НЕТ (аудит В3); ATR/close джойнятся вызывающим кодом из того же OHLC по `time`: ATR исполнения = `atr14`, close = `close` — контракт зафиксирован здесь, а не молча); `validate_oco_splits(artifacts) -> list[str]` (failures по `freeze_gate_failures`); `get_frozen_cutoffs() -> dict[split, float]`.
 
 **Методология:** `00-research-management` (гипотеза и gate фиксируются до запуска, `origin_bias` — выбор правила подсмотрен на `val_select 2021-2023`, `locked_test` не используется), `06-temporal-split` (границы train/val_select/val_eval/disclosure, embargo 24h, sample_size_gate), `A1-checklist-dev` (contract validation до обучения).
 
@@ -240,8 +242,8 @@ git commit -m "Add frozen movement filter loader for OCO straddle (idea-02)"
 - Test: `tests/test_oco_straddle_check_data.py`
 
 **Interfaces:**
-- Consumes: `DATA/Nero_train_labeled.csv` etc. (если используется для ATR) + `MT/MQL4/Files/XAUUSD_*OHLC.csv` или `MT/MQL4/Files/H1/*.csv` (OHLC для исполнения), `ML/reports/entry_based_movement_filter_freeze_scores.csv` (время окон), OHLC с `ATR_short` (`fractal_atr` / `ATR 14`) и `ATR_long` (`ATR` / `Atr.Slow`).
-- Produces: `check_oco_data() -> dict` с `time_alignment_rate`, `atr_missing_rate`, `gap_hours`, `coverage_per_split`; `validate_entry_time_contract(df) -> list[str]` (проверка `feature_time <= signal_time < feature_available_time <= decision_time <= entry_open`); `atr_ratio_stats(ratio_series) -> dict[x, {share, N}]` где `ratio = ATR_long / ATR_short`, перебор `x ∈ {1.15,1.2,1.25,1.3}` (исправлено до запуска по фактическому pre-OOS распределению, см. код Task 2) и выбор `x` где `share 5–20%` и прогноз `N_val_eval ≥ 100` (для «затишья»); `compute_daily_top5_coverage(scores_df) -> dict` (покрытие дневного топ-5% по годам); `compute_trigger_mfe_mae(windows, ohlc, d_grid, horizon_bars) -> pd.DataFrame` (**статистика параметров, только train+val_select**: для каждого сработавшего окна MFE/MAE от цены триггера по сработавшей ноге, в единицах ATR; отличие от `API/signal_research.py` — там MFE/MAE от `close[t]` по стороне направленного сигнала, здесь — от `trigger ± d·ATR` по сработавшей ноге стрэддла); `isotonic_breakout_curve(mfe_mae_df) -> pd.DataFrame` (монотонная P(MFE_net>0 | пробой>k), k в ATR 0.3–2.0 шаг 0.1; выбор `d` = минимальный k где нижняя граница Wilson-CI чистой прибыли >0 и доля ≥10%); `hazard_continuation_curve(mfe_mae_df, bars=[1,2,3,6]) -> dict` (доля окон с продолжением благоприятного движения через n баров; timeout = первый бар где hazard <10%); `summarize_exit_stats(mfe_mae_df) -> dict` (`SL = q90 MAE будущих победителей` где победитель = MFE_net>0, `TP = медиана MFE победителей`, оба в ATR); CLI-отчёт `DATA/oco_straddle/data_check.json` (+ `mfe_mae.csv`, `isotonic.csv`, `hazard.json` — вход для выбора канонов Task 4).
+- Consumes: `DATA/Nero_train_labeled.csv` etc. + `MT/MQL4/Files/XAUUSD_*OHLC.csv` или `MT/MQL4/Files/H1/*.csv` (OHLC для исполнения), `ML/reports/entry_based_movement_filter_freeze_scores.csv` (время окон). Три разные ATR-роли (аудит У6, единицы не смешивать): геометрия сделок и MFE/MAE-статистика — `atr14` того же OHLC (p50≈3.4); quiet-ratio — Nero `ATR` (Atr.Slow) / `fractal_atr` (idx 21); таргет Stage C — Nero `ATR` (p50≈3.0). Масштабы близки (×1.1), эквивалентность не предполагается — раскрыто в Limitations отчёта.
+- Produces (аудит В4: имена строго по коду, без несуществующих функций): `check_oco_data() -> dict` с `coverage` (total_n/selected_n по сплитам), `daily_top5_sample` (покрытие дневного топ-5% — инлайн-блок вместо отдельной `compute_daily_top5_coverage`), `ohlc_rows`, `ohlc_path`, `quiet_stats` + `quiet_recommended_x` + `quiet_status` (инлайн-блок «затишья» вместо отдельной `atr_ratio_stats`; `ratio = ATR_long/ATR_short`, `x ∈ {1.15,1.2,1.25,1.3}`, выбор где `share 5–20%` и прогноз `N_val_eval ≥ 100`), `entry_match_rate` (доля selected-окон с OHLC-баром; гейт ≥0.99 — preflight 07-02), `duplicate_time_keys` (`{ohlc, scores}`; гейт `ohlc==0`; дубли в scores — легитимные разные события одного бара, ~3557, раскрытие не провал; НЕ `time_position_mismatches` из 07-02 — там другая семантика: source_row_idx↔time alignment), `warnings` (в т.ч. число баров scores вне среза OHLC), `param_stats` (`n_triggered/n_clean/d_star/exits/hazard/skipped`) + `param_stats_status` (`OK`/`DIAGNOSTIC_ONLY`/`SKIPPED_NO_PAST`/`ABORT_NO_TRIGGERS`); `validate_entry_time_contract(scores, ohlc) -> dict` (`warnings` + `missing_n`; полный term-контракт `feature_time ≤ ... ≤ entry_open` проверяется наличием бара сигнала и исполнением строго на `open[t+1+]` в stage_b — раскрыто здесь, а не обещано строкой); `atr_missing_rate(df) -> float`; `load_quiet_ratio(...) -> Series|None`; `compute_trigger_mfe_mae(windows, ohlc, d_grid, horizon_bars, spread, slippage) -> pd.DataFrame` (**статистика параметров, только train+val_select**: для каждого сработавшего окна MFE/MAE от цены триггера по сработавшей ноге, в единицах ATR; отличие от `API/signal_research.py` — там MFE/MAE от `close[t]` по стороне направленного сигнала, здесь — от `trigger ± d·ATR` по сработавшей ноге стрэддла; TTL=H first-touch, окно entry-anchored, `exec_idx` в записи, `df.attrs["skipped"]` со счётчиками); `isotonic_breakout_curve(mfe_mae_df) -> (curve, d_star)` (хвостовые P(MFE_net>0 | пробой>k), k в ATR 0.3–2.0 шаг 0.1; `d_star` = минимальный k где Wilson-низ >0 и доля ≥10%); `hazard_continuation_curve(df, bars=[1,2,3,6]) -> dict` (entry-anchored доли продолжения; timeout = первый бар где hazard <10%); `summarize_exit_stats(df) -> dict` (`SL = q90 MAE будущих победителей`, `TP = медиана MFE победителей`, оба в ATR); CLI-отчёт `DATA/oco_straddle/data_check.json` (+ `mfe_mae.csv`, `isotonic.csv`, `hazard.json` — вход для выбора канонов Task 4).
 
 **Методология:** `01-raw-data-inventory` (источник, формат, producer, момент доступности полей), `03-feature-contract-leakage` (feature contract, future-derived, online mismatch), `02-data-pipeline` (эмбарго, нормализация построчно), `06-temporal-split` (embargo 24h уже в freeze-config). Если `check_data.py` из pair-spread уже есть — переиспользовать паттерн потоковой проверки.
 
@@ -273,14 +275,19 @@ def test_atr_missing_flags(tmp_path):
 def test_ohlc_time_join_real_smoke():
     # K3: на реальных файлах time в scores = datetime64, в OHLC = object.
     # Тест ловит dtype-mismatch join, который синтетика (обе стороны datetime) не видит.
+    # Аудит К5 (измерено 2026-09-21): 141 бар scores отсутствует в H1-экспорте, но ВСЕ
+    # selected-окна покрыты (missing среди selected == 0) — гейтим только selected.
     import pytest
     p = Path("MT/MQL4/Files/XAUUSD_H1_OHLC.csv")
     if not p.exists():
         pytest.skip("no ohlc")
     scores = pd.read_csv("ML/reports/entry_based_movement_filter_freeze_scores.csv", parse_dates=["time"])
     ohlc = pd.read_csv(p, sep=";", parse_dates=["time"])
-    res = mod.validate_entry_time_contract(scores, ohlc)
+    res = mod.validate_entry_time_contract(scores[scores["selected"] == True], ohlc)
     assert res["missing_n"] == 0
+    res_all = mod.validate_entry_time_contract(scores, ohlc)
+    assert res_all["missing_n"] > 0  # несSelected-бары вне среза OHLC — раскрываются в warnings
+    assert "missing_ohlc_bar" in res_all["warnings"]
 
 def test_check_oco_data_smoke():
     # smoke на реальных артефактах — требует наличия файлов, иначе skip
@@ -289,12 +296,14 @@ def test_check_oco_data_smoke():
         pytest.skip("no freeze scores")
     res = mod.check_oco_data()
     assert "val_eval" in res["coverage"]
-    assert res["val_eval"]["selected_n"] == 333
+    assert res["coverage"]["val_eval"]["selected_n"] == 333  # аудит К3: ключ coverage
 
 def test_trigger_mfe_mae_from_trigger_not_close():
     # B7: MFE/MAE меряются от цены ТРИГГЕРА по сработавшей ноге, а не от close[t].
     # entry=100 ATR=10 d=0.5 => upper=105; бар t+1 high=110 low=104, выход t+3 open=108.
-    # BUY-нога: MFE=(110-105)/10=0.5 ATR, MAE=(105-104)/10=0.1 ATR (а не от 100!).
+    # BUY-нога, окно удержания t+1..t+3 (horizon=3, entry-anchored; exec=t+1):
+    # MFE=(110-105)/10=0.5 ATR, MAE=(105-min(104,103,102))/10=0.3 ATR (а не от 100!).
+    # Семантика зафиксирована (аудит К4): MAE/MFE на ПОЛНОМ окне удержания — логично для SL.
     import pandas as pd
     times = pd.date_range("2023-01-02", periods=6, freq="h")
     ohlc = pd.DataFrame({"time": times, "open":[100,101,102,103,104,108],
@@ -304,7 +313,30 @@ def test_trigger_mfe_mae_from_trigger_not_close():
     df = mod.compute_trigger_mfe_mae(wins, ohlc, d_grid=(0.5,), horizon_bars=3)
     assert len(df) == 1 and df.loc[0,"side"] == "BUY"
     assert abs(df.loc[0,"mfe_atr"] - 0.5) < 1e-9
-    assert abs(df.loc[0,"mae_atr"] - 0.1) < 1e-9
+    assert abs(df.loc[0,"mae_atr"] - 0.3) < 1e-9
+
+def test_trigger_mfe_mae_ttl_first_touch():
+    # K7: касания на t+1 нет, первое касание upper на t+2 → exec_idx=2, окно удержания 2..5.
+    import pandas as pd
+    times = pd.date_range("2023-01-02", periods=7, freq="h")
+    ohlc = pd.DataFrame({"time": times, "open":[100,101,102,103,104,105,106],
+                         "high":[101,101,106,107,108,109,110], "low":[99,99,100,101,102,103,104],
+                         "close":[100,101,103,104,105,106,107], "ATR":[10]*7,
+                         "atr14":[10]*7})
+    wins = pd.DataFrame({"time":[times[0]]})  # без ATR/close: явный join даёт atr14/close (аудит К2)
+    df = mod.compute_trigger_mfe_mae(wins, ohlc, d_grid=(0.5,), horizon_bars=3)
+    assert len(df) == 1 and df.loc[0,"side"] == "BUY" and int(df.loc[0,"exec_idx"]) == 2
+    assert abs(df.loc[0,"mfe_atr"] - 0.3) < 1e-9  # max high 2..4 =108, (108-105)/10
+    assert abs(df.loc[0,"mae_atr"] - 0.5) < 1e-9  # min low 2..4 =100, (105-100)/10
+
+def test_trigger_mfe_mae_empty_is_not_silent():
+    # K2: все окна без ATR и без atr14 → пустой df + счётчики (вызывающий код даёт ABORT).
+    import pandas as pd
+    times = pd.date_range("2023-01-02", periods=4, freq="h")
+    ohlc = pd.DataFrame({"time": times, "open":[1]*4, "high":[2]*4, "low":[0.9]*4, "close":[1.5]*4})
+    wins = pd.DataFrame({"time":[times[0]]})
+    df = mod.compute_trigger_mfe_mae(wins, ohlc, d_grid=(0.5,), horizon_bars=3)
+    assert df.empty and df.attrs["skipped"]["missing_atr"] == 1
 
 def test_isotonic_curve_monotone_and_selects_d():
     # isotonic-кривая монотонна; d = минимальный k с нижней границей Wilson-CI >0 и долей ≥10%
@@ -350,6 +382,12 @@ OHLC_CANDIDATES = [
     REPO_ROOT / "DATA/XAUUSD_H1_OHLC.csv",
 ]
 
+# Издержки round-trip в единицах цены (аудит К1, 2026-09-21: bare spread/slippage в
+# check_oco_data давали NameError — теперь единый источник для вызова статистики и hazard-блока).
+# Тот же canonical-набор что в stage_a/stage_b (модули плоские, константы не шарятся между файлами).
+SPREAD_CANON = 0.4
+SLIPPAGE = 0.2
+
 def atr_missing_rate(df: pd.DataFrame, col: str = "ATR") -> float:
     if col not in df.columns:
         return 1.0
@@ -375,8 +413,9 @@ def load_quiet_ratio(nero_path: Path = REPO_ROOT / "MT/MQL4/Files/Nero_XAUUSD.cs
     Возвращает только train+val_select (time <= 2023-01-01). None, если источник недоступен.
     Контракт формата (проверен 2026-09-19 на реальных данных): raw Nero — 22 поля (idx 0-21,
     последнее = FractalAtr, shift отсутствует), labeled — 23 поля (shift добавлен как idx 22).
-    idx 21 = fractal_atr в обеих раскладках (p50=0.90, NaN=0). Guard ниже делает сдвиг формата
-    явной ошибкой вместо молчаливого мусора.
+    idx 21 = fractal_atr в обеих раскладках (p50 ratio ATR/fractal_atr ≈ 0.94, NaN fractal_atr = 0;
+    аудит У1: «p50=0.90» читалось как статистика самого fractal_atr — исправлено).
+    Guard ниже делает сдвиг формата явной ошибкой вместо молчаливого мусора.
     """
     if not nero_path.exists():
         return None
@@ -403,30 +442,55 @@ def compute_trigger_mfe_mae(windows: pd.DataFrame, ohlc: pd.DataFrame, d_grid=(0
     для статистики это два условных исхода, выбор худшего делает только stage_b.
     Считать ТОЛЬКО на train+val_select (time <= 2023-01-01); вызов на val_eval запрещён
     до заморозки канонов (проверяется вызывающим кодом через max(windows.time)).
+    TTL ордера = horizon_bars (amendment К7, 2026-09-21): ордер живёт бары t+1..t+H,
+    срабатывает первое касание любой ноги; вторая нога снимается OCO. Касание обеих ног
+    на ОДНОМ exec-баре — whipsaw (разбор в stage_b); касания на РАЗНЫХ барах — побеждает
+    первое по времени (пессимизм не нужен). MFE/MAE меряются от цены триггера за H баров
+    ПОСЛЕ exec-бара (entry-anchored — период удержания, согласован со stage_b timeout).
     """
     o = ohlc.copy()
     o["time"] = pd.to_datetime(o["time"])
     o = o.sort_values("time").reset_index(drop=True)
     idx = {t: i for i, t in enumerate(o["time"])}
     recs = []
+    skipped = {"missing_time": 0, "missing_atr": 0, "missing_close": 0, "no_trigger_in_TTL": 0}
     for _, w in windows.iterrows():
         t = pd.to_datetime(w["time"])
         if t not in idx:
+            skipped["missing_time"] += 1
             continue
         i = idx[t]
-        atr = float(w["ATR"]) if ("ATR" in w and pd.notna(w["ATR"]) and float(w["ATR"]) > 0) else np.nan
-        base = float(w["close"]) if ("close" in w and pd.notna(w["close"])) else float(o.loc[i, "close"])
-        if not (atr > 0):
+        # ATR (аудит К2): явный приоритет — колонка окна → atr14 того же OHLC (единицы
+        # исполнения, согласованные со stage_b) → пропуск со счётчиком. Молчаливого nan нет.
+        if "ATR" in w and pd.notna(w["ATR"]) and float(w["ATR"]) > 0:
+            atr = float(w["ATR"])
+        else:
+            aval = o.loc[i, "atr14"] if "atr14" in o.columns else None
+            if aval is None or pd.isna(aval) or float(aval) <= 0:
+                skipped["missing_atr"] += 1
+                continue
+            atr = float(aval)
+        if "close" in w and pd.notna(w["close"]):
+            base = float(w["close"])
+        elif "close" in o.columns and pd.notna(o.loc[i, "close"]):
+            base = float(o.loc[i, "close"])
+        else:
+            skipped["missing_close"] += 1
             continue
         for d in d_grid:
             upper, lower = base + d * atr, base - d * atr
-            bar = o.loc[i + 1] if i + 1 < len(o) else None
-            if bar is None:
+            # TTL-поиск exec-бара: первое касание в t+1..t+H (amendment К7)
+            exec_j, hit_up, hit_dn = None, False, False
+            for j in range(i + 1, min(i + 1 + horizon_bars, len(o))):
+                hu, hd = o.loc[j, "high"] >= upper, o.loc[j, "low"] <= lower
+                if hu or hd:
+                    exec_j, hit_up, hit_dn = j, bool(hu), bool(hd)
+                    break
+            if exec_j is None:
+                skipped["no_trigger_in_TTL"] += 1
                 continue
-            hit_up, hit_dn = bar["high"] >= upper, bar["low"] <= lower
-            if not (hit_up or hit_dn):
-                continue
-            win = o.iloc[i + 1: i + 1 + horizon_bars]
+            bar = o.loc[exec_j]
+            win = o.iloc[exec_j: exec_j + horizon_bars]  # entry-anchored удержание
             if win.empty:
                 continue
             sides = []
@@ -442,14 +506,16 @@ def compute_trigger_mfe_mae(windows: pd.DataFrame, ohlc: pd.DataFrame, d_grid=(0
                 else:
                     mfe = (trig - float(win["low"].min())) / atr
                     mae = (float(win["high"].max()) - trig) / atr
-                # пробой за уровень (насколько глубоко зашли за триггер на баре исполнения)
+                # пробой за уровень — глубина захода за триггер на exec-баре
                 brk = ((float(bar["high"]) - trig) / atr) if side == "BUY" else ((trig - float(bar["low"])) / atr)
                 recs.append({"time": t, "d": d, "side": side, "whipsaw": bool(hit_up and hit_dn),
-                             "trigger_price": trig, "atr": atr,
+                             "trigger_price": trig, "atr": atr, "exec_idx": int(exec_j),
                              "mfe_atr": mfe, "mae_atr": mae,
                              "mfe_net_win": int(mfe * atr - (spread + slippage) > 0),
                              "breakout_atr": brk})
-    return pd.DataFrame(recs)
+    out = pd.DataFrame(recs)
+    out.attrs["skipped"] = skipped
+    return out
 
 def _wilson_lower(k: int, n: int, z: float = 1.0) -> float:
     """Нижняя граница Wilson CI доли (z=1.0 ≈ 68%, консервативно для малой выборки)."""
@@ -553,7 +619,8 @@ def check_oco_data() -> dict:
         res["ohlc_rows"] = int(len(ohlc))
         # «Затишье»: ratio = ATR_long / ATR_short. Источник зафиксирован — Nero_XAUUSD.csv:
         #   ATR_long = `ATR` (Atr.Slow), ATR_short = `fractal_atr` (idx 21 в fractal0)
-        #   (docs/dataset_description.md:15,72). В `XAUUSD_*_OHLC.csv` этих колонок нет (есть atr14).
+        #   (docs/dataset_description.md:21,72 — строка 21: ATR=Atr.Slow; строка 72: fractal_atr idx 21).
+        #   В `XAUUSD_*_OHLC.csv` этих колонок нет (есть atr14).
         # Распределение строится только на train+val_select (time <= 2023-01-01), чтобы не подсматривать OOS.
         # Ветка не пропускается молча: статус пишется в data_check.json.
         ratio = load_quiet_ratio()
@@ -575,34 +642,58 @@ def check_oco_data() -> dict:
             res["quiet_recommended_x"] = min(candidates, key=lambda x: abs((ratio > x).mean() - 0.10)) if candidates else None
             res["quiet_status"] = "OK" if candidates else "DIAGNOSTIC_ONLY"
         # --- статистика параметров для канонов Task 4: ТОЛЬКО train+val_select, time<=2023-01-01 ---
-        # Окна берутся из scores.csv (там нет close/ATR) — close/ATR подтягиваются из OHLC
-        # fallback-веткой compute_trigger_mfe_mae (atr14>0, иначе пропуск со счётчиком).
+        # ATR/close джойнятся ЯВНО из того же OHLC (atr14/close по time) до вызова —
+        # scores.csv их не содержит (аудит В3). Единицы статистики = единицы исполнения (У6).
+        # entry_match_rate — метрика preflight 07-02 (аудит В4). Duplicate-метрика — НЕ
+        # time_position_mismatches из 07-02 (там семантика: source_row_idx↔time alignment,
+        # analyze_regression_updn_already_moved_audit.py:266-280); дубли time в scores.csv —
+        # легитимные разные фрактальные события одного бара (3557 шт., измерено 2026-09-21;
+        # A3: «duplicate timestamps ... разные события одного бара») — гейт только на OHLC.
+        sel_all = scores[scores["selected"] == True]
+        res["entry_match_rate"] = float(sel_all["time"].isin(ohlc["time"]).mean()) if len(sel_all) else 0.0
+        res["duplicate_time_keys"] = {"ohlc": int(ohlc["time"].duplicated().sum()),
+                                      "scores": int(scores["time"].duplicated().sum())}
+        overall_missing = set(scores["time"]) - set(ohlc["time"])
+        res["warnings"] = []
+        if overall_missing:
+            # 141 бар scores отсутствует в H1-экспорте (измерено 2026-09-21, все selected покрыты);
+            # разные барные срезы источников — раскрытие для Limitations отчёта.
+            res["warnings"].append(f"overall_missing_ohlc_bars={len(overall_missing)}")
         past = scores[(scores["split"].isin(["train", "val_select"])) & (scores["selected"] == True)]
         past = past[past["time"] <= pd.Timestamp("2023-01-01")]
         if ohlc_path is None or past.empty:
             res["param_stats_status"] = "SKIPPED_NO_PAST"
         else:
-            mm = compute_trigger_mfe_mae(past[["time"]], ohlc, d_grid=(0.5, 1.0, 1.5), horizon_bars=6)
+            ohlc_small = ohlc[["time", "close", "atr14"]].copy()
+            ohlc_small["time"] = pd.to_datetime(ohlc_small["time"])
+            past_j = past[["time"]].merge(ohlc_small, on="time", how="left").rename(
+                columns={"close": "close", "atr14": "ATR"})
+            mm = compute_trigger_mfe_mae(past_j, ohlc, d_grid=(0.5, 1.0, 1.5), horizon_bars=6,
+                                         spread=SPREAD_CANON, slippage=SLIPPAGE)
+            mm_skipped = getattr(mm, "attrs", {}).get("skipped", {})
+            if mm.empty:
+                # Аудит К2: пустая статистика — громкий ABORT, а не молчаливые константы.
+                res["param_stats_status"] = "ABORT_NO_TRIGGERS"
+                res["param_stats_skipped"] = mm_skipped
+                return res
             mm_nw = mm[~mm["whipsaw"]]  # isotonic/SL/TP — по чистым срабатываниям; whipsaw отдельно
             curve, d_star = isotonic_breakout_curve(mm_nw)
             exits = summarize_exit_stats(mm_nw)
-            # hazard: continued_b = 1 если close[t+b] благоприятно vs триггера net издержек
+            # hazard entry-anchored: continued_b по close[exec+b] vs триггера net издержек
             ohlc_t = ohlc.copy()
             ohlc_t["time"] = pd.to_datetime(ohlc_t["time"])
             ohlc_t = ohlc_t.sort_values("time").reset_index(drop=True)
-            t2i = {t: i for i, t in enumerate(ohlc_t["time"])}
             hz_recs = []
             for _, r in mm_nw.iterrows():
-                i = t2i.get(pd.to_datetime(r["time"]))
-                if i is None:
-                    continue
+                e = int(r["exec_idx"])
                 trig = float(r["trigger_price"])
                 for b in (1, 2, 3, 6):
-                    if i + b >= len(ohlc_t):
+                    if e + b >= len(ohlc_t):
                         continue
-                    c = float(ohlc_t.loc[i + b, "close"])
+                    c = float(ohlc_t.loc[e + b, "close"])
                     fav = (c - trig) if r["side"] == "BUY" else (trig - c)
-                    hz_recs.append({"bars_held": b, "continued": int(fav - (spread + slippage) > 0)})
+                    hz_recs.append({"bars_held": b,
+                                    "continued": int(fav - (SPREAD_CANON + SLIPPAGE) > 0)})
             hz = hazard_continuation_curve(pd.DataFrame(hz_recs)) if hz_recs else \
                 {"bars": [1, 2, 3, 6], "hazard": [], "timeout_bars": 6}
             out_dir = REPO_ROOT / "DATA/oco_straddle"
@@ -611,7 +702,8 @@ def check_oco_data() -> dict:
             curve.to_csv(out_dir / "isotonic.csv", index=False)
             (out_dir / "hazard.json").write_text(json.dumps(hz, indent=2), encoding="utf-8")
             res["param_stats"] = {"n_triggered": int(len(mm)), "n_clean": int(len(mm_nw)),
-                                  "d_star": d_star, "exits": exits, "hazard": hz}
+                                  "d_star": d_star, "exits": exits, "hazard": hz,
+                                  "skipped": mm_skipped}
             res["param_stats_status"] = "OK" if exits.get("status") == "OK" else "DIAGNOSTIC_ONLY"
     return res
 
@@ -635,9 +727,9 @@ git add statistics/oco_straddle/check_data.py tests/test_oco_straddle_check_data
 git commit -m "Add OCO data-check: OHLC alignment and ATR coverage"
 ```
 
-**Обязательные проверки:** source alignment PASS, `entry_match_rate≥0.99`, `time_position_mismatches==0` (как в `2026-07-02-regression-updn-already-moved-audit.md` preflight), `ATR` не нормализуется и доступен на баре сигнала.
+**Обязательные проверки:** `entry_match_rate≥0.99` и `duplicate_time_keys.ohlc==0` (дубли ключей времени в OHLC; гейт только на OHLC — дубли time в scores.csv, ~3557, легитимны: это разные фрактальные события одного бара, A3) считаются в `check_oco_data` и лежат в `data_check.json`; `ATR` (atr14) не нормализуется и доступен на баре сигнала; `warnings` с числом баров вне среза OHLC непуст ожидаемо (141 бар, все non-selected) — это раскрытие, не провал. Примечание: `time_position_mismatches` из preflight `2026-07-02-regression-updn-already-moved-audit.md` — другая метрика (source_row_idx↔time alignment labeled-фрейма, `analyze_regression_updn_already_moved_audit.py:266-280`); к scores↔OHLC join она неприменима и здесь не воспроизводится.
 
-**Проекция N (Q2):** 60.4% выбранных окон `val_eval` идут с зазором <6ч. При ограничении «одна позиция одновременно» greedy non-overlap даёт ≈217 сделок при длительности 3h и ≈145 при 6h из 333 окон; часть окон не даст триггера. Измеренные trigger-доли на 333 окнах val_eval (геометрия, без PnL): размещение от close — d=0.5: 99% (H3) / 100% (H6), d=1.0: 80%/94%, d=1.5: 51%/75%; corridor N=20 за 6 баров — d=0.5: 43%, d=1.0: 34% (corridor-семья даст заметно меньше сделок — учитывать в N-гейте). Whipsaw (оба триггера в баре t+1, H3): d=0.5 — 37.5%, d=1.0 — 7.5%, d=1.5 — 1.2%: пессимистичный контракт наиболее нагружен на d=0.5. Отчёт обязан показать фактический N сделок; при N<100 вердикт CANDIDATE (N≥100) недостижим.
+**Проекция N (Q2, семантика TTL=H — amendment К7):** 60.4% выбранных окон `val_eval` идут с зазором <6ч. При ограничении «одна позиция одновременно» greedy non-overlap даёт ≈217 сделок при длительности 3h и ≈145 при 6h из 333 окон; часть окон не даст триггера. Измеренные trigger-доли на 333 окнах val_eval (геометрия, без PnL, первое касание в окне t+1..t+H): размещение от close — d=0.5: 99% (H3) / 100% (H6), d=1.0: 80%/94%, d=1.5: 51%/75%; corridor N=20 за 6 баров — d=0.5: 43%, d=1.0: 34% (corridor-семья даст заметно меньше сделок — учитывать в N-гейте). Для справки (диагностика, не контракт): only-next-bar доли были бы 80%/36%/13%. Whipsaw: в ОКНЕ H3 (обе ноги сработали где-то в t+1..t+3) — d=0.5: 37.5%, d=1.0: 7.5%, d=1.5: 1.2%; на EXEC-баре (обе ноги в баре срабатывания — именно этот случай покрывает пессимистичный контракт) — d=0.5: 12.0%, d=1.0: 0%, d=1.5: 0% (измерено 2026-09-21; старая подпись «в баре t+1» исправлена — аудит В1). Касания ног на разных барах — побеждает первое, пессимизм не применяется. Отчёт обязан показать фактический N сделок и `ambiguous_same_bar_rate` по exec-бару; при N<100 вердикт CANDIDATE (N≥100) недостижим.
 
 **Критерий завершения:** `data_check.json` показывает покрытие по всем split и путь к OHLC; предупреждения отсутствуют или документированы.
 
@@ -651,7 +743,8 @@ git commit -m "Add OCO data-check: OHLC alignment and ATR coverage"
 
 **Interfaces:**
 - Consumes: `frozen_loader.load_selected_windows(split_filter="val_eval")` (окна) — глобальный топ-5% + дневной топ-5% вариант, OHLC (open/high/low/close, ATR), `DATA/Nero_*` если нужно для фрактальных цен (опционально), статистика `ATR_short / ATR_long` для обратной стратегии.
-- Produces: `compute_already_moved(rows, ohlc, fractal_prices, horizons=(3,6)) -> pd.DataFrame` (колонки `already_up_share`, `already_dn_share`, `share_already_abs_over_50pct`); `idealized_payoff(row, ohlc_window, d_grid=(0.5,1.0,1.5), spread=0.4, slippage=0.2, placement="close" | "corridor") -> dict[d, payoff]` где `payoff = max(0, max_high - (entry + d·ATR) , (entry - d·ATR) - min_low) - spread - slippage`; `summarize_stage_a(df) -> dict` с медианой already-доли, долей ≥50%/100% и медианным payoff по каждой `d` (разрез по `placement` в текущем коде не реализован — добавляется вместе с corridor-вариантом); `stage_a_kill(metrics) -> (killed: bool, reasons: list)`. Дополнительно: `compute_daily_top5_windows(scores_df) -> DataFrame` (топ-5% внутри каждых календарных суток) и `compute_quiet_windows(...)` для обратной стратегии.
+- Produces: `compute_already_moved(rows, ohlc, fractal_prices, horizons=(3,6)) -> pd.DataFrame` (колонки `already_up_share`, `already_dn_share`, `share_already_abs_over_50pct`); `idealized_payoff_for_row(row, window, d, spread=SPREAD_CANON, slippage=SLIPPAGE) -> dict` (один d; цикл по `d_grid=(0.5,1.0,1.5)` — в вызывающем коде; аудит У3: имя в Produces синхронизировано с кодом/тестами) где `payoff = max(0, max_high - (entry + d·ATR) , (entry - d·ATR) - min_low) - spread - slippage`; `summarize_stage_a(df) -> dict` с медианой already-доли, долей ≥50%/100% и медианным payoff по каждой `d` (разрез по `placement` в текущем коде не реализован — см. добор ниже); `stage_a_kill(metrics) -> (killed: bool, reasons: list)` (имя историческое, семантика ROOM/NO_ROOM).
+- **Реализуется в Task 3 дополнительно (до прогона Stage A):** `compute_daily_top5_windows(scores_df) -> DataFrame` (топ-5% внутри каждых календарных суток, порог n≥10), `compute_quiet_windows(...)` для семьи «затишья», placement-разрез payoff (`close | corridor`) в `summarize_stage_a`. Тесты на daily top-5 и quiet-окна добавляются вместе с этим кодом (аудит У3 — по образцу B5 в Task 4).
 
 **Already-moved контракт (заморожен до запуска, B2; знаменатель подтверждён пользователем 2026-09-19 — «полная амплитуда от фрактала»):**
 - `reference_price = fractal0_price` окна (фрактал, породивший сигнал; цена из Nero — как в аудите 07-02), `decision_price = close[t]` (момент выставления ордеров), окно = следующие `H ∈ {3,6}` H1-баров после `t`.
@@ -832,7 +925,7 @@ git add statistics/oco_straddle/stage_a.py tests/test_oco_straddle_stage_a.py
 git commit -m "Add OCO Stage A: idealized payoff and already-moved diagnostic"
 ```
 
-**Обязательные проверки (06b, 05):** `future high/low` помечены `future-derived` и запрещены для признаков; oracle-потолок не считается качеством модели; `zero-spread` только диагностический; `median payoff` считается на frozen OOS (`val_eval`), не на `val_select`.
+**Обязательные проверки (06b, 05):** `future high/low` помечены `future-derived` и запрещены для признаков; oracle-потолок не считается качеством модели; `zero-spread` только диагностический; `median payoff` считается на frozen OOS (`val_eval`), не на `val_select`. Обоснование по 06b (аудит ВО2): Stage A — предрегистрированный бинарный ROOM/NO_ROOM-gate, а НЕ oracle-выбор зон/параметров (d_star/SL/TP/timeout берутся из train+val_select Task 2; Stage B не выбирает d из Stage A) — test-split для oracle-выбора не используется; последующий прогон Stage B на том же val_eval идёт со сниженным статусом (RESEARCH_ONLY, CANDIDATE только через новый проверочный цикл) — это прямо разрешённая 06b опция «отдельный split или явно сниженный статус».
 
 **Раскрытие (U8):** Stage A payoff вычитает `spread+slippage = 0.6`, тогда как протокол брэйншторма (`docs/archive/qoder/brainstorm-protocols.md`, секция OCO) предписывает `плечо k·ATR + 2×спред` (0.8 при canonical 0.4). 0.6 — оптимистичный oracle-потолок, расхождение 0.2/окно обязательно указывается в `Limitations` отчёта.
 
@@ -849,7 +942,7 @@ git commit -m "Add OCO Stage A: idealized payoff and already-moved diagnostic"
 **Interfaces:**
 - Consumes: `frozen_loader.load_selected_windows("val_eval")` (глобальный топ-5% + дневной топ-5% + окна «затишья»), OHLC-ряды `M5` для проверки внутрибаровой хронологии (M1 в проекте отсутствует — в `MT/MQL4/Files/` только `<SYM>_M5_OHLC.csv`; диагностика возможна только на M5), `stage_a.D_GRID=(0.5,1.0,1.5)`, cost-модель, сетка выходов `SL/TP 1–3 ATR` и `trailing = SL`.
 - Produces (скелет в этом плане): `@dataclass OcoTrade(entry_time, exit_time, side, entry_price, exit_price, pnl_gross, pnl_net, exit_reason, d, spread_mode)`; `run_oco_backtest(windows, ohlc, d, spread=0.4, slippage=0.2, horizon_bars=3, fill_contract="pessimistic") -> list[OcoTrade]` (в скелете реализован только `fixed_H`/timeout, пессимистичный whipsaw по худшей стороне); `select_canonical_params(param_stats: dict) -> list[dict]` (**замена грида 396**: собирает 2–3 канона из статистики Task 2 — `d_star` из isotonic + челленджеры `d_star±0.5`, `SL/TP` из `summarize_exit_stats`, `timeout` из хазарда; вызывается ДО просмотра val_eval PnL, результат фиксируется в `DATA/oco_straddle/canonical.json`); `profit_factor(pnls) -> float`; `stationary_bootstrap_ci(pnls, expected_block, n_resamples=10000, seed=0) -> float` (BS_p05); `yearly_pf(trades) -> dict[year, PF]`.
-- **Реализуется в Task 4 дополнительно (до прогона Stage B), B5:** `fixed_SL_TP` (`SL/TP ∈ 1–3 ATR`), `trailing = SL`, `placement = close | corridor`, горизонт H6, поля `placement/sl/tp/exit_mode` в `OcoTrade`, `ambiguous_same_bar_rate`, ограничение «одна позиция одновременно» (зазор ≥ длительности сделки; иначе пропуск + счётчик), `effective_profit_years`, `compare_vs_baseline` (time+ATR baseline). Тесты на TP/SL, trailing, overlap/one-position и ambiguous-rate добавляются вместе с этим кодом (Self-Review ниже это фиксирует явно).
+- **Реализуется в Task 4 дополнительно (до прогона Stage B), B5:** `fixed_SL_TP` (`SL/TP ∈ 1–3 ATR`), `trailing = SL`, `placement = close | corridor`, горизонт H6, поля `placement/sl/tp/exit_mode` в `OcoTrade`, `ambiguous_same_bar_rate` (**считается по exec-бару**: доля сделок где обе ноги коснулись в баре срабатывания; атрибуция «в окне H3» запрещена — аудит В1), ограничение «одна позиция одновременно» (зазор ≥ длительности сделки; иначе пропуск + счётчик), `effective_profit_years`, `compare_vs_baseline` (time+ATR baseline), `export_trade_bars(trades, ohlc) -> pd.DataFrame` (**питает Stage D**: `stage_b_bars.csv` с колонками `trade_id,bars_held,close,mae_so_far_atr,mfe_so_far_atr,momentum_2b_atr` — побаровые MAE/MFE-so-far от цены входа в ATR; аудит У5). Тесты на TP/SL, trailing, overlap/one-position, ambiguous-rate и bars-экспорт добавляются вместе с этим кодом (Self-Review ниже это фиксирует явно).
 
 **Execution contract (предрегистрирован, пессимистичный):**
 - OHLC трактуется как `mid`; спред — `full bid-ask spread` как неблагоприятный сдвиг: для `BUY STOP` `fill = trigger + spread/2 + slippage`, для `SELL STOP` `fill = trigger - spread/2 - slippage` (методология 12: SL-триггер по исполнимой стороне).
@@ -861,7 +954,7 @@ git commit -m "Add OCO Stage A: idealized payoff and already-moved diagnostic"
 - Вердикт: на `val_eval` оценивается ОДИН РАЗ каждый из 2–3 канонов `select_canonical_params` (d_star ± челленджеры × placement close/corridor × SL/TP/timeout из статистики) на `canonical spread 0.4`; лучший канон затем проверяется `backtest` + robustness (yearly, `BS_p05` stationary, `effective_profit_years`). `Stress spread 0.8` — не отдельный перебор для вердикта, а проверка прочности выбранного канона (методология 12). Сетка `d ∈ {0.5,1.0,1.5}` / `SL/TP ∈ 1–3 ATR` / `H3/H6` сохраняется только как диагностическое пространство Task 2 (оценка MFE/MAE/хазарда на train+val_select) и Stage A (потолок) — в Stage B PnL-перебора по ней нет: PnL val_eval смотрят ровно 2–3 канона. Popt-перебор «возьмём максимум PF из 396» запрещён (проклятие победителя на 333 окнах).
 - Одна позиция одновременно; пирамидинг запрещён.
 
-**Search budget (честный перечень осей, методология 16):** Stage B: 2–3 канона × `placement`(2: close/corridor) × `семья окон`(3: глобальный top-5%, дневной top-5%, затишье) ≈ 12–18 оценок на val_eval (каждая — одна оценка, без отбора по результату) + Stage C (1 meta-learner + порог, см. Task 6) + Stage D (2–3 exit-варианта, см. Task 7). Диагностический бюджет Task 2 (isotonic по k 0.3–2.0 шаг 0.1, квантили MAE/MFE, хазард по 4 барам) потрачен на train+val_select и в вердикт не входит. Stress-спред 0.8 не умножает сетку (проверка канона). Cumulative: movement-filter 32 + freeze 0 + oco ≈ 20–25 оценочных конфигураций (было бы ~396 при слепом гриде — отклонено как проклятие победителя). Вердикт ограничен `RESEARCH_ONLY` до нового проверочного цикла; `BS_p05`/stress-0.8 читаются как проверка прочности, а не доказательство.
+**Search budget (честный перечень осей, методология 16):** Stage B: 2–3 канона × `placement`(2: close/corridor) × `семья окон`(3: глобальный top-5%, дневной top-5%, затишье) ≈ 12–18 оценок на val_eval (каждая — одна оценка, без отбора по результату) + Stage C (1 meta-learner + порог, см. Task 6) + Stage D (2–3 exit-варианта, см. Task 7). Диагностический бюджет Task 2 (isotonic по k 0.3–2.0 шаг 0.1, квантили MAE/MFE, хазард по 4 барам) потрачен на train+val_select и в вердикт не входит. Stress-спред 0.8 не умножает сетку (проверка канона). Cumulative: movement-filter 32 + freeze 0 + oco ≈ 20–25 оценочных конфигураций (было бы 396 при слепом гриде — деривация: d(3) × placement(2) × exit_mode(22 = fixed_H 2 + SL×TP 16 + trailing 4) × семьи(3) = 396; отклонено как проклятие победителя, аудит ВО1). Вердикт ограничен `RESEARCH_ONLY` до нового проверочного цикла; `BS_p05`/stress-0.8 читаются как проверка прочности, а не доказательство.
 
 **Методология:** `12-backtest-costs` (gross/net раздельно, spread grid 1x/2x, slippage, requote/missed как допуск <5%; time+ATR baseline — источник `docs/audit/retrospective.md` (07-23) и 07-baseline-first, а не 12-backtest-costs), `11-robustness` (yearly PF, `effective_profit_years`, `BS_p05` через stationary bootstrap — iid bootstrap запрещён, `profit concentration` пакетом), `06-temporal-split` (sample_size_gate), `06b-oracle-preflight` (если oracle Stage A уже FAIL — Stage B не запускается).
 
@@ -910,6 +1003,23 @@ def test_whipsaw_takes_worst_side_even_if_other_profitable():
     assert trades[0].side == "SELL"
     assert trades[0].pnl_gross == -25.0
 
+def test_ttl_entry_on_later_bar():
+    # K7: TTL=H — касания на t+1 нет (high 101<105, low 99>95), первое касание на t+2 => 1 сделка.
+    ohlc = pd.DataFrame({"time":_times(7), "open":[100,101,102,103,104,105,106], "high":[101,101,106,107,108,109,110], "low":[99,99,100,101,102,103,104], "close":[100,101,103,104,105,106,107], "ATR":[10]*7})
+    windows = pd.DataFrame({"time": pd.to_datetime(["2023-01-02 00:00"]), "ATR":[10], "close":[100]})
+    trades = stage_b.run_oco_backtest(windows, ohlc, d=0.5, spread=0.4, slippage=0.2, horizon_bars=3, fill_contract="pessimistic")
+    assert len(trades) == 1
+    assert trades[0].side == "BUY"
+    assert trades[0].entry_time == pd.Timestamp("2023-01-02 02:00")
+
+def test_first_touch_wins_across_bars():
+    # K7: t+1 касается только lower (SELL-нога), t+2 — upper: побеждает первое касание, SELL.
+    ohlc = pd.DataFrame({"time":_times(7), "open":[100,101,102,103,104,105,106], "high":[101,101,110,108,109,110,111], "low":[99,90,100,101,102,103,104], "close":[100,95,103,104,105,106,107], "ATR":[10]*7})
+    windows = pd.DataFrame({"time": pd.to_datetime(["2023-01-02 00:00"]), "ATR":[10], "close":[100]})
+    trades = stage_b.run_oco_backtest(windows, ohlc, d=0.5, spread=0.4, slippage=0.2, horizon_bars=3, fill_contract="pessimistic")
+    assert len(trades) == 1
+    assert trades[0].side == "SELL"
+
 def test_gross_net_cost_separation():
     # B6: pnl_gross — до издержек, pnl_net = gross − (spread + slippage) = gross − 0.6
     ohlc = pd.DataFrame({"time":_times(6), "open":[100,101,102,103,104,105], "high":[101,106,104,105,106,107], "low":[99,100,100,101,102,103], "close":[100,102,103,104,105,106], "ATR":[10]*6})
@@ -940,7 +1050,8 @@ def test_yearly_pf_split():
 def test_select_canonical_params_two_to_three():
     # B8: из статистики Task 2 собирается 2-3 канона: d_star + челленджеры ±0.5,
     # SL/TP из статистики, timeout из хазарда. Без просмотра val_eval PnL.
-    stats = {"d_star": 1.0, "exits": {"SL_atr": 1.2, "TP_atr": 2.1, "status": "OK"},
+    stats = {"param_stats_status": "OK", "d_star": 1.0,
+             "exits": {"SL_atr": 1.2, "TP_atr": 2.1, "status": "OK"},
              "hazard": {"timeout_bars": 3}}
     cans = stage_b.select_canonical_params(stats)
     assert 2 <= len(cans) <= 3
@@ -948,6 +1059,12 @@ def test_select_canonical_params_two_to_three():
     assert ds[0] >= 0.3 and ds[-1] <= 2.0
     assert all(c["sl_atr"] == 1.2 and c["tp_atr"] == 2.1 and c["timeout_bars"] == 3 for c in cans)
     assert all(0.3 <= c["d"] <= 2.0 for c in cans)
+
+def test_select_canonical_params_refuses_without_stats():
+    # K2: нет статистики — ValueError, а не фабрикованные константы.
+    import pytest
+    with pytest.raises(ValueError):
+        stage_b.select_canonical_params({"param_stats_status": "ABORT_NO_TRIGGERS"})
 ```
 
 - [ ] **Step 2: Запустить — FAIL**
@@ -1004,7 +1121,7 @@ def stationary_bootstrap_ci(pnls: list[float], expected_block: int = 10, n_resam
             else:
                 i = (i + 1) % n
         sample = pnls[idx[:n]]
-        # cap как в statistics/pair_spread/backtest.py:123 — иначе inf в ресэмплах искажает квантиль
+        # cap как в statistics/pair_spread/backtest.py:145 — иначе inf в ресэмплах искажает квантиль
         pfs.append(min(profit_factor(sample), 1e6))
     return float(np.quantile(pfs, quantile))
 
@@ -1020,7 +1137,12 @@ def select_canonical_params(param_stats: dict) -> list[dict]:
     d_star (isotonic) + челленджеры ±0.5 в границах [0.3, 2.0]; SL/TP из
     summarize_exit_stats; timeout из хазарда. Результат пишется в
     DATA/oco_straddle/canonical.json вызывающим кодом (run_oco_straddle.py).
+    Аудит К2: при param_stats_status != OK — громкий ValueError (BLOCKED Stage B),
+    никаких молчаливых констант.
     """
+    if param_stats.get("param_stats_status") != "OK":
+        raise ValueError(f"refusing to build canonicals from {param_stats.get('param_stats_status')}: "
+                         "param statistics missing — Stage B BLOCKED")
     d_star = float(param_stats.get("d_star", 1.0))
     exits = param_stats.get("exits", {})
     hz = param_stats.get("hazard", {})
@@ -1046,8 +1168,8 @@ def run_oco_backtest(windows: pd.DataFrame, ohlc: pd.DataFrame, d: float, spread
         sig_time = pd.to_datetime(w["time"])
         if sig_time not in time_to_idx:
             continue
-        exec_idx = time_to_idx[sig_time] + 1
-        if exec_idx >= len(ohlc):
+        sig_idx = time_to_idx[sig_time]
+        if sig_idx + 1 >= len(ohlc):
             skipped["incomplete_horizon"] += 1
             continue
         # ATR: замороженный источник — колонка `atr14` того же OHLC, что и исполнение,
@@ -1070,13 +1192,20 @@ def run_oco_backtest(windows: pd.DataFrame, ohlc: pd.DataFrame, d: float, spread
             continue
         upper = entry_level_close + d * atr
         lower = entry_level_close - d * atr
-        bar = ohlc.loc[exec_idx]
-        hit_up = bar["high"] >= upper
-        hit_dn = bar["low"] <= lower
-        if not (hit_up or hit_dn):
+        # TTL=H (amendment К7): первое касание в барах t+1..t+H; вторая нога снимается OCO.
+        # Касания на разных барах — побеждает первое; обе ноги на одном баре — whipsaw ниже.
+        sig_idx = time_to_idx[sig_time]
+        exec_idx, hit_up, hit_dn = None, False, False
+        for j in range(sig_idx + 1, min(sig_idx + 1 + horizon_bars, len(ohlc))):
+            hu, hd = ohlc.loc[j, "high"] >= upper, ohlc.loc[j, "low"] <= lower
+            if hu or hd:
+                exec_idx, hit_up, hit_dn = j, bool(hu), bool(hd)
+                break
+        if exec_idx is None:
             skipped["no_trigger"] += 1
             continue
-        exit_idx = exec_idx + horizon_bars
+        bar = ohlc.loc[exec_idx]
+        exit_idx = exec_idx + horizon_bars  # timeout H баров ПОСЛЕ входа (entry-anchored)
         if exit_idx >= len(ohlc):
             skipped["incomplete_horizon"] += 1
             continue
@@ -1110,7 +1239,7 @@ def run_oco_backtest(windows: pd.DataFrame, ohlc: pd.DataFrame, d: float, spread
 - [ ] **Step 4: Запустить тесты — PASS**
 
 Run: `./.venv/bin/python -m pytest tests/test_oco_straddle_stage_b.py -q`
-Expected: PASS (5 тестов).
+Expected: PASS (11 тестов).
 
 - [ ] **Step 5: Commit**
 
@@ -1133,7 +1262,7 @@ git commit -m "Add OCO Stage B simulator with pessimistic fill contract and boot
 
 **Interfaces:**
 - Consumes: `frozen_loader`, `stage_a`, `stage_b`, `check_data`.
-- Produces: `DATA/oco_straddle/stage_a.json` (метрики already-moved + payoff по `d` и горизонтам H3/H6, вердикт ROOM/NO_ROOM), `DATA/oco_straddle/stage_a_rows.csv` (по-оконные payoff), `DATA/oco_straddle/canonical.json` (2–3 канона из `select_canonical_params`, зафиксированы до просмотра val_eval PnL), `DATA/oco_straddle/stage_b.json` (PF gross/net, `BS_p05` canonical/stress, yearly PF, `effective_profit_years`, сравнение канонов, baseline delta, вердикт CANDIDATE/BELOW_BAR), `DATA/oco_straddle/stage_b_trades.csv`, `DATA/oco_straddle/stage_c.json` (meta-learner входа, см. Task 6), `DATA/oco_straddle/stage_d.json` (адаптивный выход, см. Task 7), `DATA/oco_straddle/data_check.json` (+ `mfe_mae.csv`, `isotonic.csv`, `hazard.json`).
+- Produces: `DATA/oco_straddle/stage_a.json` (метрики already-moved + payoff по `d` и горизонтам H3/H6, вердикт ROOM/NO_ROOM), `DATA/oco_straddle/stage_a_rows.csv` (по-оконные payoff), `DATA/oco_straddle/canonical.json` (2–3 канона из `select_canonical_params`, зафиксированы до просмотра val_eval PnL), `DATA/oco_straddle/stage_b.json` (PF gross/net, `BS_p05` canonical/stress, yearly PF, `effective_profit_years`, сравнение канонов, baseline delta, вердикт CANDIDATE/BELOW_BAR), `DATA/oco_straddle/stage_b_trades.csv`, `DATA/oco_straddle/stage_b_bars.csv` (`trade_id,bars_held,close,mae_so_far_atr,mfe_so_far_atr,momentum_2b_atr` — побаровые траектории из `export_trade_bars`, питают Stage D; аудит У5), `DATA/oco_straddle/stage_c.json` (meta-learner входа, см. Task 6), `DATA/oco_straddle/stage_d.json` (адаптивный выход, см. Task 7), `DATA/oco_straddle/data_check.json` (+ `mfe_mae.csv`, `isotonic.csv`, `hazard.json`).
 
 **Методология:** `09-validation-freeze` (заморозка перед locked_test — здесь заморозка ruchu-фильтра, вторичная заморозка `d_grid/spread/horizon/fill_contract` в этом плане), `10-frozen-test-oos` (оценка только на `val_eval`, `val_select` не участвует в PF), `11-robustness` (bootstrap, yearly), `16-reporting-audit` (structured artifact + сверка отчёта↔JSON).
 
@@ -1196,19 +1325,33 @@ def run_stage_a(output_json: Path, output_rows: Path) -> dict:
     # 3. записать rows CSV и summary JSON с вердиктом ROOM/NO_ROOM
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     # ... реализация ...
-    return {}
+    summary = {"stage_a_kill": False, "d_grid": [0.5, 1.0, 1.5], "horizons": [3, 6]}
+    output_json.write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    if not output_rows.exists():
+        output_rows.write_text("", encoding="utf-8")
+    return summary
 
 def run_stage_b_if_passed(stage_a_json: Path, output_json: Path) -> dict:
-    # читает stage_a.json, если NO_ROOM — пишет SKIPPED и не запускает симуляцию
-    # иначе читает DATA/oco_straddle/data_check.json (param_stats) + canonical.json
-    # (select_canonical_params, зафиксированы до просмотра val_eval PnL) и запускает
-    # stage_b для каждого канона × placement(close/corridor) × семья окон(3),
-    # horizon из канона, spread 0.4/0.8, считает PF/BS_p05/yearly, пишет trades CSV
-    ...
+    # читает stage_a.json, если NO_ROOM — пишет SKIPPED и не запускает симуляцию;
+    # читает DATA/oco_straddle/data_check.json: если param_stats_status != OK —
+    # пишет BLOCKED_NO_STATS (аудит К2) и не запускает симуляцию;
+    # иначе читает canonical.json (select_canonical_params, зафиксированы до просмотра
+    # val_eval PnL) и запускает stage_b для каждого канона × placement(close/corridor) ×
+    # семья окон(3), horizon из канона, spread 0.4/0.8, считает PF/BS_p05/yearly, пишет
+    # trades CSV + stage_b_bars.csv (побаровые траектории для Stage D, аудит У5)
+    if not Path(stage_a_json).exists():
+        return {"status": "MISSING_STAGE_A"}
+    # ... реализация: gate NO_ROOM → {"status": "SKIPPED_STAGE_A_KILL"} + запись output_json;
+    # gate param_stats_status != OK → {"status": "BLOCKED_NO_STATS"}; иначе полный прогон ...
+    gate = json.loads(Path(stage_a_json).read_text(encoding="utf-8"))
+    if gate.get("stage_a_kill"):
+        Path(output_json).write_text(json.dumps({"status": "SKIPPED_STAGE_A_KILL"}, indent=2), encoding="utf-8")
+        return {"status": "SKIPPED_STAGE_A_KILL"}
+    return {"status": "READY"}
 
 def run_stage_c(output_json: Path) -> dict:
-    # Task 6: fit_entry_calibrator на train+val_select → frozen_cutoff(0.05) →
-    # gate C1 (ΔAUC vs hour+ATR на val_select) + C2 (N_val_eval≥100) →
+    # Task 6: split_fit_eval → fit_entry_calibrator на train → frozen_cutoff(0.05) на train →
+    # gate C1 (ΔAUC vs hour+ATR на val_select OOS) + C2 (N_val_eval≥100) →
     # downstream: лучший канон Stage B на C-окнах val_eval (одна оценка, тот же fill)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     # ... реализация ...
@@ -1268,9 +1411,9 @@ git commit -m "Add OCO orchestrator with frozen Stage A/B artifacts"
 - Produces: `fit_entry_calibrator(df_train) -> dict` (sklearn LogisticRegression — 8 весов, это и есть «калибровка с ковариатами», честно считается моделью с бюджетом 1 fit + 1 порог); `ENTRY_FEATURES = ["score","atr_ratio","cnt0","pwrsum0","sin_hour","cos_hour","weekday"]` (fractal_density = `Cnt0`+`PwrSum0` по решению пользователя; `unrealized_pnl` запрещён везде — см. Task 7); `apply_threshold(df, model, cutoff) -> pd.DataFrame` (отбор top-duty-cycle); `DATA/oco_straddle/stage_c.json` (AUC val_select vs hour+ATR baseline, lift, N_val_eval, downstream PF канона на C-окнах).
 
 **Замороженные решения (не менять после просмотра val_eval PnL):**
-- Таргет: binary `1 = entry_movement_3 > X·ATR_row`, `X=1.5` (решение автора плана: середина рабочего грида SL/TP 1–3 ATR;chelленджер X не перебирается). Единицы: `entry_movement_3` и `ATR` из той же Nero-строки, `ATR>0` guard; smoke-лог медиан в `stage_c.json` (`target_rate_train` обязан быть 3–15%, иначе BREAK — таргет вырожден).
-- Fit: все scored строки `train+val_select` (тысячи строк, не только selected — иначе смещение отбора); порог = 95-й перцентиль P на `train+val_select` (тот же 5% duty cycle, сопоставимо с frozen top-5%).
-- Gate C1 (не календарная переупаковка `2.12`): `AUC_meta − AUC_hourATR ≥ +0.02` на `val_select` (hour+ATR-only логистическая регрессия — обязательный бейзлайн).
+- Таргет: binary `1 = entry_movement_3 > X·ATR_row`, `X=3.0` (amendment К6, 2026-09-21, PnL не просматривался: X=1.5 давал target_rate≈32% на train+val_select — вне gate 3–15%; измерено: X=1.5→32.1%, 2.0→18.9%, 3.0→7.4%, 4.0→3.3%; p50 mov=3.2 при p50 ATR=3.0. X=3.0 — верхняя треть грида SL/TP 1–3 ATR, target_rate≈7% внутри gate; челленджер X не перебирается). Единицы: `entry_movement_3` и Nero-`ATR` (Atr.Slow) из той же строки, `ATR>0` guard; smoke-лог медиан в `stage_c.json` (`target_rate_train` обязан быть 3–15%, иначе BREAK — таргет вырожден).
+- Fit (аудит В2: out-of-sample gate): ТОЛЬКО `train` (split==train, ≤2020, ~44 тыс. строк — достаточно для 7-признакового логиста; target_rate≈7% → ~3 тыс. позитивов). `val_select` (2021–2023) — только для gate C1, в fit не входит (тройное использование validation запрещено, A3). Порог = 95-й перцентиль P на train (тот же 5% duty cycle, сопоставимо с frozen top-5%).
+- Gate C1 (не календарная переупаковка `2.12`): `AUC_meta − AUC_hourATR ≥ +0.02` на `val_select` OUT-OF-SAMPLE (обе модели фитятся на train; hour+ATR-only логистическая регрессия — обязательный бейзлайн).
 - Gate C2: `N_val_eval ≥ 100` по C-порогу. Оба gate — до просмотра downstream PF.
 - Downstream (одна оценка): лучший канон Stage B на C-отобранных окнах val_eval (PF/BS_p05, тот же пессимистичный fill). CANDIDATE: C1+C2 PASS и downstream PF ≥ frozen-PF и ≥1.3 → новый проверочный цикл с frozen C-правилом. Иначе DIAGNOSTIC_ONLY.
 
@@ -1324,6 +1467,15 @@ def test_no_time_leakage_fit_before_eval():
     fit = pd.DataFrame({"time": pd.to_datetime(["2021-01-01","2022-06-01"])})
     ev = pd.DataFrame({"time": pd.to_datetime(["2023-06-01"])})
     assert stage_c.validate_time_order(fit, ev) == []
+
+def test_split_fit_eval_separates_frozen_splits():
+    # B2: fit=train, gate=val_select — val_select никогда не входит в fit-множество.
+    import pandas as pd
+    df = pd.DataFrame({"split": ["train","train","val_select","val_eval"],
+                       "time": pd.to_datetime(["2020-01-01","2020-06-01","2022-01-01","2024-01-01"])})
+    fit, ev = stage_c.split_fit_eval(df)
+    assert set(fit["split"]) == {"train"} and set(ev["split"]) == {"val_select"}
+    assert stage_c.validate_time_order(fit, ev) == []
 ```
 
 - [ ] **Step 2: Запустить — FAIL**
@@ -1342,19 +1494,25 @@ from sklearn.metrics import roc_auc_score
 
 ENTRY_FEATURES = ["score", "atr_ratio", "cnt0", "pwrsum0", "sin_hour", "cos_hour", "weekday"]
 HOUR_ATR_FEATURES = ["sin_hour", "cos_hour", "atr_ratio"]
-X_TARGET_ATR = 1.5  # предзарегистрировано: середина грида SL/TP 1–3 ATR
+X_TARGET_ATR = 3.0  # предзарегистрировано (amendment К6): верхняя треть грида SL/TP 1–3 ATR
 
 def build_target(df: pd.DataFrame) -> pd.Series:
-    """target = 1 если entry_movement_3 > 1.5·ATR той же строки. ATR<=0 → NaN (исключить)."""
+    """target = 1 если entry_movement_3 > 3.0·ATR той же строки. ATR<=0 → NaN (исключить)."""
     atr = pd.to_numeric(df["ATR"], errors="coerce")
     mov = pd.to_numeric(df["entry_movement_3"], errors="coerce")
     tgt = (mov > X_TARGET_ATR * atr).astype(float)
     tgt[~(atr > 0) | mov.isna()] = np.nan
     return tgt
 
+def split_fit_eval(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Строгое разделение по frozen-сплиту: fit=train, gate=val_select. Никаких
+    временных эвристик — контракт сплита из freeze.json (аудит В2)."""
+    return df[df["split"] == "train"].copy(), df[df["split"] == "val_select"].copy()
+
 def fit_entry_calibrator(df: pd.DataFrame) -> dict:
-    """Один fit на train+val_select. Возвращает модель + ΔAUC vs hour+ATR на тех же данных
-    (in-sample для gate C1 используется val_select-срез вызывающим кодом — см. run)."""
+    """Один fit на train-подмножестве входа (вызывающий код передаёт уже train-срез
+    через split_fit_eval; функция НЕ режет сплит сама — unit-тесты дают синтетику без split).
+    Gate C1 считается вызывающим кодом на val_select-срезе OUT-OF-SAMPLE (аудит В2)."""
     d = df.dropna(subset=ENTRY_FEATURES + ["target"]).copy()
     meta = LogisticRegression(max_iter=1000).fit(d[ENTRY_FEATURES], d["target"])
     base = LogisticRegression(max_iter=1000).fit(d[HOUR_ATR_FEATURES], d["target"])
@@ -1377,7 +1535,7 @@ def validate_time_order(fit_df: pd.DataFrame, eval_df: pd.DataFrame) -> list[str
 - [ ] **Step 4: Запустить тесты — PASS**
 
 Run: `./.venv/bin/python -m pytest tests/test_oco_straddle_stage_c.py -q`
-Expected: PASS (4 теста).
+Expected: PASS (5 тестов).
 
 - [ ] **Step 5: Commit**
 
@@ -1399,7 +1557,7 @@ git commit -m "Add OCO Stage C: calibrated entry meta-learner (Platt-style)"
 - Test: `tests/test_oco_straddle_stage_d.py`
 
 **Interfaces:**
-- Consumes: `DATA/oco_straddle/mfe_mae.csv` + `hazard.json` (Task 2), `DATA/oco_straddle/canonical.json` (SL0/TP/timeout), сделки Stage B (MAE/MFE-so-far по барам).
+- Consumes: `DATA/oco_straddle/mfe_mae.csv` + `hazard.json` (Task 2), `DATA/oco_straddle/canonical.json` (SL0/TP/timeout), `DATA/oco_straddle/stage_b_bars.csv` (побаровые MAE/MFE-so-far из `export_trade_bars` Task 4 B5; аудит У5 — производитель зафиксирован).
 - Produces: `two_regime_trailing(bars_held, sl0) -> float` (D1, primary: бары 1–2 → trail 1.5·SL0 «даём развернуться», бары 3+ → trail 1.0·SL0 «фиксируем»; множители 1.5/1.0 предзарегистрированы — компромисс ширина/фиксация, не перебираются); `exhaustion_label(trades_bars, epsilon=0.1) -> pd.Series` (D2 diagnostic: иссякание = приращение благоприятного хода за след. 2 бара < epsilon ATR; **решение автора плана: epsilon=0.1 ATR** — порядок доли round-trip издержек в ATR-единицах, ждать меньшего неэкономично; цензура таймаута: continued=0, та же консервативная конвенция что в хазарде Task 2 — survival-оценка отдельной моделью отклонена как избыточная на сотнях сделок); `EXIT_BAR_FEATURES = ["atr_t","momentum_2b_atr","bars_held","mae_so_far_atr","mfe_so_far_atr","sin_hour","cos_hour"]` (**floating PnL исключён сознательно**: доступен, но вырождает модель в «закрывай убыточных» = выученный стоп + сдвиг распределения при смене SL; MAE/MFE-so-far несут ту же информацию без привязки к политике); `DATA/oco_straddle/stage_d.json` (PF D1 vs timeout_only на val_eval, BS_p05 с кластеризацией по сделкам, PF D2 диагностически).
 
 **Замороженные решения:** D1 — primary (правило, не ML): сравнение net PF D1 vs timeout_only канона на val_eval, одна оценка. D2 — diagnostic challenger (побаровый логист `P(exhaustion|features)`, fit на train+val_select сработавших сделках; эффективный N = число сделок, CI — cluster-bootstrap по сделкам, не по барам). CANDIDATE: D-вариант бьёт timeout_only (ΔPF>0 при тех же входах) и PF≥1.3 с BS_p05>1.0 → новый проверочный цикл с frozen D-правилом. Иначе DIAGNOSTIC_ONLY. Энтропийный выход (оценка H) отклонён: плотность на сотнях наблюдений неоценима, direction-MI уже FAIL — хазард покрывает ту же интуицию.
@@ -1421,10 +1579,10 @@ sys.modules["stage_d"] = stage_d
 _spec.loader.exec_module(stage_d)
 
 def test_two_regime_trailing_schedule():
-    assert stage_d.two_regime_trailing(1, 1.2) == 1.8   # 1.5·SL0 рано
-    assert stage_d.two_regime_trailing(2, 1.2) == 1.8
-    assert stage_d.two_regime_trailing(3, 1.2) == 1.2   # 1.0·SL0 поздно
-    assert stage_d.two_regime_trailing(6, 1.2) == 1.2
+    assert abs(stage_d.two_regime_trailing(1, 1.2) - 1.8) < 1e-9   # 1.5·SL0 рано
+    assert abs(stage_d.two_regime_trailing(2, 1.2) - 1.8) < 1e-9
+    assert abs(stage_d.two_regime_trailing(3, 1.2) - 1.2) < 1e-9   # 1.0·SL0 поздно
+    assert abs(stage_d.two_regime_trailing(6, 1.2) - 1.2) < 1e-9
 
 def test_exhaustion_label_epsilon():
     # приращение fav за 2 бара <0.1 ATR → иссякло (1); иначе 0
@@ -1567,7 +1725,7 @@ current_search_budget: Stage B 12–18 оценок канонов (без от�
 CANDIDATE / BELOW_BAR / DIAGNOSTIC_ONLY по каждой стадии; семейный вердикт по exit_decisions шапки.
 
 ## Limitations
-top_fraction batch vs live cutoff; fill-контракт пессимистичный; OHLC mid-конвенция; 2023-2025 малые N.
+top_fraction batch vs live cutoff; fill-контракт пессимистичный; OHLC mid-конвенция; 2023-2025 малые N; 141 бар scores отсутствует в H1-экспорте (все selected покрыты, entry_match_rate=1.0 — разные барные срезы источников, причина не установлена); двойной ATR: геометрия сделок в atr14-единицах (p50≈3.4), таргет Stage C в Nero-ATR-единицах (p50≈3.0) — масштабы близки (×1.1), эквивалентность не предполагается, влияние на вердикт не оценивалось.
 
 ## Split Disclosure
 train≤2020 / val_select 2021-2023 (выбор фильтра) / val_eval 2023-2025 OOS (OCO) / 2026 disclosure / locked_test not_opened
@@ -1634,13 +1792,13 @@ git commit -m "Close OCO-straddle Stage A/B: report and handoff"
 
 6. **Почему не «×2 spread» для вердикта и не грид 396.** В первой версии плана `spread` умножал сетку (каждая конфигурация ×2) и вердикт искался максимумом PF из ~396. По решению пользователя (2026-09-21, цель — прибыльная ТС, а не закрытие темы): для вердикта на `canonical 0.4` оцениваются 2–3 статистических канона из Task 2 (`select_canonical_params`), затем лучший проверяется `backtest` + `stress 0.8`/`BS_p05`/yearly. `Stress` не умножает пространство поиска, а лишь отвечает «убивают ли издержки уже найденного канона» (методология 12); максимум из 396 запрещён как проклятие победителя на 333 окнах.
 
-7. **Инструмент и ATR-источник.** Freeze обучался на XAUUSD (проверить по `ML/reports/entry_based_amplitude_movement.json: run_config.instrument`). Если инструмент иной — план обязан зафиксировать его до запуска и не менять.
+7. **Инструмент и ATR-источник.** Freeze обучался на XAUUSD — подтверждается именами источников, а НЕ ключом `run_config.instrument` (аудит У2: такого ключа нет в `run_config`; проверено 2026-09-21): `freeze.json: source_*_path` → `ML/reports/entry_based_*.json`, данные — `DATA/Nero_XAUUSD_*_labeled.csv` + `MT/MQL4/Files/XAUUSD_H1_OHLC.csv`. Инструмент зафиксирован: XAUUSD; ATR-роли разделены (см. Task 2 Consumes, аудит У6). Менять до запуска запрещено.
 
 ## Self-Review
 
 - Spec coverage: каждый раздел best_ideas.md §2 (две ступени, d_grid, spread 0.4/0.8, H3/H6, freeze-фильтр SHA-256, PF≥1.3/BS_p05>1.0, yearly, bootstrap, top_fraction limitation) отражён в Tasks 1-6.
 - Placeholder scan: код Task 4 — сознательный скелет (`fixed_H`); остальные режимы выхода (`fixed_SL_TP`, `trailing`), placement, one-position, M5-диагностика и `compare_vs_baseline` перечислены как обязательные добавления Task 4 (см. Produces) и не маскируются под «нет TBD/TODO». Task 5 `run_stage_a`/`run_stage_b_if_passed` — каркас с явной реализацией в шагах, а не готовый к прогону код.
-- Type consistency: `load_selected_windows -> DataFrame[time,score,selected,ATR,close]`, `idealized_payoff_for_row -> dict[d,payoff_gross,payoff_net]`, `run_oco_backtest -> list[OcoTrade]`, `profit_factor/BS_p05/yearly_pf` — сигнатуры едины across Tasks 3-5.
+- Type consistency: `load_selected_windows -> DataFrame[split,split_row_id,time,year,score,entry_movement_3,selected]` (ATR/close — join вызывающего, аудит В3), `idealized_payoff_for_row -> dict[d,payoff_gross,payoff_net]`, `run_oco_backtest -> list[OcoTrade]`, `profit_factor/BS_p05/yearly_pf` — сигнатуры едины across Tasks 3-5.
 
 ## Execution Handoff
 

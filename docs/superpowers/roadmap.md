@@ -17,9 +17,11 @@
 ### OCO-straddle kill-test (idea-02)
 
 Status: план исполняется (`docs/superpowers/plans/2026-09-03-oco-straddle.md`).
-Предрегистрированный двухступенчатый kill-тест амплитудного OCO-стрэддла
+Предрегистрированный четырёхступенчатый поиск прибыльной амплитудной OCO-системы
+(A-потолок → B-каноны → C-калибровка входа → D-адаптивный выход)
 на окнах замороженного movement-фильтра (simple_combined/H3/top5%/extra_trees_small),
-RESEARCH_ONLY / DIAGNOSTIC_ONLY, без `locked_test`, без ML-обучения.
+RESEARCH_ONLY / DIAGNOSTIC_ONLY, без `locked_test`.
+Бюджет: ~20–25 оценок (Stage C — одна калиброванная логистическая модель входа, не грид).
 
 Next action: исполнение плана по задачам; вердикты — по разделу exit_decisions плана.
 
