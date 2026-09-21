@@ -48,10 +48,13 @@ def validate_entry_time_contract(scores: pd.DataFrame, ohlc: pd.DataFrame) -> di
     return {"warnings": warnings, "missing_n": len(missing)}
 
 
-def load_quiet_ratio(nero_path: Path = REPO_ROOT / "MT/MQL4/Files/Nero_XAUUSD.csv") -> pd.Series | None:
+def load_quiet_ratio(nero_path: Path = REPO_ROOT / "MT/MQL4/Files/Nero_XAUUSD.csv",
+                     pre_oos_only: bool = True) -> pd.Series | None:
     """ratio = ATR_long(`ATR`, Atr.Slow) / ATR_short(`fractal_atr`, idx 21 в fractal0).
 
-    Возвращает только train+val_select (time <= 2023-01-01). None, если источник недоступен.
+    По умолчанию возвращает только train+val_select (time <= 2023-01-01) — для ВЫБОРА x
+    без подсмотра OOS. `pre_oos_only=False` возвращает полный ряд — для ПРИМЕНЕНИЯ уже
+    замороженного x на val_eval. None, если источник недоступен.
     Контракт формата (проверен 2026-09-19 на реальных данных): raw Nero — 22 поля (idx 0-21,
     последнее = FractalAtr, shift отсутствует), labeled — 23 поля (shift добавлен как idx 22).
     idx 21 = fractal_atr в обеих раскладках (p50 ratio ATR/fractal_atr ≈ 0.94, NaN fractal_atr = 0;
@@ -71,7 +74,12 @@ def load_quiet_ratio(nero_path: Path = REPO_ROOT / "MT/MQL4/Files/Nero_XAUUSD.cs
         raise ValueError(f"fractal_atr (idx 21) NaN rate {df['fractal_atr'].isna().mean():.3f} > 0.01 — idx сдвинулся?")
     ratio = (df["ATR"] / df["fractal_atr"]).replace([np.inf, -np.inf], np.nan).dropna()
     ratio.index = df.loc[ratio.index, "time"]
-    return ratio[ratio.index <= pd.Timestamp("2023-01-01")]
+    # Nero содержит дубли времени (разные события одного бара) — для lookup нужен уникальный
+    # индекс (иначе Series.map → InvalidIndexError); оставляем последнее событие бара.
+    ratio = ratio[~ratio.index.duplicated(keep="last")]
+    if pre_oos_only:
+        return ratio[ratio.index <= pd.Timestamp("2023-01-01")]
+    return ratio
 
 
 def compute_trigger_mfe_mae(windows: pd.DataFrame, ohlc: pd.DataFrame, d_grid=(0.5, 1.0, 1.5),
