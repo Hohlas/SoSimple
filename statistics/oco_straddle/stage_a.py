@@ -159,6 +159,7 @@ def compute_quiet_windows(scores_df: pd.DataFrame, ratio: pd.Series, x: float) -
     df["time"] = pd.to_datetime(df["time"])
     r = ratio.copy()
     r.index = pd.to_datetime(r.index)
+    r = r[~r.index.duplicated(keep="last")]
     df["quiet_ratio"] = df["time"].map(r)
     out = df[df["quiet_ratio"] > x].sort_values("time").reset_index(drop=True)
     return out

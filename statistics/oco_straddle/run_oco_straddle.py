@@ -176,7 +176,8 @@ def _val_eval_families(ohlc: pd.DataFrame) -> dict:
     fams["daily"] = _join_ohlc(daily[["time", "score"]], ohlc)
     dc = json.loads((OUT_DIR / "data_check.json").read_text(encoding="utf-8"))
     x = dc.get("quiet_recommended_x")
-    ratio = check_data.load_quiet_ratio()
+    # x выбран на pre-OOS (data_check), здесь применяем уже замороженный x на val_eval
+    ratio = check_data.load_quiet_ratio(pre_oos_only=False)
     if ratio is not None and x is not None:
         quiet = stage_a.compute_quiet_windows(ve, ratio, float(x))
         if len(quiet):

@@ -188,8 +188,16 @@ def _simulate_exit(side: str, trigger: float, exec_idx: int, ohlc: pd.DataFrame,
                 return j, target, "tp"
         return timeout_idx, float(ohlc.loc[timeout_idx, "open"]), "timeout"
 
-    if exit_mode == "trailing":
-        trail = (trail_atr if trail_atr is not None else (sl_atr if sl_atr is not None else 1.5)) * atr
+    if exit_mode in ("trailing", "two_regime"):
+        base_trail = (trail_atr if trail_atr is not None else (sl_atr if sl_atr is not None else 1.5)) * atr
+
+        def _trail_dist(bars_held: int) -> float:
+            # two_regime: бары 1-2 → 1.5·SL0 («даём развернуться»), бары 3+ → 1.0·SL0
+            # (предзарегистрировано Task 7; те же множители, что stage_d.two_regime_trailing).
+            if exit_mode == "two_regime":
+                return (1.5 if bars_held <= 2 else 1.0) * sl
+            return base_trail
+
         if side == "BUY":
             stop = trigger - sl
             ext = float(ohlc.loc[exec_idx, "high"])
@@ -198,7 +206,7 @@ def _simulate_exit(side: str, trigger: float, exec_idx: int, ohlc: pd.DataFrame,
                 if lo <= stop:
                     return j, stop, "trailing"
                 ext = max(ext, float(ohlc.loc[j, "high"]))
-                stop = max(stop, ext - trail)
+                stop = max(stop, ext - _trail_dist(j - exec_idx))
         else:
             stop = trigger + sl
             ext = float(ohlc.loc[exec_idx, "low"])
@@ -207,7 +215,7 @@ def _simulate_exit(side: str, trigger: float, exec_idx: int, ohlc: pd.DataFrame,
                 if hi >= stop:
                     return j, stop, "trailing"
                 ext = min(ext, float(ohlc.loc[j, "low"]))
-                stop = min(stop, ext + trail)
+                stop = min(stop, ext + _trail_dist(j - exec_idx))
         return timeout_idx, float(ohlc.loc[timeout_idx, "open"]), "timeout"
 
     raise ValueError(f"unknown exit_mode {exit_mode!r}")
@@ -372,7 +380,12 @@ def export_trade_bars(trades: list[OcoTrade], ohlc: pd.DataFrame) -> pd.DataFram
             mom = (close - float(o.loc[j - back, "close"])) / atr
             if t.side == "SELL":
                 mom = -mom
+            bar_time = pd.to_datetime(o.loc[j, "time"])
+            atr_t = float(o.loc[j, "atr14"]) if "atr14" in o.columns and pd.notna(o.loc[j, "atr14"]) else atr
             rows.append({"trade_id": int(tid), "bars_held": int(b), "close": close,
                          "mae_so_far_atr": float(mae), "mfe_so_far_atr": float(mfe),
-                         "momentum_2b_atr": float(mom)})
+                         "momentum_2b_atr": float(mom),
+                         "atr_t": float(atr_t),
+                         "sin_hour": float(np.sin(2 * np.pi * bar_time.hour / 24)),
+                         "cos_hour": float(np.cos(2 * np.pi * bar_time.hour / 24))})
     return pd.DataFrame(rows)
