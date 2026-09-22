@@ -1,5 +1,5 @@
 # REPO Integrity Map — SoSimple
-> Auto-generated 2026-09-21 18:28 UTC · git `4b21875`
+> Auto-generated 2026-09-22 06:05 UTC · git `0fe78e9`
 > Refresh: `python wiki/wiki.py generate`  ·  Verify: `python wiki/wiki.py verify`
 
 ## Agent Access Protocol
@@ -9,7 +9,7 @@
 3. Navigate via paths in the tables; use `wiki/research/` and `wiki/concepts/` for synthesized knowledge.
 4. After modifying significant files, run `generate` and commit `REPO_integrity.md`.
 
-**Tracked**: 4026 files  ·  **Commit**: `4b21875`  ·  **Generated**: 2026-09-21 18:28 UTC
+**Tracked**: 4035 files  ·  **Commit**: `0fe78e9`  ·  **Generated**: 2026-09-22 06:05 UTC
 
 ## Root Docs
 
@@ -18,7 +18,7 @@
 | [AGENTS.md](AGENTS.md) |  | 2026-09-21 | 10KB | `b053225b` |
 | [CHANGELOG.md](CHANGELOG.md) |  | 2026-09-21 | 185KB | `8adfed3f` |
 | [CLAUDE.md](CLAUDE.md) |  | 2026-06-17 | 288B | `9c4cf5c6` |
-| [CONTEXT_HANDOFF.md](CONTEXT_HANDOFF.md) |  | 2026-09-21 | 4KB | `b5b0fdb9` |
+| [CONTEXT_HANDOFF.md](CONTEXT_HANDOFF.md) |  | 2026-09-22 | 4KB | `a940977a` |
 | [MODULE_INDEX.md](MODULE_INDEX.md) |  | 2026-08-12 | 62KB | `7a86b5b9` |
 | [README.md](README.md) |  | 2026-06-17 | 1KB | `1b96a51c` |
 
@@ -149,7 +149,7 @@
 | [docs/statistics/signal_tracer.py.md](docs/statistics/signal_tracer.py.md) | Trade-level reconciliation: диагностика Python PF vs MT4 PF | 2026-06-17 | 7KB | `052eb4f7` |
 | [docs/statistics/statistics.py.md](docs/statistics/statistics.py.md) | Справка по потоковой статистике | 2026-06-17 | 6KB | `9835a477` |
 | [docs/superpowers/README.md](docs/superpowers/README.md) |  | 2026-06-24 | 1KB | `46894f42` |
-| [docs/superpowers/audit.md](docs/superpowers/audit.md) |  | 2026-09-21 | 42KB | `ac419447` |
+| [docs/superpowers/audit.md](docs/superpowers/audit.md) |  | 2026-09-22 | 24KB | `8f51288e` |
 | [docs/superpowers/plans/2026-03-22-triple-barrier.md](docs/superpowers/plans/2026-03-22-triple-barrier.md) |  | 2026-06-17 | 28KB | `fe31fa4e` |
 | [docs/superpowers/plans/2026-03-25-updn-denormalization.md](docs/superpowers/plans/2026-03-25-updn-denormalization.md) |  | 2026-06-17 | 19KB | `01d8efee` |
 | [docs/superpowers/plans/2026-03-27-pf-improvement-phase-a.md](docs/superpowers/plans/2026-03-27-pf-improvement-phase-a.md) |  | 2026-06-17 | 22KB | `ba50388e` |
@@ -287,7 +287,7 @@
 | [docs/superpowers/plans/2026-08-11-mi-upper-bound.md](docs/superpowers/plans/2026-08-11-mi-upper-bound.md) |  | 2026-08-12 | 59KB | `01b4d21d` |
 | [docs/superpowers/plans/2026-08-12-predictability-gate-raw-fractals.md](docs/superpowers/plans/2026-08-12-predictability-gate-raw-fractals.md) |  | 2026-08-13 | 59KB | `f3b3f5cf` |
 | [docs/superpowers/plans/2026-08-17-pair-spread.md](docs/superpowers/plans/2026-08-17-pair-spread.md) |  | 2026-09-03 | 79KB | `369cdc92` |
-| [docs/superpowers/plans/2026-09-03-oco-straddle.md](docs/superpowers/plans/2026-09-03-oco-straddle.md) |  | 2026-09-21 | 148KB | `e329b454` |
+| [docs/superpowers/plans/2026-09-03-oco-straddle.md](docs/superpowers/plans/2026-09-03-oco-straddle.md) |  | 2026-09-22 | 148KB | `46234afe` |
 | [docs/superpowers/plans/ME13_Diagnostics_Plan.md](docs/superpowers/plans/ME13_Diagnostics_Plan.md) |  | 2026-06-17 | 5KB | `10a0c4ea` |
 | [docs/superpowers/roadmap.md](docs/superpowers/roadmap.md) |  | 2026-09-21 | 11KB | `f8495e24` |
 | [docs/superpowers/specs/2026-03-22-triple-barrier-design.md](docs/superpowers/specs/2026-03-22-triple-barrier-design.md) |  | 2026-06-17 | 12KB | `82b0860f` |
@@ -484,7 +484,7 @@
 | [docs/reports/2026-08-10-position-ordinal-pnl-diagnostic.md](docs/reports/2026-08-10-position-ordinal-pnl-diagnostic.md) |  | 2026-08-10 | 16KB | `d6bdc8eb` |
 | [docs/reports/2026-08-11-mi-upper-bound.md](docs/reports/2026-08-11-mi-upper-bound.md) |  | 2026-08-12 | 23KB | `47869b7d` |
 | [docs/reports/2026-08-27-pair-spread.md](docs/reports/2026-08-27-pair-spread.md) |  | 2026-09-03 | 23KB | `e9f2a803` |
-| [docs/reports/2026-09-03-oco-straddle.md](docs/reports/2026-09-03-oco-straddle.md) |  | 2026-09-21 | 15KB | `1d8277e9` |
+| [docs/reports/2026-09-03-oco-straddle.md](docs/reports/2026-09-03-oco-straddle.md) |  | 2026-09-22 | 17KB | `e62d9603` |
 | [docs/reports/README.md](docs/reports/README.md) |  | 2026-07-06 | 2KB | `9a64f8af` |
 
 ## ML
@@ -1433,7 +1433,7 @@
 | [statistics/mi_upper_bound.py](statistics/mi_upper_bound.py) | KSG-оценка MI (bits) между live-safe признаками и таргетами t+1; диагностический потолок R² | ✅ | 2026-08-12 | 9KB | `943faec9` |
 | [statistics/nero_features_metadata.json](statistics/nero_features_metadata.json) |  |  | 2026-06-17 | 6KB | `fc79c23a` |
 | [statistics/oco_straddle/check_data.py](statistics/oco_straddle/check_data.py) |  |  | 2026-09-21 | 23KB | `e76e3899` |
-| [statistics/oco_straddle/frozen_loader.py](statistics/oco_straddle/frozen_loader.py) |  |  | 2026-09-21 | 4KB | `a1f662d3` |
+| [statistics/oco_straddle/frozen_loader.py](statistics/oco_straddle/frozen_loader.py) |  |  | 2026-09-22 | 4KB | `761478cb` |
 | [statistics/oco_straddle/run_oco_straddle.py](statistics/oco_straddle/run_oco_straddle.py) |  |  | 2026-09-21 | 23KB | `c976ac09` |
 | [statistics/oco_straddle/stage_a.py](statistics/oco_straddle/stage_a.py) |  |  | 2026-09-21 | 10KB | `079e77e8` |
 | [statistics/oco_straddle/stage_b.py](statistics/oco_straddle/stage_b.py) |  |  | 2026-09-21 | 18KB | `941cdb31` |
@@ -1551,7 +1551,7 @@
 | [tests/test_multi_scale_fractal_features.py](tests/test_multi_scale_fractal_features.py) |  |  | 2026-06-17 | 1KB | `de0eeac6` |
 | [tests/test_next_open_entry_updn_foundation.py](tests/test_next_open_entry_updn_foundation.py) | `ML/baseline/benchmark_next_open_entry_updn_foundation.py` | ✅ | 2026-07-20 | 3KB | `b453393c` |
 | [tests/test_oco_straddle_check_data.py](tests/test_oco_straddle_check_data.py) |  |  | 2026-09-21 | 6KB | `a1c91a60` |
-| [tests/test_oco_straddle_frozen_loader.py](tests/test_oco_straddle_frozen_loader.py) |  |  | 2026-09-21 | 2KB | `afcf1520` |
+| [tests/test_oco_straddle_frozen_loader.py](tests/test_oco_straddle_frozen_loader.py) |  |  | 2026-09-22 | 2KB | `26c9abe2` |
 | [tests/test_oco_straddle_runner.py](tests/test_oco_straddle_runner.py) |  |  | 2026-09-21 | 964B | `b7389da8` |
 | [tests/test_oco_straddle_stage_a.py](tests/test_oco_straddle_stage_a.py) |  |  | 2026-09-21 | 4KB | `c0349e2c` |
 | [tests/test_oco_straddle_stage_b.py](tests/test_oco_straddle_stage_b.py) |  |  | 2026-09-21 | 12KB | `e3e65604` |
@@ -2052,7 +2052,7 @@
 | [wiki/research/methodology-cycle-candidate-source-v2.md](wiki/research/methodology-cycle-candidate-source-v2.md) |  | 2026-06-17 | 3KB | `fdb94cc5` |
 | [wiki/research/mi-upper-bound.md](wiki/research/mi-upper-bound.md) |  | 2026-08-12 | 3KB | `5f8d55f9` |
 | [wiki/research/mt5-execution-loop.md](wiki/research/mt5-execution-loop.md) |  | 2026-08-09 | 7KB | `3eda4d2e` |
-| [wiki/research/oco-straddle.md](wiki/research/oco-straddle.md) |  | 2026-09-21 | 4KB | `70f587c7` |
+| [wiki/research/oco-straddle.md](wiki/research/oco-straddle.md) |  | 2026-09-22 | 4KB | `87ba5d2b` |
 | [wiki/research/pair-spread-kill-test.md](wiki/research/pair-spread-kill-test.md) |  | 2026-09-03 | 6KB | `53e9b018` |
 | [wiki/research/signal-quality-research.md](wiki/research/signal-quality-research.md) |  | 2026-06-17 | 8KB | `a5355801` |
 | [wiki/wiki.py](wiki/wiki.py) |  | 2026-06-17 | 18KB | `0d2c8d8e` |
@@ -2104,7 +2104,7 @@
 | [.superpowers/sdd/2026-08-01-mt5-execution-hygiene-postbatch/task-4-brief.md](.superpowers/sdd/2026-08-01-mt5-execution-hygiene-postbatch/task-4-brief.md) |  | 2026-08-01 | 8KB | `0b64601a` |
 | [.superpowers/sdd/2026-08-01-mt5-execution-hygiene-postbatch/task-4-report.md](.superpowers/sdd/2026-08-01-mt5-execution-hygiene-postbatch/task-4-report.md) |  | 2026-08-01 | 1KB | `36ade673` |
 | [.superpowers/sdd/2026-08-01-mt5-execution-hygiene-postbatch/task-5-brief.md](.superpowers/sdd/2026-08-01-mt5-execution-hygiene-postbatch/task-5-brief.md) |  | 2026-08-01 | 8KB | `5dd22d65` |
-| [graphify-out/.graphify_labels.json](graphify-out/.graphify_labels.json) |  | 2026-09-21 | 56KB | `3412d175` |
+| [graphify-out/.graphify_labels.json](graphify-out/.graphify_labels.json) |  | 2026-09-21 | 56KB | `34348cab` |
 | [graphify-out/2026-07-07/.graphify_labels.json](graphify-out/2026-07-07/.graphify_labels.json) |  | 2026-07-07 | 41KB | `974e6f34` |
 | [graphify-out/2026-07-07/GRAPH_REPORT.md](graphify-out/2026-07-07/GRAPH_REPORT.md) |  | 2026-07-07 | 329KB | `b44fa01c` |
 | [graphify-out/2026-07-08/.graphify_labels.json](graphify-out/2026-07-08/.graphify_labels.json) |  | 2026-07-08 | 48KB | `47ef2de8` |
@@ -2171,9 +2171,9 @@
 | [graphify-out/2026-09-12/GRAPH_REPORT.md](graphify-out/2026-09-12/GRAPH_REPORT.md) |  | 2026-09-12 | 341KB | `ef9ccef1` |
 | [graphify-out/2026-09-13/.graphify_labels.json](graphify-out/2026-09-13/.graphify_labels.json) |  | 2026-09-12 | 55KB | `30adce81` |
 | [graphify-out/2026-09-13/GRAPH_REPORT.md](graphify-out/2026-09-13/GRAPH_REPORT.md) |  | 2026-09-12 | 341KB | `7a2085ef` |
-| [graphify-out/2026-09-21/.graphify_labels.json](graphify-out/2026-09-21/.graphify_labels.json) |  | 2026-09-21 | 55KB | `19dba4d3` |
-| [graphify-out/2026-09-21/GRAPH_REPORT.md](graphify-out/2026-09-21/GRAPH_REPORT.md) |  | 2026-09-21 | 341KB | `8dae0be4` |
-| [graphify-out/GRAPH_REPORT.md](graphify-out/GRAPH_REPORT.md) |  | 2026-09-21 | 349KB | `5e539081` |
+| [graphify-out/2026-09-21/.graphify_labels.json](graphify-out/2026-09-21/.graphify_labels.json) |  | 2026-09-21 | 55KB | `734baf45` |
+| [graphify-out/2026-09-21/GRAPH_REPORT.md](graphify-out/2026-09-21/GRAPH_REPORT.md) |  | 2026-09-21 | 343KB | `826c1960` |
+| [graphify-out/GRAPH_REPORT.md](graphify-out/GRAPH_REPORT.md) |  | 2026-09-21 | 347KB | `aff914e3` |
 | [graphify-out/cache/ast/v0.9.8/00272354297312ab71fced4688851e223c59ee595787f25ba8b052eb12ef6d03.json](graphify-out/cache/ast/v0.9.8/00272354297312ab71fced4688851e223c59ee595787f25ba8b052eb12ef6d03.json) |  | 2026-07-08 | 135KB | `54d7dbf7` |
 | [graphify-out/cache/ast/v0.9.8/0031b7e4444bb7d47f5f5f0a8c8e52794bdd75c255d786a67d66c7ff83723529.json](graphify-out/cache/ast/v0.9.8/0031b7e4444bb7d47f5f5f0a8c8e52794bdd75c255d786a67d66c7ff83723529.json) |  | 2026-07-08 | 17KB | `f7a19787` |
 | [graphify-out/cache/ast/v0.9.8/00786492bf33bc63eac4efd674fd8b019aa576b4f1c563a37f235929c8dfc8ef.json](graphify-out/cache/ast/v0.9.8/00786492bf33bc63eac4efd674fd8b019aa576b4f1c563a37f235929c8dfc8ef.json) |  | 2026-07-07 | 846B | `0a6019ff` |
@@ -2206,6 +2206,7 @@
 | [graphify-out/cache/ast/v0.9.8/060db94cb4a49403d9a183f7d4cfda1d2664c17b30e2b908af54fef631a2d5c2.json](graphify-out/cache/ast/v0.9.8/060db94cb4a49403d9a183f7d4cfda1d2664c17b30e2b908af54fef631a2d5c2.json) |  | 2026-07-30 | 19KB | `b27b3ae2` |
 | [graphify-out/cache/ast/v0.9.8/06188963189a2757bd4bc2401effd13008afef7bd25c98f7eb64303a0493c735.json](graphify-out/cache/ast/v0.9.8/06188963189a2757bd4bc2401effd13008afef7bd25c98f7eb64303a0493c735.json) |  | 2026-07-08 | 11KB | `512eb14b` |
 | [graphify-out/cache/ast/v0.9.8/063223b1e24f838d8c51c22b5862dd97be34cb95cdd66e796423437ab30874c4.json](graphify-out/cache/ast/v0.9.8/063223b1e24f838d8c51c22b5862dd97be34cb95cdd66e796423437ab30874c4.json) |  | 2026-08-18 | 9KB | `19939e3b` |
+| [graphify-out/cache/ast/v0.9.8/068e8ed1392da5adf17de262d1eb4b00f234c1c7077a0892cc8cb0b8cda7928c.json](graphify-out/cache/ast/v0.9.8/068e8ed1392da5adf17de262d1eb4b00f234c1c7077a0892cc8cb0b8cda7928c.json) |  | 2026-09-21 | 28KB | `b6d08c93` |
 | [graphify-out/cache/ast/v0.9.8/06e0226b2a8b3fc0ce61d6ddfbf4c7eafa69bc67079b1635263ea141fff14fb0.json](graphify-out/cache/ast/v0.9.8/06e0226b2a8b3fc0ce61d6ddfbf4c7eafa69bc67079b1635263ea141fff14fb0.json) |  | 2026-07-08 | 5KB | `2e57b849` |
 | [graphify-out/cache/ast/v0.9.8/06f2984c00af0ebcfface89b4ba47ab22037614ee8fe661b108d36a867b85593.json](graphify-out/cache/ast/v0.9.8/06f2984c00af0ebcfface89b4ba47ab22037614ee8fe661b108d36a867b85593.json) |  | 2026-07-08 | 26KB | `54ec8b81` |
 | [graphify-out/cache/ast/v0.9.8/06ff9d7922023b9ff3fa5f78336cb56e8463974f9bd5007a528b52bfd1c073e0.json](graphify-out/cache/ast/v0.9.8/06ff9d7922023b9ff3fa5f78336cb56e8463974f9bd5007a528b52bfd1c073e0.json) |  | 2026-07-07 | 5KB | `29c50d7a` |
@@ -2287,6 +2288,7 @@
 | [graphify-out/cache/ast/v0.9.8/12ef59d241695f445692bd254832aca2344a6c4b24697e0d60f2ab9019135a28.json](graphify-out/cache/ast/v0.9.8/12ef59d241695f445692bd254832aca2344a6c4b24697e0d60f2ab9019135a28.json) |  | 2026-07-22 | 8KB | `e1aa4453` |
 | [graphify-out/cache/ast/v0.9.8/136dca00217ac832f39b3318b0f51dd3236e2440eb0b5bb04aba58dcc6d5b0b2.json](graphify-out/cache/ast/v0.9.8/136dca00217ac832f39b3318b0f51dd3236e2440eb0b5bb04aba58dcc6d5b0b2.json) |  | 2026-07-08 | 6KB | `c2e67d38` |
 | [graphify-out/cache/ast/v0.9.8/13833a8b27dd73ad6c80ed299137effb52b8056b0ab98060964f37d692c43def.json](graphify-out/cache/ast/v0.9.8/13833a8b27dd73ad6c80ed299137effb52b8056b0ab98060964f37d692c43def.json) |  | 2026-07-08 | 9KB | `6219c78d` |
+| [graphify-out/cache/ast/v0.9.8/13b66b199808fe547c3cdb515cc68e8ff6fd4e2b5b727b766bd7b0e781893654.json](graphify-out/cache/ast/v0.9.8/13b66b199808fe547c3cdb515cc68e8ff6fd4e2b5b727b766bd7b0e781893654.json) |  | 2026-09-21 | 14KB | `9cb93380` |
 | [graphify-out/cache/ast/v0.9.8/13bca2f4bbcd009f30034ea1a985d0257d413493a854d70dcaf96b2aeea7a314.json](graphify-out/cache/ast/v0.9.8/13bca2f4bbcd009f30034ea1a985d0257d413493a854d70dcaf96b2aeea7a314.json) |  | 2026-07-08 | 21KB | `5355711d` |
 | [graphify-out/cache/ast/v0.9.8/13bfae0e86919dd34656dac0c3f8cce8ca172dcb032b05c0991a30a0e9352a21.json](graphify-out/cache/ast/v0.9.8/13bfae0e86919dd34656dac0c3f8cce8ca172dcb032b05c0991a30a0e9352a21.json) |  | 2026-07-08 | 9KB | `3cc647a2` |
 | [graphify-out/cache/ast/v0.9.8/13e1638a9be0d85f04472d66f0c636551485037d8b1f7faaf0f982d32d4cc7bd.json](graphify-out/cache/ast/v0.9.8/13e1638a9be0d85f04472d66f0c636551485037d8b1f7faaf0f982d32d4cc7bd.json) |  | 2026-07-20 | 29KB | `47b4993d` |
@@ -2463,6 +2465,7 @@
 | [graphify-out/cache/ast/v0.9.8/2de2216befdbc3690e31c81a9e6a842dfe08c8d19cc29397562dbe273e8c1653.json](graphify-out/cache/ast/v0.9.8/2de2216befdbc3690e31c81a9e6a842dfe08c8d19cc29397562dbe273e8c1653.json) |  | 2026-07-08 | 16KB | `c96b8a80` |
 | [graphify-out/cache/ast/v0.9.8/2dff84b54e53f8eec385bed559f439c89db2d1f32c22d4030ca92058d90aa4fb.json](graphify-out/cache/ast/v0.9.8/2dff84b54e53f8eec385bed559f439c89db2d1f32c22d4030ca92058d90aa4fb.json) |  | 2026-07-08 | 26KB | `d3bf4986` |
 | [graphify-out/cache/ast/v0.9.8/2e25d93476591f9488aaa2b2540e59da29b5a4a60ce194957984de7ad3e21760.json](graphify-out/cache/ast/v0.9.8/2e25d93476591f9488aaa2b2540e59da29b5a4a60ce194957984de7ad3e21760.json) |  | 2026-07-08 | 8KB | `8e3d6fee` |
+| [graphify-out/cache/ast/v0.9.8/2e5256576e961b75e12dbc94976565c96db64b404f394f22d8506cccf95c47e3.json](graphify-out/cache/ast/v0.9.8/2e5256576e961b75e12dbc94976565c96db64b404f394f22d8506cccf95c47e3.json) |  | 2026-09-21 | 3KB | `7358c909` |
 | [graphify-out/cache/ast/v0.9.8/2e703cac97f3eef9f8da4b554996bff77c335b306f79cc0c150db9c603af9c1a.json](graphify-out/cache/ast/v0.9.8/2e703cac97f3eef9f8da4b554996bff77c335b306f79cc0c150db9c603af9c1a.json) |  | 2026-08-07 | 14KB | `b4eb23d5` |
 | [graphify-out/cache/ast/v0.9.8/2eaf5155dd3424a18896eae2cb74c9f1468373e0aaf6a3745b53cf68094b2bf3.json](graphify-out/cache/ast/v0.9.8/2eaf5155dd3424a18896eae2cb74c9f1468373e0aaf6a3745b53cf68094b2bf3.json) |  | 2026-08-01 | 11KB | `3b375a70` |
 | [graphify-out/cache/ast/v0.9.8/2f02a9544469d228c9a76ed4afbd2847980f9ca1aa0fb17c66fb56bbfe1cc0d3.json](graphify-out/cache/ast/v0.9.8/2f02a9544469d228c9a76ed4afbd2847980f9ca1aa0fb17c66fb56bbfe1cc0d3.json) |  | 2026-08-10 | 38KB | `ea9082b9` |
@@ -2481,6 +2484,7 @@
 | [graphify-out/cache/ast/v0.9.8/315cf4f11494a0864f9e449fe97d671d93e86e1987a563f1a6ef14b85f53a94e.json](graphify-out/cache/ast/v0.9.8/315cf4f11494a0864f9e449fe97d671d93e86e1987a563f1a6ef14b85f53a94e.json) |  | 2026-07-31 | 3KB | `5666c147` |
 | [graphify-out/cache/ast/v0.9.8/31726c3485f8e38bceb513de8e1837febc053b5ab810cb11af58617423f7bbd3.json](graphify-out/cache/ast/v0.9.8/31726c3485f8e38bceb513de8e1837febc053b5ab810cb11af58617423f7bbd3.json) |  | 2026-07-08 | 5KB | `efec7e03` |
 | [graphify-out/cache/ast/v0.9.8/319712e39d36f99461f98bb33bc3a1328409445406ca9683ed3b9dcf02a08ac2.json](graphify-out/cache/ast/v0.9.8/319712e39d36f99461f98bb33bc3a1328409445406ca9683ed3b9dcf02a08ac2.json) |  | 2026-08-17 | 2KB | `e6f78ec0` |
+| [graphify-out/cache/ast/v0.9.8/31976656ffc27e0948f1736d1ee4b663f24b4556a7f031670e259f65d59ca3d5.json](graphify-out/cache/ast/v0.9.8/31976656ffc27e0948f1736d1ee4b663f24b4556a7f031670e259f65d59ca3d5.json) |  | 2026-09-21 | 11KB | `a71055c4` |
 | [graphify-out/cache/ast/v0.9.8/31c19d2f06404a0abfec4dd657e5fca57be02202cee930f0c1310855d30b4ed5.json](graphify-out/cache/ast/v0.9.8/31c19d2f06404a0abfec4dd657e5fca57be02202cee930f0c1310855d30b4ed5.json) |  | 2026-07-20 | 46KB | `eb9b3082` |
 | [graphify-out/cache/ast/v0.9.8/31ccf58e04c3339ae7f3485220861e403880aaea525281381a68bb69b1e6134b.json](graphify-out/cache/ast/v0.9.8/31ccf58e04c3339ae7f3485220861e403880aaea525281381a68bb69b1e6134b.json) |  | 2026-07-08 | 4KB | `68a3ef86` |
 | [graphify-out/cache/ast/v0.9.8/31cd87b0fa5538c67589309086b141a73a58ae47556bd4dd31a631598e5bf6b6.json](graphify-out/cache/ast/v0.9.8/31cd87b0fa5538c67589309086b141a73a58ae47556bd4dd31a631598e5bf6b6.json) |  | 2026-07-27 | 95KB | `acc63669` |
@@ -2581,6 +2585,7 @@
 | [graphify-out/cache/ast/v0.9.8/448a9ff0753ba2ede7635d0252d08a01db4bc5fe08d592b7ab4d525eb20eab30.json](graphify-out/cache/ast/v0.9.8/448a9ff0753ba2ede7635d0252d08a01db4bc5fe08d592b7ab4d525eb20eab30.json) |  | 2026-07-08 | 9KB | `8d464965` |
 | [graphify-out/cache/ast/v0.9.8/449205f79a3a738af46f17ac15d43ced52d5e38405cb20c3686662ef487b9734.json](graphify-out/cache/ast/v0.9.8/449205f79a3a738af46f17ac15d43ced52d5e38405cb20c3686662ef487b9734.json) |  | 2026-07-08 | 26KB | `1030b435` |
 | [graphify-out/cache/ast/v0.9.8/44e7287ebfd615d6857cc475707232a602e113545146a6b6fcdf0fdcf93ae5a7.json](graphify-out/cache/ast/v0.9.8/44e7287ebfd615d6857cc475707232a602e113545146a6b6fcdf0fdcf93ae5a7.json) |  | 2026-07-08 | 6KB | `d3eaebce` |
+| [graphify-out/cache/ast/v0.9.8/453ec1edabdc69342ceda147f0ef5a4d25534e86536d244a40de5300c1178f9e.json](graphify-out/cache/ast/v0.9.8/453ec1edabdc69342ceda147f0ef5a4d25534e86536d244a40de5300c1178f9e.json) |  | 2026-09-21 | 7KB | `5b3f81a9` |
 | [graphify-out/cache/ast/v0.9.8/456415b50a5ecdd44d98338f4fa3bc7cdc9247ab5ad4bbbc7a751a46fd581665.json](graphify-out/cache/ast/v0.9.8/456415b50a5ecdd44d98338f4fa3bc7cdc9247ab5ad4bbbc7a751a46fd581665.json) |  | 2026-07-08 | 3KB | `80e5e563` |
 | [graphify-out/cache/ast/v0.9.8/45d0e308ed5e55f0b2fb0b990d7e687fb5cc975d9282608d08e444a54b0ca7bb.json](graphify-out/cache/ast/v0.9.8/45d0e308ed5e55f0b2fb0b990d7e687fb5cc975d9282608d08e444a54b0ca7bb.json) |  | 2026-07-07 | 43KB | `65338ae5` |
 | [graphify-out/cache/ast/v0.9.8/45dbdf7ef5f77edb0624e3b58fecd5660a28cc16d80993f34c355aa0dfe5b8a3.json](graphify-out/cache/ast/v0.9.8/45dbdf7ef5f77edb0624e3b58fecd5660a28cc16d80993f34c355aa0dfe5b8a3.json) |  | 2026-07-08 | 5KB | `58055b24` |
@@ -2738,6 +2743,7 @@
 | [graphify-out/cache/ast/v0.9.8/60ef7cb74a5e4c874ab314a979bc364af67762183a3f0499ff1e679d3f0a1a8c.json](graphify-out/cache/ast/v0.9.8/60ef7cb74a5e4c874ab314a979bc364af67762183a3f0499ff1e679d3f0a1a8c.json) |  | 2026-07-08 | 87KB | `a5b2646f` |
 | [graphify-out/cache/ast/v0.9.8/60f0535d9c33f83b20ec7f816543197b9909a6062aebee4bd94ab44d749ace20.json](graphify-out/cache/ast/v0.9.8/60f0535d9c33f83b20ec7f816543197b9909a6062aebee4bd94ab44d749ace20.json) |  | 2026-07-08 | 15KB | `d5614715` |
 | [graphify-out/cache/ast/v0.9.8/616adb19748f0341339920c9d03b0eca9df6332fd354f4acd7661b7e15ac67b4.json](graphify-out/cache/ast/v0.9.8/616adb19748f0341339920c9d03b0eca9df6332fd354f4acd7661b7e15ac67b4.json) |  | 2026-07-08 | 10KB | `89261532` |
+| [graphify-out/cache/ast/v0.9.8/61a52e64623a974acdb88e7281b8be31b577bc25bd1bfce874139560452ccaf2.json](graphify-out/cache/ast/v0.9.8/61a52e64623a974acdb88e7281b8be31b577bc25bd1bfce874139560452ccaf2.json) |  | 2026-09-21 | 11KB | `3aca634e` |
 | [graphify-out/cache/ast/v0.9.8/61c2cf39df16e8132fa1cfbe1ac05243de982548c170155631fc53111ebd90d2.json](graphify-out/cache/ast/v0.9.8/61c2cf39df16e8132fa1cfbe1ac05243de982548c170155631fc53111ebd90d2.json) |  | 2026-07-24 | 78KB | `d529dffb` |
 | [graphify-out/cache/ast/v0.9.8/61c2fe4c1400f452ae556c26cbd3676432d47b2ce77f0ad57a09cd2144ad61a3.json](graphify-out/cache/ast/v0.9.8/61c2fe4c1400f452ae556c26cbd3676432d47b2ce77f0ad57a09cd2144ad61a3.json) |  | 2026-07-08 | 3KB | `699586ff` |
 | [graphify-out/cache/ast/v0.9.8/61e77ce7f62d7a73fc62e40338ed026706c732e8503d82d72e14cc01e0e8b47d.json](graphify-out/cache/ast/v0.9.8/61e77ce7f62d7a73fc62e40338ed026706c732e8503d82d72e14cc01e0e8b47d.json) |  | 2026-07-08 | 10KB | `e00ff336` |
@@ -3169,6 +3175,7 @@
 | [graphify-out/cache/ast/v0.9.8/aae0d01819c844e26ce7c0fae694bd13efc37279a3429aa013e4fc58b1f7db67.json](graphify-out/cache/ast/v0.9.8/aae0d01819c844e26ce7c0fae694bd13efc37279a3429aa013e4fc58b1f7db67.json) |  | 2026-07-10 | 8KB | `4a1179f9` |
 | [graphify-out/cache/ast/v0.9.8/ab034dcd55809c16f89b4098c6b47b0edde759b9394c30ceafa7d0e7d7d1e8bb.json](graphify-out/cache/ast/v0.9.8/ab034dcd55809c16f89b4098c6b47b0edde759b9394c30ceafa7d0e7d7d1e8bb.json) |  | 2026-08-12 | 16KB | `df0aa28e` |
 | [graphify-out/cache/ast/v0.9.8/ab6a8b797288a51ba82dafff1381b5c46b146cadce202ebe1d1a6278171d209a.json](graphify-out/cache/ast/v0.9.8/ab6a8b797288a51ba82dafff1381b5c46b146cadce202ebe1d1a6278171d209a.json) |  | 2026-08-01 | 71KB | `4827af6b` |
+| [graphify-out/cache/ast/v0.9.8/abc13f0b2da47b370b5bd89628f2b3f546445ac9232d2e82c1974fe806410cdf.json](graphify-out/cache/ast/v0.9.8/abc13f0b2da47b370b5bd89628f2b3f546445ac9232d2e82c1974fe806410cdf.json) |  | 2026-09-21 | 36KB | `a793874f` |
 | [graphify-out/cache/ast/v0.9.8/abc49f5ab9f30f5f88de4f94803efa2c72106a1f2df135afd1c99ebf60c2957e.json](graphify-out/cache/ast/v0.9.8/abc49f5ab9f30f5f88de4f94803efa2c72106a1f2df135afd1c99ebf60c2957e.json) |  | 2026-07-08 | 25KB | `28e7ef3a` |
 | [graphify-out/cache/ast/v0.9.8/abd494c0819badcc5a78538122a76f6bc5b8e9dc8325ceed6bcdb5b9af83e56f.json](graphify-out/cache/ast/v0.9.8/abd494c0819badcc5a78538122a76f6bc5b8e9dc8325ceed6bcdb5b9af83e56f.json) |  | 2026-08-12 | 13KB | `95460715` |
 | [graphify-out/cache/ast/v0.9.8/ac025551ad4fde68c75967d401491df8694e7a5471cac8b6ec5448c198e986e5.json](graphify-out/cache/ast/v0.9.8/ac025551ad4fde68c75967d401491df8694e7a5471cac8b6ec5448c198e986e5.json) |  | 2026-07-08 | 9KB | `6caea5d4` |
@@ -3346,6 +3353,7 @@
 | [graphify-out/cache/ast/v0.9.8/c712d3a7fa2e4b134fc92f6b17a98ea1eccee97110cef040e3eb932c1ff1755c.json](graphify-out/cache/ast/v0.9.8/c712d3a7fa2e4b134fc92f6b17a98ea1eccee97110cef040e3eb932c1ff1755c.json) |  | 2026-07-08 | 6KB | `87f37aa1` |
 | [graphify-out/cache/ast/v0.9.8/c7275d0d5c46d6501c309aae85dc71d30352e6557fb5a68e8e424ca67a5d9f67.json](graphify-out/cache/ast/v0.9.8/c7275d0d5c46d6501c309aae85dc71d30352e6557fb5a68e8e424ca67a5d9f67.json) |  | 2026-07-08 | 20KB | `da620421` |
 | [graphify-out/cache/ast/v0.9.8/c72f94058bc626f611270f168be334e1808441884221ffed707502014e4626f0.json](graphify-out/cache/ast/v0.9.8/c72f94058bc626f611270f168be334e1808441884221ffed707502014e4626f0.json) |  | 2026-07-08 | 13KB | `4ebfed8d` |
+| [graphify-out/cache/ast/v0.9.8/c750ec7ac94e0498e48462daf14648f000f27101e902389ebabf3a8bae64ae19.json](graphify-out/cache/ast/v0.9.8/c750ec7ac94e0498e48462daf14648f000f27101e902389ebabf3a8bae64ae19.json) |  | 2026-09-21 | 77KB | `ccc730b8` |
 | [graphify-out/cache/ast/v0.9.8/c75f63ec2b7db360a12cb7d155713fe16341956403c3779c248504497f653d96.json](graphify-out/cache/ast/v0.9.8/c75f63ec2b7db360a12cb7d155713fe16341956403c3779c248504497f653d96.json) |  | 2026-07-08 | 32KB | `af1dfa81` |
 | [graphify-out/cache/ast/v0.9.8/c7649d0c989a175c9da2b4ecc01cf58e7a8e03cc0752b68e49ed14418747b059.json](graphify-out/cache/ast/v0.9.8/c7649d0c989a175c9da2b4ecc01cf58e7a8e03cc0752b68e49ed14418747b059.json) |  | 2026-07-31 | 14KB | `4cb92e03` |
 | [graphify-out/cache/ast/v0.9.8/c7e97ee92c1b2354a096aeaa24857056f2c870640ada0ad4235661f79844a2c5.json](graphify-out/cache/ast/v0.9.8/c7e97ee92c1b2354a096aeaa24857056f2c870640ada0ad4235661f79844a2c5.json) |  | 2026-07-10 | 4KB | `eafc66bd` |
@@ -3401,6 +3409,7 @@
 | [graphify-out/cache/ast/v0.9.8/d19ad59768e18c545fb5e62ef453ac4d39a203511e7133a1ef016665dfd3a997.json](graphify-out/cache/ast/v0.9.8/d19ad59768e18c545fb5e62ef453ac4d39a203511e7133a1ef016665dfd3a997.json) |  | 2026-07-08 | 979B | `b3a48f7c` |
 | [graphify-out/cache/ast/v0.9.8/d1a29da8294bfcf9bf8c332ad50204a994630bcc080f9a8f3ac406e7732686c1.json](graphify-out/cache/ast/v0.9.8/d1a29da8294bfcf9bf8c332ad50204a994630bcc080f9a8f3ac406e7732686c1.json) |  | 2026-07-08 | 10KB | `38aa9213` |
 | [graphify-out/cache/ast/v0.9.8/d1c21ddcffdf89a95fe939f78dd73f769d8e7341850af71ad61fdabee1187427.json](graphify-out/cache/ast/v0.9.8/d1c21ddcffdf89a95fe939f78dd73f769d8e7341850af71ad61fdabee1187427.json) |  | 2026-07-07 | 19KB | `5ddab5f1` |
+| [graphify-out/cache/ast/v0.9.8/d1e584318a5341d2b4ac68f684b20e4b736fcd009242beacb0b542b339db951f.json](graphify-out/cache/ast/v0.9.8/d1e584318a5341d2b4ac68f684b20e4b736fcd009242beacb0b542b339db951f.json) |  | 2026-09-21 | 43KB | `c26551a0` |
 | [graphify-out/cache/ast/v0.9.8/d2180c237e31bd8eb7d7f11a623a7c76b3197c679469f6a17a3f1bd5f333d884.json](graphify-out/cache/ast/v0.9.8/d2180c237e31bd8eb7d7f11a623a7c76b3197c679469f6a17a3f1bd5f333d884.json) |  | 2026-07-08 | 8KB | `a733534a` |
 | [graphify-out/cache/ast/v0.9.8/d21eeb2e301bd514d6c391d698e1fb6aa6f1550729b46487b4e690a67525e914.json](graphify-out/cache/ast/v0.9.8/d21eeb2e301bd514d6c391d698e1fb6aa6f1550729b46487b4e690a67525e914.json) |  | 2026-07-08 | 14KB | `4afc550c` |
 | [graphify-out/cache/ast/v0.9.8/d29b0e6cdd1c0d4d517d17bbf9cf77e0da74cf07e28383958f0e8fd9630e038b.json](graphify-out/cache/ast/v0.9.8/d29b0e6cdd1c0d4d517d17bbf9cf77e0da74cf07e28383958f0e8fd9630e038b.json) |  | 2026-07-08 | 4KB | `bc80a95b` |
