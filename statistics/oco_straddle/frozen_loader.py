@@ -2,8 +2,9 @@
 
 Контракт заморожен в ML/reports/entry_based_movement_filter_freeze.json:
 profile=simple_combined, model=extra_trees_small, horizon=H3, target=entry_movement,
-top_fraction=0.05, seeds 42-44. Загрузчик побайтно сверяет rule_hash и статус контракта;
-при любом расхождении бросает AssertionError (ABORT_CONTRACT_FAIL).
+top_fraction=0.05, seeds 42-44. Загрузчик побайтно сверяет rule_hash, frozen_config_hash,
+статус контракта, locked_test и sha256 исходных артефактов; при любом расхождении бросает
+AssertionError (ABORT_CONTRACT_FAIL).
 """
 from __future__ import annotations
 import hashlib, json
@@ -50,6 +51,12 @@ def load_frozen_artifacts(base_dir: Path = REPO_ROOT) -> dict:
     assert art["locked_test"] == "not_opened"
     assert art["frozen_rule"] == FROZEN_RULE_EXPECTED
     assert art["rule_hash"] == "56361f12104b55c4cac6bd04426349f71d8944c139563a8c9b68d3b25e97deaf"
+    assert art["frozen_config_hash"] == "ee2701d0566e910e8a0fb10c6d4f5a8916d2b4e5b903e9dc50f39354344e86b6"
+    # байтовая сверка исходных артефактов фильтра (source_*_hash в freeze.json)
+    for path_key, hash_key in (("source_movement_filter_path", "source_movement_filter_hash"),
+                               ("source_amplitude_path", "source_amplitude_hash")):
+        src = _resolve(base_dir, REPO_ROOT / art[path_key])
+        assert _sha256_file(src) == art[hash_key], f"{path_key} sha256 mismatch"
     # дополнительно отдать parsed CSV для удобства
     art["_scores_df"] = pd.read_csv(_resolve(base_dir, SCORES_CSV))
     art["_selected_df"] = pd.read_csv(_resolve(base_dir, SELECTED_CSV))

@@ -1,6 +1,8 @@
 import importlib.util, sys
 from pathlib import Path
+import json
 import pandas as pd
+import pytest
 
 _MOD = Path(__file__).resolve().parents[1] / "statistics" / "oco_straddle" / "frozen_loader.py"
 _spec = importlib.util.spec_from_file_location("frozen_loader", _MOD)
@@ -16,6 +18,16 @@ def test_frozen_rule_hash_matches_canonical():
     assert a["locked_test"] == "not_opened"
     assert a["frozen_rule"]["profile"] == "simple_combined"
     assert a["frozen_rule"]["selected_fraction"] == 0.05
+
+def test_tampered_frozen_config_hash_aborts(tmp_path):
+    src = Path(__file__).resolve().parents[1] / "ML/reports/entry_based_movement_filter_freeze.json"
+    dst = tmp_path / "ML/reports/entry_based_movement_filter_freeze.json"
+    dst.parent.mkdir(parents=True)
+    art = json.loads(src.read_text(encoding="utf-8"))
+    art["frozen_config_hash"] = "0" * 64
+    dst.write_text(json.dumps(art), encoding="utf-8")
+    with pytest.raises(AssertionError):
+        frozen_loader.load_frozen_artifacts(tmp_path)
 
 def test_selected_windows_only_val_eval_is_oos():
     dfs = frozen_loader.load_selected_windows(split_filter="val_eval")

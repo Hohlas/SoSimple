@@ -1,5 +1,5 @@
 ---
-last_updated: 2026-09-03
+last_updated: 2026-09-21
 sources: 1
 status: completed
 ---
@@ -12,7 +12,7 @@ status: completed
 
 - **2026-09-03**: написан план `docs/superpowers/plans/2026-09-03-oco-straddle.md`; трек зарегистрирован как ACTIVE (Task 0).
 - **2026-09-21**: amendments B5/К1–К7 (формулировки, TTL=H, cost-константы, ATR-роли) до просмотра PnL.
-- **2026-09-03 (исполнение)**: реализованы 7 модулей `statistics/oco_straddle/` + 74 теста; Stage A/B/C/D прогнаны; отчёт `docs/reports/2026-09-03-oco-straddle.md`; ACTIVE остаётся (BELOW_BAR/DIAGNOSTIC_ONLY).
+- **2026-09-21 (исполнение)**: реализованы 6 модулей + оркестратор `statistics/oco_straddle/` + 74 теста; Stage A/B/C/D прогнаны; отчёт `docs/reports/2026-09-03-oco-straddle.md`; ACTIVE остаётся (BELOW_BAR/DIAGNOSTIC_ONLY).
 
 ## Ключевые результаты
 
@@ -29,8 +29,11 @@ status: completed
 ### Stage B — каноны (canonical spread 0.4, pessimistic fill)
 
 Лучший канон: `d=0.8`, placement `close`, семья «затишье» (x=1.25) — PF_gross 1.463 →
-**PF_net 1.230**, BS_p05 0.831, N=146, 15 месяцев, EPY 2.38, whipsaw 0.7%. Stress spread
-0.8 → PF_net 1.092. Baseline без фильтра PF_net 0.866. Вердикт **BELOW_BAR**.
+**PF_net 1.230**, BS_p05 0.831, N=146, 15 месяцев, EPY 2.38 (гейт 1.8 пройден), whipsaw 0.7%.
+Stress spread 0.8 → PF_net 1.092. Baseline без фильтра PF_net 0.866. Вердикт **BELOW_BAR**.
+
+Параметры Task 2: isotonic-кривая **вырождена** (`P(win)=1` на всех k; `d_star=0.3` — нижняя
+граница сетки, а не результат анализа), `SL=3.789`, `TP=1.458`, timeout 6; bootstrap `n=2000`.
 
 ### Stage C — meta-learner входа
 

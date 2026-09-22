@@ -2,7 +2,7 @@
 
 ## Current Active State
 
-- **active track**: OCO-straddle kill-test (idea-02) — Stage A/B/C/D исполнены 2026-09-03, CANDIDATE нет (BELOW_BAR/DIAGNOSTIC_ONLY); ACTIVE остаётся с указанием направления
+- **active track**: OCO-straddle kill-test (idea-02) — Stage A/B/C/D исполнены 2026-09-21 (план/трек зарегистрированы 2026-09-03), CANDIDATE нет (BELOW_BAR/DIAGNOSTIC_ONLY); ACTIVE остаётся с указанием направления
 - latest report: `docs/reports/2026-09-03-oco-straddle.md`
 - latest plan (исполнен): `docs/superpowers/plans/2026-09-03-oco-straddle.md`
 - ветка: `feature/idea-02-oco-straddle` (не замёрджена в `main`)
@@ -23,7 +23,7 @@ Pair-spread kill-test (idea-01, закрыт 2026-08-27, decision `close`): вс
 ## Current Diagnostic Facts (OCO)
 
 - `data_check.json`: `entry_match_rate=1.0`; дубли времени OHLC 0 / scores 3557 (разные фрактальные события бара); `overall_missing_ohlc_bars=141` (все non-selected).
-- Параметры Task 2 (train+val_select): `d_star=0.3` (нижняя граница), `SL=3.789`, `TP=1.458`, timeout 6; hazard не падает ниже 10% за 6 баров.
+- Параметры Task 2 (train+val_select): `d_star=0.3` — нижняя граница сетки (isotonic-кривая вырождена: `P(win)=1` на всех k, выбор d не аналитический, а по построению), `SL=3.789`, `TP=1.458`, timeout 6; hazard не падает ниже 10% за 6 баров. Bootstrap — `n_resamples=2000` (не 10000 из скелета плана; внесено до PnL, влияния не обнаружено).
 - Издержки — узкое место: PF_gross→net падает 1.463→1.230, stress 0.8 → 1.092.
 - Stage C: `score`+fractal (cnt0/pwrsum0) не добавляют к календарю+ATR.
 - Раскрытия: Q1 (val_eval 2023-2025 vs протокол 2022-12…2026-06), U8 (Stage A cost 0.6 vs 2×спред 0.8), двойной ATR-источник, лучший канон выбран максимумом PF из 12 прогонов (мягкое прокручивание победителя; вердикт не меняет).
