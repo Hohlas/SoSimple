@@ -15,6 +15,14 @@
 ```
 ---
 
+## [2026-12-16] — Очистка репозитория: крупные артефакты вынесены из git (HOUSEKEEPING)
+- **report**: `docs/ARTIFACTS.md`
+- **topics**: `repo-size`, `history-rewrite`, `artifacts-manifest`, `gitignore`, `secret-scanning`
+- **summary**: Из текущего дерева и истории удалены крупные генерируемые артефакты (веса `*.pt`, дампы отчётов, графики EDA): рабочее дерево 816 МБ → 52 МБ, `.git` 361 МБ → 66 МБ. Перечень и sha256 — `ARTIFACTS_MANIFEST.tsv`. Относительные ссылки в документации исправлены, ссылки на удалённые артефакты заменены обычным текстом.
+- **artifacts**: `ARTIFACTS_MANIFEST.tsv`, `docs/ARTIFACTS.md`, `.gitignore`
+- **decision**: крупные артефакты не версионируются; восстанавливаются генерацией или из копии прежней истории по манифесту.
+- **notes**: после перезаписи истории изменились все хеши коммитов; старые объекты остаются на GitHub до force-push и последующей очистки. Секретов в доступной истории не найдено (скан 7972 объектов); на репозитории включены secret scanning и push protection.
+
 ## [2026-08-11] — MI Upper Bound: информационный потолок XAUUSD H1 (RESEARCH_ONLY)
 - **report**: `docs/reports/2026-08-11-mi-upper-bound.md`
 - **topics**: `mutual-information`, `ksg`, `r2-ceiling`, `live-safe`, `regime-drift`, `amplitude`

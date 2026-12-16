@@ -9,6 +9,13 @@
 - MI-артефакты: `ML/reports/mi_upper_bound.json`, `mi_upper_bound_k10.json`, `mi_upper_bound_k15.json`; `ML/plots/mi_per_feature.png`, `mi_rolling.png`; код `statistics/mi_upper_bound.py`, `statistics/run_mi_upper_bound.py`
 - MT5-трек отложен: `docs/superpowers/plans/2026-08-03-mt5-multi-position-closeout.md` (исполнен 2026-08-07), `docs/superpowers/plans/2026-08-03-mt5-per-magic-multiplexing.md` (pending; очерёдность: сначала per-magic после closeout — closeout уже исполнен)
 
+## Repository Cleanup (2026-12-16)
+
+- Крупные генерируемые артефакты (веса `*.pt`, дампы отчётов, графики EDA) вынесены из текущего дерева и истории. Перечень с sha256 — `ARTIFACTS_MANIFEST.tsv`, политика — `docs/ARTIFACTS.md`.
+- История перезаписана (`git filter-repo`): рабочее дерево 816 МБ → 52 МБ, `.git` 361 МБ → 66 МБ; изменились все хеши коммитов. После force-push прежние объекты на GitHub ещё доступны по SHA, пока их не вычистит сборка мусора.
+- Документация: относительные ссылки исправлены; ссылки на удалённые артефакты заменены обычным текстом.
+- Остаются крупные объекты только в истории: несколько версий `MT/tester/lasttest.chr`, `statistics/EDA.ipynb`, `wiki/REPO_integrity.md` и ~15 МБ исторических блобов, которых нет в HEAD (второй проход очистки — отдельная задача).
+
 ## Decision
 
 MI Upper Bound (`research_scan`, `RESEARCH_ONLY`):
