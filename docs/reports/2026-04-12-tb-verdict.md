@@ -147,8 +147,8 @@ TB-слой **не** подключается к MT4 как production или pa
 ## 8. Артефакты
 
 - [ML/reports/tb_mt4_verdict/validation_summary.json](../../ML/reports/tb_mt4_verdict/validation_summary.json)
-- [ML/reports/tb_mt4_verdict/validation_yearly.csv](../../ML/reports/tb_mt4_verdict/validation_yearly.csv)
-- [ML/reports/tb_mt4_verdict/validation_trades.csv](../../ML/reports/tb_mt4_verdict/validation_trades.csv)
+- ML/reports/tb_mt4_verdict/validation_yearly.csv
+- ML/reports/tb_mt4_verdict/validation_trades.csv
 - [ML/reports/tb_mt4_verdict/test_summary.json](../../ML/reports/tb_mt4_verdict/test_summary.json)
-- [ML/reports/tb_mt4_verdict/test_yearly.csv](../../ML/reports/tb_mt4_verdict/test_yearly.csv)
-- [ML/reports/tb_mt4_verdict/test_trades.csv](../../ML/reports/tb_mt4_verdict/test_trades.csv)
+- ML/reports/tb_mt4_verdict/test_yearly.csv
+- ML/reports/tb_mt4_verdict/test_trades.csv

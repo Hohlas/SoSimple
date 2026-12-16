@@ -222,7 +222,7 @@ Do not reopen H6/geometry/price-action search based on these results. The bounde
 
 ## Related Materials
 
-- [Stage 6.3 JSON](../../ML/reports/stage6_3_h6_feature_parity.json)
+- Stage 6.3 JSON
 - [Stage 6.3 Runner](../../ML/baseline/benchmark_stage6_3_h6_feature_parity.py)
 - [Stage 6.3 Tests](../../tests/test_stage6_3_h6_feature_parity.py)
 - [Stage 6.1 Report](2026-06-29-stage6_1-h12-relative-fractal-geometry.md)

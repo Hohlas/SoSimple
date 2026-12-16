@@ -267,7 +267,7 @@ Below are XGBoost medians on `val_stop`.
 
 ## Related Materials
 
-- [JSON artifact](../../ML/reports/regression_updn_target_foundation.json)
+- JSON artifact
 - [Runner](../../ML/baseline/benchmark_regression_updn_target_foundation.py)
 - [Tests](../../tests/test_regression_updn_target_foundation.py)
 - [Stage 6.3 report](2026-06-30-stage6_3-h6-feature-parity-check.md)

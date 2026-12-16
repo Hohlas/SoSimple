@@ -41,7 +41,7 @@
 - `./.venv/bin/python -m pytest tests/test_next_open_entry_updn_foundation.py -q`
 - Полный прогон runner завершён и записал:
   - [next_open_entry_updn_foundation.json](../../ML/reports/next_open_entry_updn_foundation.json)
-  - [next_open_entry_updn_rows.csv](../../ML/reports/next_open_entry_updn_rows.csv)
+  - next_open_entry_updn_rows.csv
 - `Rows CSV` сохранён с разделителем `;`.
 
 ## Results
@@ -173,6 +173,6 @@ Gate зафиксирован так: `PASS_DIAGNOSTIC` возможен тол�
 ## Related Materials
 
 - [JSON](../../ML/reports/next_open_entry_updn_foundation.json)
-- [Rows CSV](../../ML/reports/next_open_entry_updn_rows.csv)
+- Rows CSV
 - [Plan](../superpowers/plans/2026-07-02-next-open-entry-updn-foundation.md)
 - [Regression Up/Dn Already Moved Audit](2026-07-02-regression-updn-already-moved-audit.md)

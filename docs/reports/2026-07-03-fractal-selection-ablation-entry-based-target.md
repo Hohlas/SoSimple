@@ -242,8 +242,8 @@ Profile-level status `WARNING` выставлен только для `all100`, 
 ## Related Materials
 
 - [Plan](../superpowers/plans/2026-07-03-fractal-selection-ablation-entry-based-target.md)
-- [JSON](../../ML/reports/entry_based_updn_fractal_selection_ablation.json)
-- [Metrics CSV](../../ML/reports/entry_based_updn_fractal_selection_ablation_metrics.csv)
-- [Rows CSV](../../ML/reports/entry_based_updn_fractal_selection_ablation_rows.csv)
+- JSON
+- Metrics CSV
+- Rows CSV
 - [Foundation report](2026-07-02-next-open-entry-updn-foundation.md)
 - [Price-feature matrix report](2026-07-02-entry-based-updn-price-feature-matrix.md)

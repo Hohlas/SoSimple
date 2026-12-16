@@ -175,6 +175,6 @@
 ## Related Materials
 
 - [JSON](../../ML/reports/regression_updn_already_moved_audit.json)
-- [Rows CSV](../../ML/reports/regression_updn_already_moved_audit_rows.csv)
+- Rows CSV
 - [Regression Up/Dn target foundation](2026-06-30-regression-updn-target-foundation.md)
 - [Regression Up/Dn ratio audit](2026-07-01-regression-updn-ratio-audit.md)

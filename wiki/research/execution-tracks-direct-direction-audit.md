@@ -107,6 +107,6 @@ Fine-tune Transformer (end-to-end) хуже frozen RF на всех комбин
 ## Источники
 
 - [docs/reports/2026-05-15-direct-direction-improvement.md](../../docs/reports/2026-05-15-direct-direction-improvement.md)
-- [docs/audit/2026-05-18-codex-direct-direction-chain-audit.md](../../docs/audit/2026-05-18-codex-direct-direction-chain-audit.md)
+- docs/audit/2026-05-18-codex-direct-direction-chain-audit.md
 - [docs/reports/2026-05-18-direct-direction-rebuild.md](../../docs/reports/2026-05-18-direct-direction-rebuild.md)
 - [docs/reports/2026-05-21-transformer-direction.md](../../docs/reports/2026-05-21-transformer-direction.md)

@@ -23,26 +23,26 @@
 ## 2. Visualizations
 
 ### bilstm
-![bilstm Training Curves](../plots/training_curves_bilstm_regression.png)
-![bilstm Residuals](../plots/regression_bilstm.png)
+
+
 
 ### cnn1d
-![cnn1d Training Curves](../plots/training_curves_cnn1d_regression.png)
-![cnn1d Residuals](../plots/regression_cnn1d.png)
+
+
 
 ### transformer
-![transformer Training Curves](../plots/training_curves_transformer_regression.png)
-![transformer Residuals](../plots/regression_transformer.png)
+
+
 
 ### hybrid
-![hybrid Training Curves](../plots/training_curves_hybrid_regression.png)
-![hybrid Residuals](../plots/regression_hybrid.png)
+
+
 
 ---
 
 ## 3. Сводное сравнение
 
-![Architecture Comparison](../plots/architecture_comparison_regression.png)
+
 
 ---
 

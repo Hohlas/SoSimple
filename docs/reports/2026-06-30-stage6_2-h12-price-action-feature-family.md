@@ -242,7 +242,7 @@ Do not open broad horizon/ATR/TP/SL search based on this result.
 
 ## Related Materials
 
-- [Stage 6.2 JSON](../../ML/reports/stage6_2_h12_price_action_feature_family.json)
+- Stage 6.2 JSON
 - [Stage 6.2 Plan](../superpowers/plans/2026-06-30-stage6_2-h12-price-action-feature-family.md)
 - [Stage 6.1 Report](2026-06-29-stage6_1-h12-relative-fractal-geometry.md)
 - [Stage 6.0 Report](2026-06-29-stage6_0-outcome-based-triple-barrier-foundation.md)

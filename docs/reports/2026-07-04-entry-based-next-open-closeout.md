@@ -253,10 +253,10 @@ Verification:
 
 ## Related Materials
 
-- [JSON artifact](../../ML/reports/entry_based_next_open_closeout.json)
-- [Metrics CSV](../../ML/reports/entry_based_next_open_closeout_metrics.csv)
-- [Rows CSV](../../ML/reports/entry_based_next_open_closeout_rows.csv)
-- [Scale audit CSV](../../ML/reports/entry_based_next_open_closeout_scale_audit.csv)
+- JSON artifact
+- Metrics CSV
+- Rows CSV
+- Scale audit CSV
 - [Runner](../../ML/baseline/benchmark_entry_based_next_open_closeout.py)
 - [Tests](../../tests/test_entry_based_next_open_closeout.py)
 - [Previous fractal selection report](2026-07-03-fractal-selection-ablation-entry-based-target.md)

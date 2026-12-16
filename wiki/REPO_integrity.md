@@ -1,5 +1,5 @@
 # REPO Integrity Map — SoSimple
-> Auto-generated 2026-12-16 17:11 UTC · git `d3eda42d`
+> Auto-generated 2026-12-16 17:23 UTC · git `8d282379`
 > Refresh: `python wiki/wiki.py generate`  ·  Verify: `python wiki/wiki.py verify`
 
 ## Agent Access Protocol
@@ -9,7 +9,7 @@
 3. Navigate via paths in the tables; use `wiki/research/` and `wiki/concepts/` for synthesized knowledge.
 4. After modifying significant files, run `generate` and commit `REPO_integrity.md`.
 
-**Tracked**: 1465 files  ·  **Commit**: `d3eda42d`  ·  **Generated**: 2026-12-16 17:11 UTC
+**Tracked**: 1465 files  ·  **Commit**: `8d282379`  ·  **Generated**: 2026-12-16 17:23 UTC
 
 ## Root Docs
 
@@ -19,7 +19,7 @@
 | [CHANGELOG.md](../CHANGELOG.md) |  | 2026-12-16 | 181KB | `a9768b78` |
 | [CLAUDE.md](../CLAUDE.md) |  | 2026-12-16 | 288B | `9c4cf5c6` |
 | [CONTEXT_HANDOFF.md](../CONTEXT_HANDOFF.md) |  | 2026-12-16 | 5KB | `eb6d0981` |
-| [MODULE_INDEX.md](../MODULE_INDEX.md) |  | 2026-12-16 | 62KB | `7a86b5b9` |
+| [MODULE_INDEX.md](../MODULE_INDEX.md) |  | 2026-12-16 | 61KB | `556002f9` |
 | [README.md](../README.md) |  | 2026-12-16 | 1KB | `1b96a51c` |
 
 ## Documentation
@@ -96,7 +96,7 @@
 | [docs/MT/trading_strategy.md](../docs/MT/trading_strategy.md) | Полный алгоритм торгового эксперта MAIN() | 2026-12-16 | 51KB | `db3b04db` |
 | [docs/PRD.md](../docs/PRD.md) | Product Requirements Document | 2026-12-16 | 4KB | `dba0c943` |
 | [docs/README.md](../docs/README.md) | Карта артефактов `docs/` и правила обновления | 2026-12-16 | 4KB | `48d1282c` |
-| [docs/audit/README.md](../docs/audit/README.md) | Карта audit-артефактов и правил их обновления | 2026-12-16 | 1KB | `67407e17` |
+| [docs/audit/README.md](../docs/audit/README.md) | Карта audit-артефактов и правил их обновления | 2026-12-16 | 1KB | `cf1bba13` |
 | [docs/audit/best_ideas.md](../docs/audit/best_ideas.md) |  | 2026-12-16 | 17KB | `aef44328` |
 | [docs/audit/brainstorm-raw.json](../docs/audit/brainstorm-raw.json) |  | 2026-12-16 | 39KB | `b2238a21` |
 | [docs/audit/next.md](../docs/audit/next.md) | Текущий research-план после Stage 4.3 | 2026-12-16 | 8KB | `45af13ec` |
@@ -175,12 +175,12 @@
 | [docs/superpowers/plans/2026-04-11-entry-path-v1-quantile-production-path.md](../docs/superpowers/plans/2026-04-11-entry-path-v1-quantile-production-path.md) |  | 2026-12-16 | 14KB | `5b49271e` |
 | [docs/superpowers/plans/2026-04-13-early-timeout-bar12.md](../docs/superpowers/plans/2026-04-13-early-timeout-bar12.md) |  | 2026-12-16 | 36KB | `b1ba5d5a` |
 | [docs/superpowers/plans/2026-04-13-fav-3-vs-12-standalone.md](../docs/superpowers/plans/2026-04-13-fav-3-vs-12-standalone.md) |  | 2026-12-16 | 19KB | `36106c40` |
-| [docs/superpowers/plans/2026-04-13-label-convention-audit.md](../docs/superpowers/plans/2026-04-13-label-convention-audit.md) |  | 2026-12-16 | 31KB | `ea55d54a` |
+| [docs/superpowers/plans/2026-04-13-label-convention-audit.md](../docs/superpowers/plans/2026-04-13-label-convention-audit.md) |  | 2026-12-16 | 31KB | `288e67c6` |
 | [docs/superpowers/plans/2026-04-13-ny-session-filter.md](../docs/superpowers/plans/2026-04-13-ny-session-filter.md) |  | 2026-12-16 | 2KB | `325f4e90` |
 | [docs/superpowers/plans/2026-04-13-pf-uplift-beyond-ml.md](../docs/superpowers/plans/2026-04-13-pf-uplift-beyond-ml.md) |  | 2026-12-16 | 29KB | `74578dba` |
 | [docs/superpowers/plans/2026-04-13-pred-adv-cap.md](../docs/superpowers/plans/2026-04-13-pred-adv-cap.md) |  | 2026-12-16 | 2KB | `51f3e15c` |
 | [docs/superpowers/plans/2026-04-13-quantile-execution-improvement.md](../docs/superpowers/plans/2026-04-13-quantile-execution-improvement.md) |  | 2026-12-16 | 14KB | `4d3c4407` |
-| [docs/superpowers/plans/2026-04-13-quantile-fav-composition.md](../docs/superpowers/plans/2026-04-13-quantile-fav-composition.md) |  | 2026-12-16 | 25KB | `20186b5d` |
+| [docs/superpowers/plans/2026-04-13-quantile-fav-composition.md](../docs/superpowers/plans/2026-04-13-quantile-fav-composition.md) |  | 2026-12-16 | 25KB | `3a737c21` |
 | [docs/superpowers/plans/2026-04-13-quantile-forward-validation.md](../docs/superpowers/plans/2026-04-13-quantile-forward-validation.md) |  | 2026-12-16 | 12KB | `fd68b60b` |
 | [docs/superpowers/plans/2026-04-15-direct-trade-decision-model.md](../docs/superpowers/plans/2026-04-15-direct-trade-decision-model.md) |  | 2026-12-16 | 11KB | `f64ed8f1` |
 | [docs/superpowers/plans/2026-04-15-higher-frequency-entry-path.md](../docs/superpowers/plans/2026-04-15-higher-frequency-entry-path.md) |  | 2026-12-16 | 18KB | `c75cca8d` |
@@ -299,7 +299,7 @@
 | [docs/superpowers/specs/2026-04-03-signal-quality-filter-claude.md](../docs/superpowers/specs/2026-04-03-signal-quality-filter-claude.md) |  | 2026-12-16 | 8KB | `60e115b4` |
 | [docs/superpowers/specs/2026-04-03-signal-quality-filter-design.md](../docs/superpowers/specs/2026-04-03-signal-quality-filter-design.md) |  | 2026-12-16 | 7KB | `119b59e0` |
 | [docs/superpowers/specs/2026-04-08-entry-path-v1-design.md](../docs/superpowers/specs/2026-04-08-entry-path-v1-design.md) |  | 2026-12-16 | 17KB | `deafd06e` |
-| [docs/superpowers/specs/2026-04-09-entry-path-conformal-filter-design.md](../docs/superpowers/specs/2026-04-09-entry-path-conformal-filter-design.md) |  | 2026-12-16 | 12KB | `e771d628` |
+| [docs/superpowers/specs/2026-04-09-entry-path-conformal-filter-design.md](../docs/superpowers/specs/2026-04-09-entry-path-conformal-filter-design.md) |  | 2026-12-16 | 12KB | `b4383d02` |
 | [docs/superpowers/specs/2026-04-09-entry-path-trade-filter-design.md](../docs/superpowers/specs/2026-04-09-entry-path-trade-filter-design.md) |  | 2026-12-16 | 12KB | `402001b6` |
 | [docs/superpowers/specs/2026-04-10-entry-path-cqr-design.md](../docs/superpowers/specs/2026-04-10-entry-path-cqr-design.md) |  | 2026-12-16 | 12KB | `1a877fcd` |
 | [docs/superpowers/specs/2026-04-10-entry-path-v1-quantile-design.md](../docs/superpowers/specs/2026-04-10-entry-path-v1-quantile-design.md) |  | 2026-12-16 | 13KB | `2ef88bef` |
@@ -314,7 +314,7 @@
 | [docs/superpowers/specs/2026-04-17-take-skip-trailing-stop-design.md](../docs/superpowers/specs/2026-04-17-take-skip-trailing-stop-design.md) |  | 2026-12-16 | 7KB | `f7f0940d` |
 | [docs/superpowers/specs/2026-04-27-telemetry-frequency-demo-launch-design.md](../docs/superpowers/specs/2026-04-27-telemetry-frequency-demo-launch-design.md) |  | 2026-12-16 | 17KB | `b852c2fa` |
 | [docs/superpowers/specs/2026-04-28-central-inference-service-design.md](../docs/superpowers/specs/2026-04-28-central-inference-service-design.md) |  | 2026-12-16 | 7KB | `ecc8e915` |
-| [docs/superpowers/specs/2026-05-05-live-safe-ml-audit-design.md](../docs/superpowers/specs/2026-05-05-live-safe-ml-audit-design.md) |  | 2026-12-16 | 13KB | `b3d2235f` |
+| [docs/superpowers/specs/2026-05-05-live-safe-ml-audit-design.md](../docs/superpowers/specs/2026-05-05-live-safe-ml-audit-design.md) |  | 2026-12-16 | 13KB | `8ffadb6a` |
 | [docs/superpowers/specs/2026-05-14-entry-path-all-rows-level-signal-design.md](../docs/superpowers/specs/2026-05-14-entry-path-all-rows-level-signal-design.md) | Спецификация поиска live-safe `signal_candidate` по всей строке фракталов | 2026-12-16 | 43KB | `d9f3365c` |
 | [docs/superpowers/specs/2026-05-15-entry-path-fractal-level-direct-direction-design.md](../docs/superpowers/specs/2026-05-15-entry-path-fractal-level-direct-direction-design.md) | Спецификация direct `SELL/SKIP/BUY` модели по всей строке фракталов | 2026-12-16 | 12KB | `3bba26aa` |
 | [docs/superpowers/specs/2026-05-27-limit-order-entry-design.md](../docs/superpowers/specs/2026-05-27-limit-order-entry-design.md) |  | 2026-12-16 | 18KB | `1c33e671` |
@@ -352,8 +352,8 @@
 | [docs/reports/2026-04-09-entry-path-v1-loss-weighting.md](../docs/reports/2026-04-09-entry-path-v1-loss-weighting.md) |  | 2026-12-16 | 7KB | `79f4b733` |
 | [docs/reports/2026-04-09-mt4-parity-check-winner.md](../docs/reports/2026-04-09-mt4-parity-check-winner.md) |  | 2026-12-16 | 8KB | `3c173936` |
 | [docs/reports/2026-04-10-entry-path-v1-quantile.md](../docs/reports/2026-04-10-entry-path-v1-quantile.md) |  | 2026-12-16 | 6KB | `d4fef0e4` |
-| [docs/reports/2026-04-12-quantile-status-decision.md](../docs/reports/2026-04-12-quantile-status-decision.md) |  | 2026-12-16 | 10KB | `5375913e` |
-| [docs/reports/2026-04-12-tb-verdict.md](../docs/reports/2026-04-12-tb-verdict.md) |  | 2026-12-16 | 7KB | `089642df` |
+| [docs/reports/2026-04-12-quantile-status-decision.md](../docs/reports/2026-04-12-quantile-status-decision.md) |  | 2026-12-16 | 10KB | `0b9bb3e6` |
+| [docs/reports/2026-04-12-tb-verdict.md](../docs/reports/2026-04-12-tb-verdict.md) |  | 2026-12-16 | 7KB | `dd39bd24` |
 | [docs/reports/2026-04-13-fav-3-vs-12-standalone.md](../docs/reports/2026-04-13-fav-3-vs-12-standalone.md) |  | 2026-12-16 | 5KB | `8a929a77` |
 | [docs/reports/2026-04-13-label-convention-audit.md](../docs/reports/2026-04-13-label-convention-audit.md) |  | 2026-12-16 | 5KB | `6d82f58c` |
 | [docs/reports/2026-04-13-pf-uplift-discovery.md](../docs/reports/2026-04-13-pf-uplift-discovery.md) |  | 2026-12-16 | 14KB | `f93b85c0` |
@@ -385,7 +385,7 @@
 | [docs/reports/2026-04-27-telemetry-frequency-demo-launch.md](../docs/reports/2026-04-27-telemetry-frequency-demo-launch.md) |  | 2026-12-16 | 10KB | `7c587ed0` |
 | [docs/reports/2026-04-28-mql-runtime-architecture-snapshot.md](../docs/reports/2026-04-28-mql-runtime-architecture-snapshot.md) |  | 2026-12-16 | 11KB | `e1210726` |
 | [docs/reports/2026-04-29-online-inference-contract-hardening.md](../docs/reports/2026-04-29-online-inference-contract-hardening.md) |  | 2026-12-16 | 6KB | `26968f89` |
-| [docs/reports/2026-05-05-live-safe-ml-audit.md](../docs/reports/2026-05-05-live-safe-ml-audit.md) |  | 2026-12-16 | 23KB | `91e0e4f8` |
+| [docs/reports/2026-05-05-live-safe-ml-audit.md](../docs/reports/2026-05-05-live-safe-ml-audit.md) |  | 2026-12-16 | 23KB | `c6063416` |
 | [docs/reports/2026-05-07-cpu-gpu-reproducibility.md](../docs/reports/2026-05-07-cpu-gpu-reproducibility.md) |  | 2026-12-16 | 8KB | `589d954f` |
 | [docs/reports/2026-05-07-entry-path-live-safe-reproducibility.md](../docs/reports/2026-05-07-entry-path-live-safe-reproducibility.md) |  | 2026-12-16 | 6KB | `07ff396c` |
 | [docs/reports/2026-05-07-entry-path-mt4-parity.md](../docs/reports/2026-05-07-entry-path-mt4-parity.md) |  | 2026-12-16 | 4KB | `b8c63e3c` |
@@ -428,17 +428,17 @@
 | [docs/reports/2026-06-26-stage5_3-time-to-breach-target-reformulation.md](../docs/reports/2026-06-26-stage5_3-time-to-breach-target-reformulation.md) |  | 2026-12-16 | 17KB | `99983a37` |
 | [docs/reports/2026-06-29-stage5_4-fast-price-atr-ablation.md](../docs/reports/2026-06-29-stage5_4-fast-price-atr-ablation.md) |  | 2026-12-16 | 8KB | `c11ad432` |
 | [docs/reports/2026-06-29-stage6_0-outcome-based-triple-barrier-foundation.md](../docs/reports/2026-06-29-stage6_0-outcome-based-triple-barrier-foundation.md) |  | 2026-12-16 | 9KB | `3f1cff23` |
-| [docs/reports/2026-06-29-stage6_1-h12-relative-fractal-geometry.md](../docs/reports/2026-06-29-stage6_1-h12-relative-fractal-geometry.md) |  | 2026-12-16 | 18KB | `80774af5` |
-| [docs/reports/2026-06-30-regression-updn-target-foundation.md](../docs/reports/2026-06-30-regression-updn-target-foundation.md) |  | 2026-12-16 | 15KB | `2e629297` |
-| [docs/reports/2026-06-30-stage6_2-h12-price-action-feature-family.md](../docs/reports/2026-06-30-stage6_2-h12-price-action-feature-family.md) |  | 2026-12-16 | 13KB | `a7a26748` |
+| [docs/reports/2026-06-29-stage6_1-h12-relative-fractal-geometry.md](../docs/reports/2026-06-29-stage6_1-h12-relative-fractal-geometry.md) |  | 2026-12-16 | 18KB | `f4d0e3ce` |
+| [docs/reports/2026-06-30-regression-updn-target-foundation.md](../docs/reports/2026-06-30-regression-updn-target-foundation.md) |  | 2026-12-16 | 15KB | `6d430962` |
+| [docs/reports/2026-06-30-stage6_2-h12-price-action-feature-family.md](../docs/reports/2026-06-30-stage6_2-h12-price-action-feature-family.md) |  | 2026-12-16 | 13KB | `81b54d9a` |
 | [docs/reports/2026-06-30-stage6_2-range-w1-postmortem.md](../docs/reports/2026-06-30-stage6_2-range-w1-postmortem.md) |  | 2026-12-16 | 7KB | `674ecf07` |
-| [docs/reports/2026-06-30-stage6_3-h6-feature-parity-check.md](../docs/reports/2026-06-30-stage6_3-h6-feature-parity-check.md) |  | 2026-12-16 | 13KB | `04a16eec` |
-| [docs/reports/2026-07-01-regression-updn-ratio-audit.md](../docs/reports/2026-07-01-regression-updn-ratio-audit.md) |  | 2026-12-16 | 13KB | `8991f98e` |
-| [docs/reports/2026-07-02-entry-based-updn-price-feature-matrix.md](../docs/reports/2026-07-02-entry-based-updn-price-feature-matrix.md) |  | 2026-12-16 | 17KB | `05a83fbe` |
-| [docs/reports/2026-07-02-next-open-entry-updn-foundation.md](../docs/reports/2026-07-02-next-open-entry-updn-foundation.md) |  | 2026-12-16 | 14KB | `65b6e21b` |
-| [docs/reports/2026-07-02-regression-updn-already-moved-audit.md](../docs/reports/2026-07-02-regression-updn-already-moved-audit.md) |  | 2026-12-16 | 11KB | `204ff3fc` |
-| [docs/reports/2026-07-03-fractal-selection-ablation-entry-based-target.md](../docs/reports/2026-07-03-fractal-selection-ablation-entry-based-target.md) |  | 2026-12-16 | 17KB | `7ec6722b` |
-| [docs/reports/2026-07-04-entry-based-next-open-closeout.md](../docs/reports/2026-07-04-entry-based-next-open-closeout.md) |  | 2026-12-16 | 14KB | `4550f805` |
+| [docs/reports/2026-06-30-stage6_3-h6-feature-parity-check.md](../docs/reports/2026-06-30-stage6_3-h6-feature-parity-check.md) |  | 2026-12-16 | 13KB | `39cd7e07` |
+| [docs/reports/2026-07-01-regression-updn-ratio-audit.md](../docs/reports/2026-07-01-regression-updn-ratio-audit.md) |  | 2026-12-16 | 12KB | `bddfcd49` |
+| [docs/reports/2026-07-02-entry-based-updn-price-feature-matrix.md](../docs/reports/2026-07-02-entry-based-updn-price-feature-matrix.md) |  | 2026-12-16 | 16KB | `40096668` |
+| [docs/reports/2026-07-02-next-open-entry-updn-foundation.md](../docs/reports/2026-07-02-next-open-entry-updn-foundation.md) |  | 2026-12-16 | 14KB | `ff56e12d` |
+| [docs/reports/2026-07-02-regression-updn-already-moved-audit.md](../docs/reports/2026-07-02-regression-updn-already-moved-audit.md) |  | 2026-12-16 | 11KB | `3542ed96` |
+| [docs/reports/2026-07-03-fractal-selection-ablation-entry-based-target.md](../docs/reports/2026-07-03-fractal-selection-ablation-entry-based-target.md) |  | 2026-12-16 | 17KB | `473ef2e3` |
+| [docs/reports/2026-07-04-entry-based-next-open-closeout.md](../docs/reports/2026-07-04-entry-based-next-open-closeout.md) |  | 2026-12-16 | 14KB | `6eece665` |
 | [docs/reports/2026-07-06-entry-based-powerful-tabular-models.md](../docs/reports/2026-07-06-entry-based-powerful-tabular-models.md) |  | 2026-12-16 | 16KB | `77a6feb1` |
 | [docs/reports/2026-07-07-entry-based-amplitude-movement-regime.md](../docs/reports/2026-07-07-entry-based-amplitude-movement-regime.md) |  | 2026-12-16 | 12KB | `fa358840` |
 | [docs/reports/2026-07-07-entry-based-fractal-sequence-transformer.md](../docs/reports/2026-07-07-entry-based-fractal-sequence-transformer.md) |  | 2026-12-16 | 24KB | `9e5be1ad` |
@@ -634,9 +634,9 @@
 | [ML/pll_normalizer.py](../ML/pll_normalizer.py) |  |  | 2026-12-16 | 8KB | `3ac39fd4` |
 | [ML/prepare_entry_path_mt4_parity.py](../ML/prepare_entry_path_mt4_parity.py) | Entry-path MT4 parity export | ✅ | 2026-12-16 | 7KB | `0227d595` |
 | [ML/prepare_raw_features.py](../ML/prepare_raw_features.py) | Извлечение сырых признаков из OHLC для direct-direction (Phase 0) | ✅ | 2026-12-16 | 19KB | `e2098ef4` |
-| [ML/reports/architecture_comparison_classification.md](../ML/reports/architecture_comparison_classification.md) |  |  | 2026-12-16 | 3KB | `c0fe9f2d` |
-| [ML/reports/architecture_comparison_regression.md](../ML/reports/architecture_comparison_regression.md) |  |  | 2026-12-16 | 1KB | `3fe65254` |
-| [ML/reports/architecture_comparison_regression_updn.md](../ML/reports/architecture_comparison_regression_updn.md) |  |  | 2026-12-16 | 1KB | `bc5e1dc4` |
+| [ML/reports/architecture_comparison_classification.md](../ML/reports/architecture_comparison_classification.md) |  |  | 2026-12-16 | 3KB | `2b9da6e3` |
+| [ML/reports/architecture_comparison_regression.md](../ML/reports/architecture_comparison_regression.md) |  |  | 2026-12-16 | 1KB | `c70cf8ea` |
+| [ML/reports/architecture_comparison_regression_updn.md](../ML/reports/architecture_comparison_regression_updn.md) |  |  | 2026-12-16 | 1KB | `e782d14e` |
 | [ML/reports/buy_only_direction_rebuild/frozen_test.json](../ML/reports/buy_only_direction_rebuild/frozen_test.json) |  |  | 2026-12-16 | 1KB | `a326384f` |
 | [ML/reports/buy_only_direction_rebuild/phase_a_summary.json](../ML/reports/buy_only_direction_rebuild/phase_a_summary.json) |  |  | 2026-12-16 | 21KB | `fe504c56` |
 | [ML/reports/buy_only_direction_rebuild/phase_b_summary.json](../ML/reports/buy_only_direction_rebuild/phase_b_summary.json) |  |  | 2026-12-16 | 2KB | `7f10fe5d` |
@@ -1101,9 +1101,9 @@
 | [ML/reports/telemetry_frequency_v1/tester_reconciliation_highfreq500_2025/summary.md](../ML/reports/telemetry_frequency_v1/tester_reconciliation_highfreq500_2025/summary.md) |  |  | 2026-12-16 | 252B | `a406faba` |
 | [ML/reports/telemetry_frequency_v1/tester_reconciliation_highfreq500_2025_final/summary.json](../ML/reports/telemetry_frequency_v1/tester_reconciliation_highfreq500_2025_final/summary.json) |  |  | 2026-12-16 | 219B | `1c49a028` |
 | [ML/reports/telemetry_frequency_v1/tester_reconciliation_highfreq500_2025_final/summary.md](../ML/reports/telemetry_frequency_v1/tester_reconciliation_highfreq500_2025_final/summary.md) |  |  | 2026-12-16 | 244B | `56b6829e` |
-| [ML/reports/threshold_analysis_12H.md](../ML/reports/threshold_analysis_12H.md) |  |  | 2026-12-16 | 2KB | `2eba7e9d` |
-| [ML/reports/threshold_analysis_24H.md](../ML/reports/threshold_analysis_24H.md) |  |  | 2026-12-16 | 2KB | `b6b5b9d3` |
-| [ML/reports/threshold_analysis_48H.md](../ML/reports/threshold_analysis_48H.md) |  |  | 2026-12-16 | 2KB | `9f692fd3` |
+| [ML/reports/threshold_analysis_12H.md](../ML/reports/threshold_analysis_12H.md) |  |  | 2026-12-16 | 2KB | `4e25c1f3` |
+| [ML/reports/threshold_analysis_24H.md](../ML/reports/threshold_analysis_24H.md) |  |  | 2026-12-16 | 2KB | `8300224d` |
+| [ML/reports/threshold_analysis_48H.md](../ML/reports/threshold_analysis_48H.md) |  |  | 2026-12-16 | 2KB | `b14b569c` |
 | [ML/reports/threshold_analysis_tb.md](../ML/reports/threshold_analysis_tb.md) |  |  | 2026-12-16 | 975B | `d501c624` |
 | [ML/reports/time_only_robustness_audit.json](../ML/reports/time_only_robustness_audit.json) |  |  | 2026-12-16 | 7KB | `b82c0866` |
 | [ML/reports/track_a_max_out_matrix/entry_path_dual_stream_seq100/benchmark_v2/final_verdict.json](../ML/reports/track_a_max_out_matrix/entry_path_dual_stream_seq100/benchmark_v2/final_verdict.json) |  |  | 2026-12-16 | 1KB | `4210c896` |
@@ -1247,7 +1247,7 @@
 | [statistics/feature_catalog.json](../statistics/feature_catalog.json) |  |  | 2026-12-16 | 70KB | `bb41c2d1` |
 | [statistics/mi_upper_bound.py](../statistics/mi_upper_bound.py) | KSG-оценка MI (bits) между live-safe признаками и таргетами t+1; диагностический потолок R² | ✅ | 2026-12-16 | 9KB | `943faec9` |
 | [statistics/nero_features_metadata.json](../statistics/nero_features_metadata.json) |  |  | 2026-12-16 | 6KB | `fc79c23a` |
-| [statistics/reports/EDA_report.md](../statistics/reports/EDA_report.md) |  |  | 2026-12-16 | 59KB | `01e9ac82` |
+| [statistics/reports/EDA_report.md](../statistics/reports/EDA_report.md) |  |  | 2026-12-16 | 58KB | `8065dddf` |
 | [statistics/run_mi_upper_bound.py](../statistics/run_mi_upper_bound.py) | Runner MI: split'ы, per-feature, группы, rolling, графики | ✅ | 2026-12-16 | 10KB | `15de412a` |
 | [statistics/signal_tracer.py](../statistics/signal_tracer.py) | Trade-level reconciliation: ML vs MT4 | ✅ | 2026-12-16 | 49KB | `0088ddc3` |
 | [statistics/statistics.py](../statistics/statistics.py) | Потоковая статистика (Welford, Reservoir sampling) | 🏁 | 2026-12-16 | 21KB | `c725dd71` |
@@ -1485,14 +1485,14 @@
 
 | Path | Description | Modified | Size | Hash |
 |------|-------------|----------|------|------|
-| [wiki/.archive/execution-tracks-monolith-deprecated.md](../wiki/.archive/execution-tracks-monolith-deprecated.md) |  | 2026-12-16 | 89KB | `11a5246a` |
+| [wiki/.archive/execution-tracks-monolith-deprecated.md](../wiki/.archive/execution-tracks-monolith-deprecated.md) |  | 2026-12-16 | 88KB | `e618a066` |
 | [wiki/README.md](../wiki/README.md) |  | 2026-12-16 | 1KB | `41ec7dc6` |
 | [wiki/concepts/folded-mov-channels.md](../wiki/concepts/folded-mov-channels.md) |  | 2026-12-16 | 4KB | `04d2d382` |
 | [wiki/concepts/mi-upper-bound.md](../wiki/concepts/mi-upper-bound.md) |  | 2026-12-16 | 3KB | `47271c46` |
 | [wiki/concepts/signal-archetypes.md](../wiki/concepts/signal-archetypes.md) |  | 2026-12-16 | 3KB | `52a35182` |
 | [wiki/index.md](../wiki/index.md) |  | 2026-12-16 | 7KB | `08b62f4e` |
 | [wiki/log.md](../wiki/log.md) |  | 2026-12-16 | 83KB | `e3f1eee6` |
-| [wiki/research/execution-tracks-direct-direction-audit.md](../wiki/research/execution-tracks-direct-direction-audit.md) |  | 2026-12-16 | 7KB | `db2ea437` |
+| [wiki/research/execution-tracks-direct-direction-audit.md](../wiki/research/execution-tracks-direct-direction-audit.md) |  | 2026-12-16 | 7KB | `b23b0f71` |
 | [wiki/research/execution-tracks-early-research.md](../wiki/research/execution-tracks-early-research.md) |  | 2026-12-16 | 5KB | `8d497df0` |
 | [wiki/research/execution-tracks-entry-path-v1.md](../wiki/research/execution-tracks-entry-path-v1.md) |  | 2026-12-16 | 21KB | `ed6e7d2e` |
 | [wiki/research/execution-tracks-live-safe-audit.md](../wiki/research/execution-tracks-live-safe-audit.md) |  | 2026-12-16 | 11KB | `d9a70550` |

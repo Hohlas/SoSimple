@@ -55,13 +55,13 @@
 ## 3. Визуализации
 
 ### Precision-Recall Curve
-![PR Curve](../plots/threshold_precision_recall.png)
+
 
 ### Metrics vs Threshold
-![Metrics vs θ](../plots/threshold_metrics_vs_theta.png)
+
 
 ### Profit Factor vs Threshold
-![PF vs θ](../plots/threshold_profit_factor.png)
+
 
 ---
 

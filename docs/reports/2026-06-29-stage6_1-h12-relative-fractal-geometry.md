@@ -290,7 +290,7 @@ The current H12 relative-geometry branch is closed for the tested encoding famil
 - [Baseline + Geometry Delta Spec](../superpowers/specs/2026-06-29-stage6_1-baseline-plus-geometry-delta-design.md)
 - [Baseline + Geometry Delta Plan](../superpowers/plans/2026-06-29-stage6_1-baseline-plus-geometry-delta.md)
 - [Stage 6.0 Report](../reports/2026-06-29-stage6_0-outcome-based-triple-barrier-foundation.md)
-- [Stage 6.1 JSON](../../ML/reports/stage6_1_h12_relative_fractal_geometry.json)
+- Stage 6.1 JSON
 - [Stage 6.1 Runner](../../ML/baseline/benchmark_stage6_1_relative_geometry.py)
 - [Stage 6.1 Tests](../../tests/test_stage6_1_relative_geometry.py)
 - [Methodology: Feature Contract (A6)](../methodology/A6-fractal-feature-profile-catalog.md)

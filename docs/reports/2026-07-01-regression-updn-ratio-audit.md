@@ -14,7 +14,7 @@
 
 ## What Was Done
 
-Добавлен скрипт [`ML/baseline/analyze_regression_updn_ratio_audit.py`](../../ML/baseline/analyze_regression_updn_ratio_audit.py), который:
+Добавлен скрипт `ML/baseline/analyze_regression_updn_ratio_audit.py`, который:
 
 - повторяет фактический контракт `structure_full` / `xgboost_depth3`;
 - обучает модели на `train_core` (`<= 2020`);
@@ -181,9 +181,9 @@
 
 ## Related Materials
 
-- [Structured JSON](../../ML/reports/regression_updn_ratio_audit.json)
-- [Prediction CSV](../../ML/reports/regression_updn_ratio_audit_predictions.csv)
-- [Feature cache](../../ML/reports/regression_updn_ratio_audit_structure_full_features.npz)
-- [Audit script](../../ML/baseline/analyze_regression_updn_ratio_audit.py)
+- Structured JSON
+- Prediction CSV
+- Feature cache
+- Audit script
 - [Regression Up/Dn target foundation](2026-06-30-regression-updn-target-foundation.md)
 - Старая торговая проверка удалена как недействительная из-за ошибки шкалы.

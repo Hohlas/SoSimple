@@ -197,5 +197,5 @@ Runner выполнил `statistics/data_contract_smoke_check.py`, но legacy s
 
 ## Артефакты
 
-- [JSON](../../ML/reports/entry_based_updn_price_feature_matrix.json)
-- [Rows CSV](../../ML/reports/entry_based_updn_price_feature_matrix_rows.csv)
+- JSON
+- Rows CSV

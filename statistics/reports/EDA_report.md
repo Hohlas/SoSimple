@@ -136,7 +136,7 @@ scikit-learn>=1.2
 
 
     
-![png](EDA_report_files/EDA_report_7_1.png)
+
     
 
 
@@ -168,7 +168,7 @@ ATR (Average True Range) — показатель волатильности р�
 
 
     
-![png](EDA_report_files/EDA_report_9_1.png)
+
     
 
 
@@ -198,7 +198,7 @@ ATR (Average True Range) — показатель волатильности р�
 
 
     
-![png](EDA_report_files/EDA_report_11_1.png)
+
     
 
 
@@ -292,7 +292,7 @@ ATR (Average True Range) — показатель волатильности р�
 
 
     
-![png](EDA_report_files/EDA_report_15_0.png)
+
     
 
 
@@ -303,7 +303,7 @@ ATR (Average True Range) — показатель волатильности р�
 
 
     
-![png](EDA_report_files/EDA_report_17_0.png)
+
     
 
 
@@ -362,7 +362,7 @@ ATR (Average True Range) — показатель волатильности р�
 
 
     
-![png](EDA_report_files/EDA_report_21_0.png)
+
     
 
 
@@ -439,7 +439,7 @@ ATR (Average True Range) — показатель волатильности р�
 
 
     
-![png](EDA_report_files/EDA_report_25_0.png)
+
     
 
 
@@ -456,7 +456,7 @@ ATR (Average True Range) — показатель волатильности р�
 
 
     
-![png](EDA_report_files/EDA_report_27_1.png)
+
     
 
 
@@ -478,7 +478,7 @@ ATR (Average True Range) — показатель волатильности р�
 
 
     
-![png](EDA_report_files/EDA_report_31_0.png)
+
     
 
 
@@ -492,7 +492,7 @@ ATR (Average True Range) — показатель волатильности р�
 
 
     
-![png](EDA_report_files/EDA_report_33_0.png)
+
     
 
 
@@ -518,7 +518,7 @@ ATR (Average True Range) — показатель волатильности р�
 
 
     
-![png](EDA_report_files/EDA_report_34_1.png)
+
     
 
 
@@ -544,7 +544,7 @@ ATR (Average True Range) — показатель волатильности р�
 
 
     
-![png](EDA_report_files/EDA_report_36_1.png)
+
     
 
 
@@ -596,7 +596,7 @@ Boxplots для каждого признака с отмеченными выб
 
 
     
-![png](EDA_report_files/EDA_report_40_0.png)
+
     
 
 
@@ -834,7 +834,7 @@ Scatter plot проекции t-SNE с цветовой кодировкой п�
 
 
     
-![png](EDA_report_files/EDA_report_48_0.png)
+
     
 
 
@@ -884,7 +884,7 @@ PCA показывает глобальную линейную структур�
 
 
     
-![png](EDA_report_files/EDA_report_52_1.png)
+
     
 
 
@@ -995,7 +995,7 @@ PCA показывает глобальную линейную структур�
 
 
     
-![png](EDA_report_files/EDA_report_61_1.png)
+
     
 
 
@@ -1045,7 +1045,7 @@ PCA показывает глобальную линейную структур�
 
 
     
-![png](EDA_report_files/EDA_report_65_1.png)
+
     
 
 
@@ -1073,7 +1073,7 @@ PCA показывает глобальную линейную структур�
 
 
     
-![png](EDA_report_files/EDA_report_68_1.png)
+
     
 
 
@@ -1146,7 +1146,7 @@ PCA показывает глобальную линейную структур�
 
 
     
-![png](EDA_report_files/EDA_report_75_1.png)
+
     
 
 
@@ -1159,7 +1159,7 @@ PCA показывает глобальную линейную структур�
 
 
     
-![png](EDA_report_files/EDA_report_76_1.png)
+
     
 
 
@@ -1172,7 +1172,7 @@ PCA показывает глобальную линейную структур�
 
 
     
-![png](EDA_report_files/EDA_report_77_1.png)
+
     
 
 
@@ -1247,7 +1247,7 @@ PCA показывает глобальную линейную структур�
 
 
     
-![png](EDA_report_files/EDA_report_81_1.png)
+
     
 
 

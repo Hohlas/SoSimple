@@ -98,7 +98,7 @@ weighted avg       0.94      0.89      0.91      9341
 
 ## 3. Сводное сравнение
 
-![Architecture Comparison](../plots/architecture_comparison.png)
+
 
 ---
 

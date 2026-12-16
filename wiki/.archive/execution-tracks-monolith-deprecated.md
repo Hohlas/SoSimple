@@ -6,7 +6,7 @@ status: deprecated
 
 # Execution Tracks (deprecated monolith)
 
-> **Этот файл заменён на 9 подстраниц.** См. [execution-tracks-overview.md](execution-tracks-overview.md) для навигации.
+> **Этот файл заменён на 9 подстраниц.** См. [execution-tracks-overview.md](../research/execution-tracks-overview.md) для навигации.
 
 Оригинальный монолит (1450 строк, 39 отчётов) разбит 2026-05-16 на тематические подстраницы. Агентам рекомендуется использовать `search_knowledge` для поиска по конкретному направлению — результаты будут указывать на соответствующую подстраницу вместо этого файла.
 
@@ -762,7 +762,7 @@ Trade-level reconciliation был сохранён отдельно:
 
 **Вывод**: `entry_path_v1_quantile` теперь подтверждён не только как robust Python-upgrade, но и как реальный MT4 execution mode. Следующий вопрос уже продуктовый: переводить ли quantile-layer в основной execution contour.
 
-Источники: [2026-04-08-entry-path-v1-baseline.md](../../docs/reports/2026-04-08-entry-path-v1-baseline.md), [2026-04-09-entry-path-v1-loss-weighting.md](../../docs/reports/2026-04-09-entry-path-v1-loss-weighting.md), [2026-04-09-entry-path-trade-filter.md](../../docs/reports/2026-04-09-entry-path-trade-filter.md), [2026-04-09-mt4-parity-check-winner.md](../../docs/reports/2026-04-09-mt4-parity-check-winner.md), [2026-04-10-entry-path-v1-quantile.md](../../docs/reports/2026-04-10-entry-path-v1-quantile.md), [2026-04-11-entry-path-v1-quantile-robustness.md](../../docs/reports/2026-04-11-entry-path-v1-quantile-robustness.md), [2026-04-11-entry-path-v1-quantile-mt4-parity.md](../../docs/reports/2026-04-11-entry-path-v1-quantile-mt4-parity.md)
+Источники: [2026-04-08-entry-path-v1-baseline.md](../../docs/reports/2026-04-08-entry-path-v1-baseline.md), [2026-04-09-entry-path-v1-loss-weighting.md](../../docs/reports/2026-04-09-entry-path-v1-loss-weighting.md), [2026-04-09-entry-path-trade-filter.md](../../docs/reports/2026-04-09-entry-path-trade-filter.md), [2026-04-09-mt4-parity-check-winner.md](../../docs/reports/2026-04-09-mt4-parity-check-winner.md), [2026-04-10-entry-path-v1-quantile.md](../../docs/reports/2026-04-10-entry-path-v1-quantile.md), 2026-04-11-entry-path-v1-quantile-robustness.md, 2026-04-11-entry-path-v1-quantile-mt4-parity.md
 
 ## Сравнение треков (на сегодня)
 

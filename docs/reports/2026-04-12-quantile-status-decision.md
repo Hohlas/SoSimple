@@ -2,8 +2,8 @@
 
 > **Дата**: 2026-04-12
 > **Статус**: Completed — **production-ready**
-> **Spec**: [specs/2026-04-11-quantile-status-decision-design.md](../superpowers/specs/2026-04-11-quantile-status-decision-design.md)
-> **Plan**: [plans/2026-04-11-quantile-status-decision.md](../superpowers/plans/2026-04-11-quantile-status-decision.md)
+> **Spec**: specs/2026-04-11-quantile-status-decision-design.md
+> **Plan**: plans/2026-04-11-quantile-status-decision.md
 
 ---
 
@@ -114,7 +114,7 @@ Seed 17 — выброс, median корректно его игнорирует.
 
 Артефакты:
 - [ML/reports/n_boost_result.json](../../ML/reports/n_boost_result.json) — gate verdict, sequential summary
-- [ML/reports/n_boost_validation_sweep.csv](../../ML/reports/n_boost_validation_sweep.csv) — полный sweep
+- [ML/reports/n_boost_validation_sweep.csv](../../ML/reports/entry_path_v1_quantile_live_safe_baseline/n_boost/n_boost_validation_sweep.csv) — полный sweep
 - [ML/reports/entry_path_v1_quantile_selected_rule.json](../../ML/reports/entry_path_v1_quantile_selected_rule.json) — production rule
 
 ---
@@ -170,7 +170,7 @@ Strategy Tester запущен на `XAUUSD H1` с параметрами:
 2. Spread 17 points вычитается в MT4
 3. Exit timing: MT4 закрывает после 24 реальных баров (weekend/holiday offset), Python — 24h horizon в labels
 
-Артефакт: [MT/tester/logs/20260412.log](../../MT/tester/logs/20260412.log)
+Артефакт: MT/tester/logs/20260412.log
 
 ### MT4 tester summary
 

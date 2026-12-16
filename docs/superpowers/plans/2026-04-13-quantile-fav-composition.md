@@ -131,7 +131,7 @@
 
 ### Task 5 — Apply unified gate (n-boost style)
 
-- [ ] Step 5.1 — Воспроизвести n-boost gate из [docs/reports/2026-04-11-entry-path-v1-quantile-robustness.md](../../reports/2026-04-11-entry-path-v1-quantile-robustness.md) для composition режима. Критерии (берём те же, что для quantile production verdict):
+- [ ] Step 5.1 — Воспроизвести n-boost gate из docs/reports/2026-04-11-entry-path-v1-quantile-robustness.md для composition режима. Критерии (берём те же, что для quantile production verdict):
   - `N >= 30`
   - `PF > 2.0` на полном test
   - `negative_year_slices == 0`

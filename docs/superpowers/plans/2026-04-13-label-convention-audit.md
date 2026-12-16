@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Найти и устранить все места в коде, где TB-лейблы (float-конвенция `1.0=TP, 0.0=SL, 0.5=Timeout` из [processing/label_signals.py:919](processing/label_signals.py#L919)) обрабатываются неверно — через `int(...)`, через `~win_mask`, через сравнение `== 1` без явного тождества типов, через бинарную интерпретацию SL vs non-SL и т.п. Корневой инцидент — баг в `ML/triple_barrier_mt4_execution.py`, где `int(outcome)` сливал SL (`0.0`) и Timeout (`0.5`) в одну ветку и давал `losses=0, pf=inf`. Этот аудит проверяет, что аналогичный паттерн больше нигде не маскирует результаты.
+**Goal:** Найти и устранить все места в коде, где TB-лейблы (float-конвенция `1.0=TP, 0.0=SL, 0.5=Timeout` из [processing/label_signals.py:919](../../../processing/label_signals.py)) обрабатываются неверно — через `int(...)`, через `~win_mask`, через сравнение `== 1` без явного тождества типов, через бинарную интерпретацию SL vs non-SL и т.п. Корневой инцидент — баг в `ML/triple_barrier_mt4_execution.py`, где `int(outcome)` сливал SL (`0.0`) и Timeout (`0.5`) в одну ветку и давал `losses=0, pf=inf`. Этот аудит проверяет, что аналогичный паттерн больше нигде не маскирует результаты.
 
 **Architecture:** Аудит **read-mostly**. Изменения кода допустимы только при подтверждённом баге с воспроизводимым numerical impact. Каждое изменение сопровождается тестом. Никакого рефакторинга «заодно», никакой переформулировки label convention. Единая канон-схема — float `{1.0, 0.0, 0.5}` из `processing/label_signals.py`.
 
