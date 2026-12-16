@@ -366,3 +366,6 @@ statistics/plots/
 statistics/EDA_files/
 statistics/reports/EDA_report_files/
 statistics/reports/EDA_executed.ipynb
+
+# Runtime-артефакт тестера MetaTrader (бинарный, не исходник)
+MT/tester/lasttest.chr
