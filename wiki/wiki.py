@@ -254,7 +254,7 @@ def _table_rows(entries: list[FileEntry], with_status: bool) -> list[str]:
         header = "| Path | Description | Status | Modified | Size | Hash |"
         sep    = "|------|-------------|--------|----------|------|------|"
         rows = [
-            f"| [{e.path}]({e.path}) | {e.description} | {e.status} "
+            f"| [{e.path}](../{e.path}) | {e.description} | {e.status} "
             f"| {fmt_mtime(e.mtime)} | {fmt_size(e.size)} | `{e.hash}` |"
             for e in entries
         ]
@@ -262,7 +262,7 @@ def _table_rows(entries: list[FileEntry], with_status: bool) -> list[str]:
         header = "| Path | Description | Modified | Size | Hash |"
         sep    = "|------|-------------|----------|------|------|"
         rows = [
-            f"| [{e.path}]({e.path}) | {e.description} "
+            f"| [{e.path}](../{e.path}) | {e.description} "
             f"| {fmt_mtime(e.mtime)} | {fmt_size(e.size)} | `{e.hash}` |"
             for e in entries
         ]
@@ -322,7 +322,14 @@ def parse_index_hashes() -> dict[str, str]:
     for line in INDEX_FILE.read_text(encoding="utf-8").splitlines():
         m = row_re.search(line)
         if m:
-            result[m.group(1)] = m.group(2)
+            # Links are written relative to wiki/, so strip the "../" prefix
+            # before comparing with repo-root-relative entry paths.
+            target = m.group(1)
+            if target.startswith("../"):
+                target = target[3:]
+            elif target.startswith("./"):
+                target = target[2:]
+            result[target] = m.group(2)
 
     return result
 
