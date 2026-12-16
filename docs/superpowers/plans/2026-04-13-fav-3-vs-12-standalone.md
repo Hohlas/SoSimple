@@ -144,7 +144,7 @@ def test_compute_metrics_counts_trades_and_pf():
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_fav_3_vs_12_standalone.py -q
+.venv/bin/python -m pytest tests/test_benchmark_fav_3_vs_12_standalone.py -q
 ```
 
 Expected: import failure because `ML/benchmark_fav_3_vs_12_standalone.py` does not exist yet.
@@ -209,7 +209,7 @@ def compute_metrics(frame: pd.DataFrame) -> dict[str, float | int | None]:
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_fav_3_vs_12_standalone.py -q
+.venv/bin/python -m pytest tests/test_benchmark_fav_3_vs_12_standalone.py -q
 ```
 
 Expected: `2 passed`.
@@ -261,7 +261,7 @@ def test_evaluate_threshold_grid_selects_ratio_lte_threshold():
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_fav_3_vs_12_standalone.py::test_evaluate_threshold_grid_selects_ratio_lte_threshold -q
+.venv/bin/python -m pytest tests/test_benchmark_fav_3_vs_12_standalone.py::test_evaluate_threshold_grid_selects_ratio_lte_threshold -q
 ```
 
 Expected: import failure for `evaluate_threshold_grid`.
@@ -285,7 +285,7 @@ def evaluate_threshold_grid(frame: pd.DataFrame, thresholds: list[float]) -> pd.
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_fav_3_vs_12_standalone.py -q
+.venv/bin/python -m pytest tests/test_benchmark_fav_3_vs_12_standalone.py -q
 ```
 
 Expected: all tests pass.
@@ -361,7 +361,7 @@ def test_select_stable_threshold_prefers_passing_window_over_peak():
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_fav_3_vs_12_standalone.py -q
+.venv/bin/python -m pytest tests/test_benchmark_fav_3_vs_12_standalone.py -q
 ```
 
 Expected: missing functions.
@@ -448,7 +448,7 @@ def select_stable_threshold(
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_fav_3_vs_12_standalone.py -q
+.venv/bin/python -m pytest tests/test_benchmark_fav_3_vs_12_standalone.py -q
 ```
 
 Expected: all tests pass.
@@ -530,7 +530,7 @@ def test_main_writes_expected_artefacts(tmp_path: Path):
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_fav_3_vs_12_standalone.py::test_main_writes_expected_artefacts -q
+.venv/bin/python -m pytest tests/test_benchmark_fav_3_vs_12_standalone.py::test_main_writes_expected_artefacts -q
 ```
 
 Expected: failure because `main` does not exist.
@@ -565,7 +565,7 @@ The `main(argv: list[str] | None = None) -> int` function must return:
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_fav_3_vs_12_standalone.py -q
+.venv/bin/python -m pytest tests/test_benchmark_fav_3_vs_12_standalone.py -q
 ```
 
 Expected: all tests pass.
@@ -593,7 +593,7 @@ git commit -m "fav_3_vs_12: add standalone benchmark cli"
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m ML.benchmark_fav_3_vs_12_standalone
+.venv/bin/python -m ML.benchmark_fav_3_vs_12_standalone
 ```
 
 Expected:
@@ -669,7 +669,7 @@ Use the wiki skill and ingest the new report into `wiki/research/execution-track
 Then run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python wiki/wiki.py generate
+.venv/bin/python wiki/wiki.py generate
 ```
 
 Expected: `wiki/index.md`, `wiki/log.md`, and `wiki/REPO_integrity.md` update if needed.
@@ -679,7 +679,7 @@ Expected: `wiki/index.md`, `wiki/log.md`, and `wiki/REPO_integrity.md` update if
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_fav_3_vs_12_standalone.py -q
+.venv/bin/python -m pytest tests/test_benchmark_fav_3_vs_12_standalone.py -q
 ```
 
 Expected: all tests pass.

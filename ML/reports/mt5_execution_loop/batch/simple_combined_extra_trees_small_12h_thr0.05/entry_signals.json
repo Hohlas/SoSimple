@@ -45,9 +45,9 @@
     "rule_metadata_sha256": null,
     "source_csv_sha256": "b1dcef8bf5e317ae24ec899df7ceae21c5ebf25a17bfedacd21c8730315f7511"
   },
-  "output_csv": "/home/hohla/git/SoSimple/ML/reports/mt5_execution_loop/batch/simple_combined_extra_trees_small_12h_thr0.05/entry_signals.csv",
+  "output_csv": "ML/reports/mt5_execution_loop/batch/simple_combined_extra_trees_small_12h_thr0.05/entry_signals.csv",
   "output_csv_sha256": "b8fc150d7e5d239d47a098c75f5ea157e4a05af7865e691d463dca2dbd2f8546",
-  "output_json": "/home/hohla/git/SoSimple/ML/reports/mt5_execution_loop/batch/simple_combined_extra_trees_small_12h_thr0.05/entry_signals.json",
+  "output_json": "ML/reports/mt5_execution_loop/batch/simple_combined_extra_trees_small_12h_thr0.05/entry_signals.json",
   "forbidden_source_columns": [],
   "forbidden_future_lifecycle_columns_removed": true,
   "exported_columns": [

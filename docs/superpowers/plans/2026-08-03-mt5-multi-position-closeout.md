@@ -10,7 +10,7 @@
 
 ## Global Constraints
 
-- Работать из корня `/home/hohla/git/SoSimple`.
+- Работать из корня `~/git/SoSimple`.
 - Python запускать только через `./.venv/bin/python`.
 - Не открывать `locked_test`; не выбирать winner; не менять модель, threshold, признаки или frozen export.
 - Максимальный verdict этапа: `DIAGNOSTIC_ONLY`.
@@ -1146,9 +1146,9 @@ Expected: no output.
 Run the manual compile:
 
 ```bash
-WINEPREFIX=/home/hohla/.mt5 xvfb-run -a wine \
-  '/home/hohla/.mt5/drive_c/Program Files/MetaTrader 5/MetaEditor64.exe' \
-  /compile:'/home/hohla/git/SoSimple/MT/MQL5/Experts/$o$imple.mq5' \
+WINEPREFIX=~/.mt5 xvfb-run -a wine \
+  '~/.mt5/drive_c/Program Files/MetaTrader 5/MetaEditor64.exe' \
+  /compile:'MT/MQL5/Experts/$o$imple.mq5' \
   /log:'/tmp/sosimple_mt5_compile_closeout.log'
 ```
 
@@ -1556,7 +1556,7 @@ Include:
 ```bash
 ./.venv/bin/python -m pytest tests/test_mt5_mql5_multiposition_contract.py tests/test_mt5_batch_runtime_contract.py tests/test_parse_mt5_execution_report.py tests/test_mt5_signal_executor_schema.py -q
 git diff --check
-WINEPREFIX=/home/hohla/.mt5 xvfb-run -a wine ...
+WINEPREFIX=~/.mt5 xvfb-run -a wine ...
 iconv -f UTF-16LE -t UTF-8 /tmp/sosimple_mt5_compile_closeout.log | tail -n 30
 ./.venv/bin/python -m ML.baseline.run_mt5_batch --phase tester --max-positions=1 --force-rerun
 ./.venv/bin/python -m ML.baseline.run_mt5_batch --phase tester --max-positions=2 --force-rerun

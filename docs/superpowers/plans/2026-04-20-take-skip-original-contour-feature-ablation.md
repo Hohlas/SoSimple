@@ -74,7 +74,7 @@ Expected behavior:
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_take_skip_original_contour_feature_matrix.py::test_original_contour_builder_repeats_engineered_channels -q
+.venv/bin/python -m pytest tests/test_take_skip_original_contour_feature_matrix.py::test_original_contour_builder_repeats_engineered_channels -q
 ```
 
 Expected: fail with missing module/function.
@@ -102,7 +102,7 @@ Use the old known behavior:
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_take_skip_original_contour_feature_matrix.py::test_original_contour_builder_repeats_engineered_channels -q
+.venv/bin/python -m pytest tests/test_take_skip_original_contour_feature_matrix.py::test_original_contour_builder_repeats_engineered_channels -q
 ```
 
 Expected: pass.
@@ -121,7 +121,7 @@ Test behavior:
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_take_skip_original_contour_feature_matrix.py::test_feature_modes_expand_original_contour_without_row_drift -q
+.venv/bin/python -m pytest tests/test_take_skip_original_contour_feature_matrix.py::test_feature_modes_expand_original_contour_without_row_drift -q
 ```
 
 Expected: fail until modes are wired.
@@ -141,7 +141,7 @@ Implementation rule:
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_take_skip_original_contour_feature_matrix.py::test_feature_modes_expand_original_contour_without_row_drift -q
+.venv/bin/python -m pytest tests/test_take_skip_original_contour_feature_matrix.py::test_feature_modes_expand_original_contour_without_row_drift -q
 ```
 
 Expected: pass.
@@ -161,7 +161,7 @@ Test behavior:
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_take_skip_original_contour_feature_matrix.py::test_original_contour_runner_writes_summary_and_benchmark -q
+.venv/bin/python -m pytest tests/test_take_skip_original_contour_feature_matrix.py::test_original_contour_runner_writes_summary_and_benchmark -q
 ```
 
 Expected: fail with missing runner entry point.
@@ -171,7 +171,7 @@ Expected: fail with missing runner entry point.
 Implement CLI:
 
 ```bash
-PYTHONUNBUFFERED=1 MPLCONFIGDIR=/tmp/matplotlib /home/hohla/git/SoSimple/.venv/bin/python \
+PYTHONUNBUFFERED=1 MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python \
   -m ML.run_take_skip_original_contour_feature_matrix \
   --output-dir ML/reports/take_skip_original_contour_feature_matrix \
   --feature-modes original_baseline original_plus_path original_plus_geometry_path \
@@ -203,7 +203,7 @@ Runner requirements:
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_take_skip_original_contour_feature_matrix.py -q
+.venv/bin/python -m pytest tests/test_take_skip_original_contour_feature_matrix.py -q
 ```
 
 Expected: all tests pass.
@@ -215,7 +215,7 @@ Expected: all tests pass.
 Command:
 
 ```bash
-PYTHONUNBUFFERED=1 MPLCONFIGDIR=/tmp/matplotlib /home/hohla/git/SoSimple/.venv/bin/python \
+PYTHONUNBUFFERED=1 MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python \
   -m ML.run_take_skip_original_contour_feature_matrix \
   --output-dir ML/reports/take_skip_original_contour_feature_matrix_control \
   --feature-modes original_baseline \
@@ -263,7 +263,7 @@ If control fails, do not run feature additions. Write a short diagnostic report 
 Command:
 
 ```bash
-PYTHONUNBUFFERED=1 MPLCONFIGDIR=/tmp/matplotlib /home/hohla/git/SoSimple/.venv/bin/python \
+PYTHONUNBUFFERED=1 MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python \
   -m ML.run_take_skip_original_contour_feature_matrix \
   --output-dir ML/reports/take_skip_original_contour_feature_matrix \
   --feature-modes original_baseline original_plus_path original_plus_geometry_path \
@@ -310,7 +310,7 @@ Do not select a feature mode by test performance. Test is only confirmation afte
 - [ ] Run focused tests:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest \
+.venv/bin/python -m pytest \
   tests/test_take_skip_original_contour_feature_matrix.py \
   tests/test_take_skip_trailing_stop_v2_task.py \
   tests/test_take_skip_lib_pic_feature_matrix.py \

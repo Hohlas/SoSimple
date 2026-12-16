@@ -142,7 +142,7 @@ Test behavior:
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_cross_instrument_robustness.py::test_manifest_validation_rejects_unknown_kind -q
+.venv/bin/python -m pytest tests/test_benchmark_cross_instrument_robustness.py::test_manifest_validation_rejects_unknown_kind -q
 ```
 
 Expected: fail with missing module/function.
@@ -169,7 +169,7 @@ Manifest rules:
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_cross_instrument_robustness.py::test_manifest_validation_rejects_unknown_kind -q
+.venv/bin/python -m pytest tests/test_benchmark_cross_instrument_robustness.py::test_manifest_validation_rejects_unknown_kind -q
 ```
 
 Expected: pass.
@@ -194,7 +194,7 @@ Test behavior:
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_cross_instrument_robustness.py::test_benchmark_reuses_execution_policy_metrics -q
+.venv/bin/python -m pytest tests/test_benchmark_cross_instrument_robustness.py::test_benchmark_reuses_execution_policy_metrics -q
 ```
 
 Expected: fail until simulation is wired.
@@ -210,7 +210,7 @@ Implementation rule:
 CLI should support:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m ML.benchmark_cross_instrument_robustness \
+.venv/bin/python -m ML.benchmark_cross_instrument_robustness \
   --manifest ML/reports/cross_instrument_robustness/manifest.json \
   --output-dir ML/reports/cross_instrument_robustness
 ```
@@ -229,7 +229,7 @@ Required outputs:
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_cross_instrument_robustness.py::test_benchmark_reuses_execution_policy_metrics -q
+.venv/bin/python -m pytest tests/test_benchmark_cross_instrument_robustness.py::test_benchmark_reuses_execution_policy_metrics -q
 ```
 
 Expected: pass.
@@ -254,7 +254,7 @@ Use explicit synthetic inputs to test verdict thresholds.
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_cross_instrument_robustness.py::test_verdict_logic_separates_provider_and_transfer_failures -q
+.venv/bin/python -m pytest tests/test_benchmark_cross_instrument_robustness.py::test_verdict_logic_separates_provider_and_transfer_failures -q
 ```
 
 Expected: fail until rules are implemented.
@@ -290,7 +290,7 @@ Implementation requirement:
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_cross_instrument_robustness.py::test_verdict_logic_separates_provider_and_transfer_failures -q
+.venv/bin/python -m pytest tests/test_benchmark_cross_instrument_robustness.py::test_verdict_logic_separates_provider_and_transfer_failures -q
 ```
 
 Expected: pass.
@@ -333,7 +333,7 @@ This reference is not re-optimized and not recomputed; it is the comparison anch
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m ML.benchmark_cross_instrument_robustness \
+.venv/bin/python -m ML.benchmark_cross_instrument_robustness \
   --manifest ML/reports/cross_instrument_robustness/manifest.json \
   --baseline-reference ML/reports/cross_instrument_robustness/metaquotes_baseline_reference.json \
   --output-dir ML/reports/cross_instrument_robustness/provider_drift_xauusd
@@ -363,7 +363,7 @@ Test behavior:
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_cross_instrument_robustness.py::test_alignment_guard_rejects_out_of_range_signals -q
+.venv/bin/python -m pytest tests/test_benchmark_cross_instrument_robustness.py::test_alignment_guard_rejects_out_of_range_signals -q
 ```
 
 Expected: fail until guard is implemented.
@@ -385,7 +385,7 @@ Add diagnostics to `run_metadata.json` and `summary.json`.
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_cross_instrument_robustness.py::test_alignment_guard_rejects_out_of_range_signals -q
+.venv/bin/python -m pytest tests/test_benchmark_cross_instrument_robustness.py::test_alignment_guard_rejects_out_of_range_signals -q
 ```
 
 Expected: pass.
@@ -419,7 +419,7 @@ Rule:
 Use existing exporter where needed:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m API.export_take_skip_trailing_stop_v2_signals \
+.venv/bin/python -m API.export_take_skip_trailing_stop_v2_signals \
   --predictions <prediction_csv> \
   --rule-path ML/reports/take_skip_trailing_stop_v2_quality_selected_rule.json \
   --output ML/reports/cross_instrument_robustness/signals/<instrument>_quality.csv
@@ -437,7 +437,7 @@ If future new instruments require predictions to be generated first, that must b
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m ML.benchmark_cross_instrument_robustness \
+.venv/bin/python -m ML.benchmark_cross_instrument_robustness \
   --manifest ML/reports/cross_instrument_robustness/manifest.json \
   --baseline-reference ML/reports/cross_instrument_robustness/metaquotes_baseline_reference.json \
   --output-dir ML/reports/cross_instrument_robustness/full_matrix
@@ -512,13 +512,13 @@ Then sync wiki:
 - [ ] Run focused tests:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_cross_instrument_robustness.py -q
+.venv/bin/python -m pytest tests/test_benchmark_cross_instrument_robustness.py -q
 ```
 
 - [ ] Run regression tests for reused interfaces:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest \
+.venv/bin/python -m pytest \
   tests/test_benchmark_execution_policy_v2.py \
   tests/test_export_take_skip_trailing_stop_v2_signals.py \
   tests/test_signal_export_parity.py -q

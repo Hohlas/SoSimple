@@ -149,7 +149,7 @@ def test_round_trip_realistic_updn():
 
 - [ ] **Step 2: Запустить тест, убедиться что проходит**
 
-Run: `cd /home/hohla/git/SoSimple && python -m pytest tests/test_inverse_piecewise.py -v`
+Run: `cd ~/git/SoSimple && python -m pytest tests/test_inverse_piecewise.py -v`
 Expected: 5 tests PASS
 
 - [ ] **Step 3: Commit**
@@ -204,7 +204,7 @@ def test_normalize_rowwise_returns_updn_params():
 
 - [ ] **Step 2: Запустить тест, убедиться что FAIL**
 
-Run: `cd /home/hohla/git/SoSimple && python -m pytest tests/test_inverse_piecewise.py::test_normalize_rowwise_returns_updn_params -v`
+Run: `cd ~/git/SoSimple && python -m pytest tests/test_inverse_piecewise.py::test_normalize_rowwise_returns_updn_params -v`
 Expected: FAIL — `normalize_rowwise` ещё не принимает `return_updn_params`
 
 - [ ] **Step 3: Реализовать сохранение в normalize_rowwise**
@@ -246,7 +246,7 @@ def normalize_rowwise(
 
 - [ ] **Step 4: Запустить тест**
 
-Run: `cd /home/hohla/git/SoSimple && python -m pytest tests/test_inverse_piecewise.py -v`
+Run: `cd ~/git/SoSimple && python -m pytest tests/test_inverse_piecewise.py -v`
 Expected: 6 tests PASS
 
 - [ ] **Step 5: Commit**
@@ -306,7 +306,7 @@ git commit -m "feat(label_main): save per-row updn_params .npy after normalizati
 
 - [ ] **Step 3: Перезапустить pipeline**
 
-Run: `cd /home/hohla/git/SoSimple && python processing/label_main.py MT/MQL4/Files/Nero.csv`
+Run: `cd ~/git/SoSimple && python processing/label_main.py MT/MQL4/Files/Nero.csv`
 
 Expected: В `DATA/` появятся:
 - `Nero_train_updn_params.npy`
@@ -392,7 +392,7 @@ def build_dossier(target_time, signal_row, nero_cols, fractal, params,
 
 - [ ] **Step 6: Запуск и проверка**
 
-Run: `cd /home/hohla/git/SoSimple && python statistics/signal_tracer.py --batch --top 5 --min-ratio 5.0`
+Run: `cd ~/git/SoSimple && python statistics/signal_tracer.py --batch --top 5 --min-ratio 5.0`
 
 Expected: В досье `up_12/dn_12` показывают **реальные пункты** (не 0.0 и не 0..1), категории TP_CLEAR/SL_CLEAR/BOTH_HIT/TIMEOUT распределяются осмысленно.
 

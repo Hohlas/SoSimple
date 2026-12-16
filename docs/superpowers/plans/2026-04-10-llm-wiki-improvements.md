@@ -41,7 +41,7 @@
 - [ ] **Step 1: Переименовать файл**
 
 ```bash
-cd /home/hohla/git/SoSimple
+cd ~/git/SoSimple
 git mv wiki/WIKI_index.md wiki/REPO_integrity.md
 ```
 
@@ -274,13 +274,13 @@ npm install -g @tobilu/qmd
 - [ ] **Step 2: Создать qmd collection для wiki**
 
 ```bash
-qmd collection add /home/hohla/git/SoSimple/wiki --name sosimple-wiki --mask "**/*.md"
+qmd collection add wiki --name sosimple-wiki --mask "**/*.md"
 ```
 
 - [ ] **Step 3: Создать qmd collection для всего проекта (docs + reports)**
 
 ```bash
-qmd collection add /home/hohla/git/SoSimple/docs --name sosimple-docs --mask "**/*.md"
+qmd collection add docs --name sosimple-docs --mask "**/*.md"
 ```
 
 - [ ] **Step 4: Сгенерировать embeddings**

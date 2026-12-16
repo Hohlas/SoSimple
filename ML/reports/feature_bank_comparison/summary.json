@@ -5,8 +5,8 @@
   "max_validation_rows": 6000,
   "n_estimators": 80,
   "seed": 42,
-  "train_path": "/home/hohla/git/SoSimple/DATA/Nero_train_labeled.csv",
-  "validation_path": "/home/hohla/git/SoSimple/DATA/Nero_validation_labeled.csv",
+  "train_path": "DATA/Nero_train_labeled.csv",
+  "validation_path": "DATA/Nero_validation_labeled.csv",
   "results": [
     {
       "variant": "baseline_path",

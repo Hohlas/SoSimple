@@ -115,7 +115,7 @@ def test_decide_operational_verdict_prefers_pf_drawdown_signal():
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_quantile_forward_validation.py -q
+.venv/bin/python -m pytest tests/test_benchmark_quantile_forward_validation.py -q
 ```
 
 Expected: import failure because module does not exist yet.
@@ -188,7 +188,7 @@ def decide_operational_verdict(
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_quantile_forward_validation.py -q
+.venv/bin/python -m pytest tests/test_benchmark_quantile_forward_validation.py -q
 ```
 
 Expected: `2 passed`.
@@ -238,7 +238,7 @@ def test_build_time_slices_groups_by_quarter():
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_quantile_forward_validation.py::test_build_time_slices_groups_by_quarter -q
+.venv/bin/python -m pytest tests/test_benchmark_quantile_forward_validation.py::test_build_time_slices_groups_by_quarter -q
 ```
 
 Expected: missing function.
@@ -265,7 +265,7 @@ def build_time_slices(frame: pd.DataFrame, mode: str = "quarter") -> pd.DataFram
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_quantile_forward_validation.py -q
+.venv/bin/python -m pytest tests/test_benchmark_quantile_forward_validation.py -q
 ```
 
 Expected: all tests pass.
@@ -334,7 +334,7 @@ def test_main_writes_summary_and_time_slices(tmp_path: Path):
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_quantile_forward_validation.py::test_main_writes_summary_and_time_slices -q
+.venv/bin/python -m pytest tests/test_benchmark_quantile_forward_validation.py::test_main_writes_summary_and_time_slices -q
 ```
 
 Expected: missing `main`.
@@ -372,7 +372,7 @@ Return:
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_quantile_forward_validation.py -q
+.venv/bin/python -m pytest tests/test_benchmark_quantile_forward_validation.py -q
 ```
 
 Expected: all tests pass.
@@ -400,7 +400,7 @@ git commit -m "quantile: add forward validation cli"
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m ML.benchmark_quantile_forward_validation \
+.venv/bin/python -m ML.benchmark_quantile_forward_validation \
   --forward-predictions <forward_predictions_csv> \
   --output-dir ML/reports/quantile_forward_validation \
   --historical-pf 8.178675196069868
@@ -476,7 +476,7 @@ with the forward validation verdict and next operational action.
 Add the new report into `wiki/research/execution-tracks.md`, update `wiki/index.md`, append `wiki/log.md`, then run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python wiki/wiki.py generate
+.venv/bin/python wiki/wiki.py generate
 ```
 
 - [ ] **Step 5.3: Final verification**
@@ -484,7 +484,7 @@ Add the new report into `wiki/research/execution-tracks.md`, update `wiki/index.
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_quantile_forward_validation.py -q
+.venv/bin/python -m pytest tests/test_benchmark_quantile_forward_validation.py -q
 ```
 
 Expected: all tests pass.

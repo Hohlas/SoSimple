@@ -2,17 +2,17 @@
   "timestamp_utc": "2026-04-13T08:10:42.442536+00:00",
   "git_head": "f3c89aacc42bc7046308b27fe1c29c44b057228e",
   "config": {
-    "rule_path": "/home/hohla/git/SoSimple/ML/reports/entry_path_v1_quantile_selected_rule.json",
-    "seed_dir": "/home/hohla/git/SoSimple/ML/reports/entry_path_v1_quantile_robustness/seed_007",
+    "rule_path": "ML/reports/entry_path_v1_quantile_selected_rule.json",
+    "seed_dir": "ML/reports/entry_path_v1_quantile_robustness/seed_007",
     "fav_threshold": 0.653,
-    "output_dir": "/home/hohla/git/SoSimple/.worktrees/quantile-fav-composition/ML/reports/quantile_fav_composition",
+    "output_dir": "ML/reports/quantile_fav_composition",
     "signal_research_csv": "ML/reports/ml_signals_research.csv",
-    "updn_active_dir": "/home/hohla/git/SoSimple/.worktrees/quantile-fav-composition/ML/reports/quantile_fav_composition/updn_active_source",
+    "updn_active_dir": "ML/reports/quantile_fav_composition/updn_active_source",
     "fav_source_mode": "aligned_updn_active"
   },
   "inputs": {
-    "quantile_validation_csv": "/home/hohla/git/SoSimple/ML/reports/entry_path_v1_quantile_robustness/seed_007/entry_path_v1_quantile_validation_predictions.csv",
-    "quantile_test_csv": "/home/hohla/git/SoSimple/ML/reports/entry_path_v1_quantile_robustness/seed_007/entry_path_v1_quantile_test_predictions.csv",
+    "quantile_validation_csv": "ML/reports/entry_path_v1_quantile_robustness/seed_007/entry_path_v1_quantile_validation_predictions.csv",
+    "quantile_test_csv": "ML/reports/entry_path_v1_quantile_robustness/seed_007/entry_path_v1_quantile_test_predictions.csv",
     "baseline_validation_csv": "ML/reports/entry_path_v1_validation_predictions.csv",
     "baseline_test_csv": "ML/reports/entry_path_test_predictions.csv"
   },

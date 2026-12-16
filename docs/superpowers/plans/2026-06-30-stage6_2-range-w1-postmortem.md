@@ -814,8 +814,8 @@ Run:
 Expected output:
 
 ```text
-wrote /home/hohla/git/SoSimple/ML/reports/stage6_2_range_w1_postmortem.json
-wrote /home/hohla/git/SoSimple/docs/reports/2026-06-30-stage6_2-range-w1-postmortem.md
+wrote ML/reports/stage6_2_range_w1_postmortem.json
+wrote docs/reports/2026-06-30-stage6_2-range-w1-postmortem.md
 ```
 
 - [ ] **Step 4: Inspect generated report**

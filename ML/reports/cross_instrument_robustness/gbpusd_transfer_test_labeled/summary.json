@@ -1,5 +1,5 @@
 {
-  "manifest_path": "/home/hohla/git/SoSimple/ML/reports/cross_instrument_robustness/generated/GBPUSD/gbpusd_transfer_manifest.json",
+  "manifest_path": "ML/reports/cross_instrument_robustness/generated/GBPUSD/gbpusd_transfer_manifest.json",
   "baseline_reference_path": "ML/reports/cross_instrument_robustness/metaquotes_baseline_reference.json",
   "summary": [
     {
@@ -35,7 +35,7 @@
       "provider": "Alpari",
       "kind": "cross_instrument_transfer",
       "alignment": {
-        "signals_path": "/home/hohla/git/SoSimple/ML/reports/cross_instrument_robustness/generated/GBPUSD/quality_test_signals.csv",
+        "signals_path": "ML/reports/cross_instrument_robustness/generated/GBPUSD/quality_test_signals.csv",
         "rows_total": 12018,
         "nonzero_rows": 16,
         "zero_rows": 12002,
@@ -97,7 +97,7 @@
       "provider": "Alpari",
       "kind": "cross_instrument_transfer",
       "alignment": {
-        "signals_path": "/home/hohla/git/SoSimple/ML/reports/cross_instrument_robustness/generated/GBPUSD/frequency_test_signals.csv",
+        "signals_path": "ML/reports/cross_instrument_robustness/generated/GBPUSD/frequency_test_signals.csv",
         "rows_total": 12018,
         "nonzero_rows": 108,
         "zero_rows": 11910,
@@ -168,7 +168,7 @@
       "provider": "Alpari",
       "kind": "cross_instrument_transfer",
       "alignment": {
-        "signals_path": "/home/hohla/git/SoSimple/ML/reports/cross_instrument_robustness/generated/GBPUSD/original_plus_path_test_signals.csv",
+        "signals_path": "ML/reports/cross_instrument_robustness/generated/GBPUSD/original_plus_path_test_signals.csv",
         "rows_total": 12018,
         "nonzero_rows": 33,
         "zero_rows": 11985,
@@ -233,7 +233,7 @@
       "provider": "Alpari",
       "kind": "cross_instrument_transfer",
       "alignment": {
-        "signals_path": "/home/hohla/git/SoSimple/ML/reports/cross_instrument_robustness/generated/GBPUSD/quality_test_signals.csv",
+        "signals_path": "ML/reports/cross_instrument_robustness/generated/GBPUSD/quality_test_signals.csv",
         "rows_total": 12018,
         "nonzero_rows": 16,
         "zero_rows": 12002,
@@ -295,7 +295,7 @@
       "provider": "Alpari",
       "kind": "cross_instrument_transfer",
       "alignment": {
-        "signals_path": "/home/hohla/git/SoSimple/ML/reports/cross_instrument_robustness/generated/GBPUSD/frequency_test_signals.csv",
+        "signals_path": "ML/reports/cross_instrument_robustness/generated/GBPUSD/frequency_test_signals.csv",
         "rows_total": 12018,
         "nonzero_rows": 108,
         "zero_rows": 11910,
@@ -366,7 +366,7 @@
       "provider": "Alpari",
       "kind": "cross_instrument_transfer",
       "alignment": {
-        "signals_path": "/home/hohla/git/SoSimple/ML/reports/cross_instrument_robustness/generated/GBPUSD/original_plus_path_test_signals.csv",
+        "signals_path": "ML/reports/cross_instrument_robustness/generated/GBPUSD/original_plus_path_test_signals.csv",
         "rows_total": 12018,
         "nonzero_rows": 33,
         "zero_rows": 11985,

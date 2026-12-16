@@ -135,7 +135,7 @@ def test_first_hit_barrier_result_uses_open_distance_when_both_hit_same_bar():
 
 - [ ] **Step 2: Run the tests and verify they fail on the missing helpers/columns**
 
-Run: `cd /home/hohla/git/SoSimple && python -m pytest tests/test_signal_research.py -v`
+Run: `cd ~/git/SoSimple && python -m pytest tests/test_signal_research.py -v`
 
 Expected:
 - FAIL because `compute_atr14` does not exist yet
@@ -263,7 +263,7 @@ After the dataframe is built, add ratio and ATR buckets in one place:
 
 - [ ] **Step 4: Run the tests again and verify Task 1 now passes**
 
-Run: `cd /home/hohla/git/SoSimple && python -m pytest tests/test_signal_research.py -v`
+Run: `cd ~/git/SoSimple && python -m pytest tests/test_signal_research.py -v`
 
 Expected:
 - `test_compute_atr14_uses_true_range` PASS
@@ -313,7 +313,7 @@ def test_build_barrier_outcomes_produces_tp_sl_and_neither_rows():
 
 - [ ] **Step 2: Run the new barrier test and verify it fails**
 
-Run: `cd /home/hohla/git/SoSimple && python -m pytest tests/test_signal_research.py::test_build_barrier_outcomes_produces_tp_sl_and_neither_rows -v`
+Run: `cd ~/git/SoSimple && python -m pytest tests/test_signal_research.py::test_build_barrier_outcomes_produces_tp_sl_and_neither_rows -v`
 
 Expected:
 - FAIL because `build_barrier_outcomes()` does not exist yet
@@ -422,7 +422,7 @@ def summarize_barrier_outcomes(outcomes: pd.DataFrame) -> pd.DataFrame:
 
 - [ ] **Step 4: Run the full test file and verify barrier logic now passes**
 
-Run: `cd /home/hohla/git/SoSimple && python -m pytest tests/test_signal_research.py -v`
+Run: `cd ~/git/SoSimple && python -m pytest tests/test_signal_research.py -v`
 
 Expected:
 - All current tests PASS
@@ -521,7 +521,7 @@ def test_report_sections_print_expected_headers(capsys):
 
 - [ ] **Step 2: Run the report smoke test and verify it fails**
 
-Run: `cd /home/hohla/git/SoSimple && python -m pytest tests/test_signal_research.py::test_report_sections_print_expected_headers -v`
+Run: `cd ~/git/SoSimple && python -m pytest tests/test_signal_research.py::test_report_sections_print_expected_headers -v`
 
 Expected:
 - FAIL because the new report functions do not exist yet
@@ -720,7 +720,7 @@ Replace the old wiring with:
 
 - [ ] **Step 5: Run the test file and verify the new reporting functions work**
 
-Run: `cd /home/hohla/git/SoSimple && python -m pytest tests/test_signal_research.py -v`
+Run: `cd ~/git/SoSimple && python -m pytest tests/test_signal_research.py -v`
 
 Expected:
 - All tests PASS
@@ -735,14 +735,14 @@ Expected:
 
 - [ ] **Step 1: Run targeted pytest for the new research module**
 
-Run: `cd /home/hohla/git/SoSimple && python -m pytest tests/test_signal_research.py -v`
+Run: `cd ~/git/SoSimple && python -m pytest tests/test_signal_research.py -v`
 
 Expected:
 - PASS
 
 - [ ] **Step 2: Run the actual OOS research script**
 
-Run: `cd /home/hohla/git/SoSimple && source .venv/bin/activate && python -m API.signal_research --test-only`
+Run: `cd ~/git/SoSimple && source .venv/bin/activate && python -m API.signal_research --test-only`
 
 Expected:
 - stdout includes these sections in order:

@@ -45,7 +45,7 @@
 ## Verification
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_signal_export_parity.py -q
+.venv/bin/python -m pytest tests/test_signal_export_parity.py -q
 ```
 
 Результат:
@@ -57,7 +57,7 @@
 Фактический запуск:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m ML.benchmark_signal_export_parity \
+.venv/bin/python -m ML.benchmark_signal_export_parity \
   --signals MT/tester/files/ml_signals.csv \
   --mt4-log MT/tester/logs/20260420.log \
   --output-dir ML/reports/signal_export_parity/original_plus_path_20260420 \

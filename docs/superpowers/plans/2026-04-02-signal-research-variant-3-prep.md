@@ -155,7 +155,7 @@ Extend the existing smoke coverage so the final CLI report must include the new 
 Run:
 
 ```bash
-cd /home/hohla/git/SoSimple && .venv/bin/python -m pytest tests/test_signal_research.py -q
+cd ~/git/SoSimple && .venv/bin/python -m pytest tests/test_signal_research.py -q
 ```
 
 Expected:
@@ -221,7 +221,7 @@ def load_data(test_only: bool = False):
 Run:
 
 ```bash
-cd /home/hohla/git/SoSimple && .venv/bin/python -m pytest tests/test_signal_research.py -q -k "load_data_prefers_atr14 or load_data_falls_back"
+cd ~/git/SoSimple && .venv/bin/python -m pytest tests/test_signal_research.py -q -k "load_data_prefers_atr14 or load_data_falls_back"
 ```
 
 Expected:
@@ -300,7 +300,7 @@ def summarize_signal_groups(frame: pd.DataFrame, group_cols: list[str]) -> pd.Da
 Run:
 
 ```bash
-cd /home/hohla/git/SoSimple && .venv/bin/python -m pytest tests/test_signal_research.py -q -k "summarize_signal_groups"
+cd ~/git/SoSimple && .venv/bin/python -m pytest tests/test_signal_research.py -q -k "summarize_signal_groups"
 ```
 
 Expected:
@@ -385,7 +385,7 @@ def report_entry_opportunities(exc: pd.DataFrame):
 Run:
 
 ```bash
-cd /home/hohla/git/SoSimple && .venv/bin/python -m pytest tests/test_signal_research.py -q -k "entry_opportunity or variant2_reports_smoke"
+cd ~/git/SoSimple && .venv/bin/python -m pytest tests/test_signal_research.py -q -k "entry_opportunity or variant2_reports_smoke"
 ```
 
 Expected:
@@ -479,7 +479,7 @@ Extend the CLI flow at the bottom:
 Run:
 
 ```bash
-cd /home/hohla/git/SoSimple && .venv/bin/python -m pytest tests/test_signal_research.py -q
+cd ~/git/SoSimple && .venv/bin/python -m pytest tests/test_signal_research.py -q
 ```
 
 Expected:
@@ -499,7 +499,7 @@ Expected:
 Run:
 
 ```bash
-cd /home/hohla/git/SoSimple && .venv/bin/python -m API.signal_research --test-only
+cd ~/git/SoSimple && .venv/bin/python -m API.signal_research --test-only
 ```
 
 Expected:

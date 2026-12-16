@@ -41,7 +41,7 @@
 Запущена проверка нового benchmark:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_quantile_forward_validation.py -q
+.venv/bin/python -m pytest tests/test_benchmark_quantile_forward_validation.py -q
 ```
 
 Результат:
@@ -94,7 +94,7 @@ Forward metrics:
 Собрать новый forward prediction CSV тем же frozen quantile pipeline, затем запустить:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m ML.benchmark_quantile_forward_validation \
+.venv/bin/python -m ML.benchmark_quantile_forward_validation \
   --forward-predictions <forward_predictions_csv> \
   --output-dir ML/reports/quantile_forward_validation \
   --historical-pf 8.178675196069868

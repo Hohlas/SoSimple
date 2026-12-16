@@ -47,8 +47,8 @@
 - Read: `MT/MQL4/Files/XAUUSD_H1_OHLC.csv`
 - Read: `MT/MQL4/Files/XAUUSD_M5_OHLC.csv`
 - Read: `DATA/Nero_XAUUSD_test_labeled.csv`
-- Read: `/home/hohla/.mt4/drive_c/Program Files (x86)/MetaTrader 4/history/MetaQuotes-Demo/XAUUSD60.hst`
-- Read: `/home/hohla/.mt4/drive_c/Program Files (x86)/MetaTrader 4/history/MetaQuotes-Demo/XAUUSD5.hst`
+- Read: `~/.mt4/drive_c/Program Files (x86)/MetaTrader 4/history/MetaQuotes-Demo/XAUUSD60.hst`
+- Read: `~/.mt4/drive_c/Program Files (x86)/MetaTrader 4/history/MetaQuotes-Demo/XAUUSD5.hst`
 - Modify: `ML/reports/fractal0_fixed11_retained_mt4_parity/fill_chronology_manifest.json`
 
 **Interfaces:**

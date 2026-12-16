@@ -61,7 +61,7 @@ Focused tests: `16 passed`.
 Full runner output:
 
 ```text
-{'verdict': 'diagnostic_only', 'json': '/home/hohla/git/SoSimple/ML/reports/fractal0_price_entry_mechanics.json', 'rows': '/home/hohla/git/SoSimple/ML/reports/fractal0_price_entry_mechanics_rows.csv'}
+{'verdict': 'diagnostic_only', 'json': 'ML/reports/fractal0_price_entry_mechanics.json', 'rows': 'ML/reports/fractal0_price_entry_mechanics_rows.csv'}
 ```
 
 ## Results

@@ -106,7 +106,7 @@ def test_label_trade_decision_targets_adds_expected_columns():
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_trade_target_labels.py::test_label_trade_decision_targets_adds_expected_columns -q
+.venv/bin/python -m pytest tests/test_trade_target_labels.py::test_label_trade_decision_targets_adds_expected_columns -q
 ```
 
 Expected: fail with missing helper.
@@ -140,7 +140,7 @@ labeled_df = label_signals.label_trade_decision_targets(labeled_df)
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_trade_target_labels.py -q
+.venv/bin/python -m pytest tests/test_trade_target_labels.py -q
 ```
 
 Expected: pass.
@@ -183,7 +183,7 @@ def test_trade_decision_target_constant_exists():
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_outcome_tasks.py::test_trade_decision_target_constant_exists -q
+.venv/bin/python -m pytest tests/test_outcome_tasks.py::test_trade_decision_target_constant_exists -q
 ```
 
 Expected: fail because constant does not exist.
@@ -220,7 +220,7 @@ if task == "trade_decision_cls":
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_outcome_tasks.py -q
+.venv/bin/python -m pytest tests/test_outcome_tasks.py -q
 ```
 
 Expected: pass.
@@ -272,7 +272,7 @@ def test_pick_trade_decision_candidate_uses_pf_and_trades_per_year():
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_trade_decision_model.py -q
+.venv/bin/python -m pytest tests/test_benchmark_trade_decision_model.py -q
 ```
 
 Expected: import failure because benchmark does not exist yet.
@@ -306,7 +306,7 @@ def pick_trade_decision_candidate(table: pd.DataFrame, min_pf: float, target_tra
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_trade_decision_model.py -q
+.venv/bin/python -m pytest tests/test_benchmark_trade_decision_model.py -q
 ```
 
 Expected: pass.
@@ -316,9 +316,9 @@ Expected: pass.
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m ML.train --model transformer --task trade_decision_cls --epochs 30 --seed 42
-/home/hohla/git/SoSimple/.venv/bin/python -m ML.evaluate_test --task trade_decision_cls --checkpoint ML/checkpoints/transformer_trade_decision_cls_best.pt
-/home/hohla/git/SoSimple/.venv/bin/python -m ML.benchmark_trade_decision_model --model transformer --output-dir ML/reports/trade_decision_model
+.venv/bin/python -m ML.train --model transformer --task trade_decision_cls --epochs 30 --seed 42
+.venv/bin/python -m ML.evaluate_test --task trade_decision_cls --checkpoint ML/checkpoints/transformer_trade_decision_cls_best.pt
+.venv/bin/python -m ML.benchmark_trade_decision_model --model transformer --output-dir ML/reports/trade_decision_model
 ```
 
 Expected: writes `validation_grid.csv`, `test_grid.csv`, `selected_target.json`, `final_verdict.json`.
@@ -395,7 +395,7 @@ Update project memory with:
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python wiki/wiki.py generate
+.venv/bin/python wiki/wiki.py generate
 ```
 
 - [ ] **Step 5: Verification**
@@ -403,7 +403,7 @@ Run:
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_trade_target_labels.py tests/test_outcome_tasks.py tests/test_benchmark_trade_decision_model.py -q
+.venv/bin/python -m pytest tests/test_trade_target_labels.py tests/test_outcome_tasks.py tests/test_benchmark_trade_decision_model.py -q
 ```
 
 Expected: pass.

@@ -117,7 +117,7 @@ def test_label_entry_path_targets_adds_frequency_features():
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_entry_path_labels.py::test_label_entry_path_targets_adds_frequency_features -q
+.venv/bin/python -m pytest tests/test_entry_path_labels.py::test_label_entry_path_targets_adds_frequency_features -q
 ```
 
 Expected: fail with missing helper.
@@ -159,7 +159,7 @@ labeled_df = label_signals.add_entry_path_frequency_features(labeled_df)
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_entry_path_labels.py -q
+.venv/bin/python -m pytest tests/test_entry_path_labels.py -q
 ```
 
 Expected: pass with the new feature test included.
@@ -211,7 +211,7 @@ def test_rank_features_by_mutual_information_orders_columns():
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_feature_screen_entry_path.py -q
+.venv/bin/python -m pytest tests/test_feature_screen_entry_path.py -q
 ```
 
 Expected: import failure because module does not exist yet.
@@ -249,7 +249,7 @@ def rank_features_by_mutual_information(
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_feature_screen_entry_path.py -q
+.venv/bin/python -m pytest tests/test_feature_screen_entry_path.py -q
 ```
 
 Expected: pass.
@@ -305,7 +305,7 @@ def test_entry_path_task_exposes_frequency_feature_columns():
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_entry_path_task.py::test_entry_path_task_exposes_frequency_feature_columns -q
+.venv/bin/python -m pytest tests/test_entry_path_task.py::test_entry_path_task_exposes_frequency_feature_columns -q
 ```
 
 Expected: fail because constant is not updated.
@@ -357,7 +357,7 @@ Add one report block in `ML/evaluate_test.py` and `tests/test_entry_path_reports
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_entry_path_task.py tests/test_entry_path_model.py tests/test_entry_path_training.py tests/test_entry_path_reports.py -q
+.venv/bin/python -m pytest tests/test_entry_path_task.py tests/test_entry_path_model.py tests/test_entry_path_training.py tests/test_entry_path_reports.py -q
 ```
 
 Expected: pass.
@@ -409,7 +409,7 @@ def test_pick_candidate_requires_pf_and_trades_per_year():
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_entry_path_v1_frequency.py -q
+.venv/bin/python -m pytest tests/test_benchmark_entry_path_v1_frequency.py -q
 ```
 
 Expected: import failure because benchmark does not exist yet.
@@ -461,7 +461,7 @@ def pick_candidate(table: pd.DataFrame, min_pf: float, target_trades_per_year: i
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_entry_path_v1_frequency.py -q
+.venv/bin/python -m pytest tests/test_benchmark_entry_path_v1_frequency.py -q
 ```
 
 Expected: pass.
@@ -471,10 +471,10 @@ Expected: pass.
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m ML.train --model transformer --task entry_path_v1 --epochs 30 --seed 42
-/home/hohla/git/SoSimple/.venv/bin/python -m ML.evaluate_test --task entry_path_v1 --checkpoint ML/checkpoints/transformer_entry_path_v1_best.pt
-/home/hohla/git/SoSimple/.venv/bin/python -m API.generate_signals --task entry_path_v1 --model transformer --research-out-prefix ML/reports/entry_path_v1
-/home/hohla/git/SoSimple/.venv/bin/python -m ML.benchmark_entry_path_v1_frequency --validation-csv ML/reports/entry_path_v1_validation_predictions.csv --test-csv ML/reports/entry_path_v1_test_predictions.csv --output-dir ML/reports/entry_path_v1_frequency
+.venv/bin/python -m ML.train --model transformer --task entry_path_v1 --epochs 30 --seed 42
+.venv/bin/python -m ML.evaluate_test --task entry_path_v1 --checkpoint ML/checkpoints/transformer_entry_path_v1_best.pt
+.venv/bin/python -m API.generate_signals --task entry_path_v1 --model transformer --research-out-prefix ML/reports/entry_path_v1
+.venv/bin/python -m ML.benchmark_entry_path_v1_frequency --validation-csv ML/reports/entry_path_v1_validation_predictions.csv --test-csv ML/reports/entry_path_v1_test_predictions.csv --output-dir ML/reports/entry_path_v1_frequency
 ```
 
 Expected: writes `validation_grid.csv`, `test_grid.csv`, `selected_candidate.json`, `final_verdict.json`.
@@ -501,7 +501,7 @@ git commit -m "entry_path: benchmark frequency and stability"
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -c "import json; from pathlib import Path; verdict=json.loads(Path('ML/reports/entry_path_v1_frequency/final_verdict.json').read_text()); print(verdict['verdict'])"
+.venv/bin/python -c "import json; from pathlib import Path; verdict=json.loads(Path('ML/reports/entry_path_v1_frequency/final_verdict.json').read_text()); print(verdict['verdict'])"
 ```
 
 Expected: continue only if verdict is not `reject`.
@@ -511,7 +511,7 @@ Expected: continue only if verdict is not `reject`.
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -c "import json, torch, shap, pandas as pd; from ML.models.entry_path_transformer import EntryPathTransformer; from ML.data_loader import load_test_dataframe_for_task; frame=load_test_dataframe_for_task('entry_path_v1').head(256); print(frame.shape)"
+.venv/bin/python -c "import json, torch, shap, pandas as pd; from ML.models.entry_path_transformer import EntryPathTransformer; from ML.data_loader import load_test_dataframe_for_task; frame=load_test_dataframe_for_task('entry_path_v1').head(256); print(frame.shape)"
 ```
 
 Expected: usable sample frame for SHAP follow-up. If SHAP integration is too heavy in this stage, record that and stop at the sample-preparation checkpoint rather than improvising a new optimization loop.
@@ -601,7 +601,7 @@ Update the project memory files with:
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python wiki/wiki.py generate
+.venv/bin/python wiki/wiki.py generate
 ```
 
 - [ ] **Step 5: Verification**
@@ -609,7 +609,7 @@ Run:
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_entry_path_labels.py tests/test_feature_screen_entry_path.py tests/test_entry_path_task.py tests/test_entry_path_model.py tests/test_entry_path_training.py tests/test_entry_path_reports.py tests/test_benchmark_entry_path_v1_frequency.py -q
+.venv/bin/python -m pytest tests/test_entry_path_labels.py tests/test_feature_screen_entry_path.py tests/test_entry_path_task.py tests/test_entry_path_model.py tests/test_entry_path_training.py tests/test_entry_path_reports.py tests/test_benchmark_entry_path_v1_frequency.py -q
 ```
 
 Expected: full suite green.

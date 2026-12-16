@@ -33,27 +33,27 @@
 ## Verification
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_triple_barrier_mt4_execution.py tests/test_triple_barrier_first_touch.py tests/test_triple_barrier_calibration.py tests/test_triple_barrier_training.py tests/test_signal_tracer_tb.py tests/test_generate_signals_research.py -q
+.venv/bin/python -m pytest tests/test_triple_barrier_mt4_execution.py tests/test_triple_barrier_first_touch.py tests/test_triple_barrier_calibration.py tests/test_triple_barrier_training.py tests/test_signal_tracer_tb.py tests/test_generate_signals_research.py -q
 # 16 passed
 
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_tb_label_invariants.py -q
+.venv/bin/python -m pytest tests/test_tb_label_invariants.py -q
 # 2 passed
 
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_triple_barrier_mt4_execution.py tests/test_triple_barrier_first_touch.py tests/test_triple_barrier_calibration.py tests/test_triple_barrier_training.py tests/test_signal_tracer_tb.py tests/test_generate_signals_research.py tests/test_tb_label_invariants.py -q
+.venv/bin/python -m pytest tests/test_triple_barrier_mt4_execution.py tests/test_triple_barrier_first_touch.py tests/test_triple_barrier_calibration.py tests/test_triple_barrier_training.py tests/test_signal_tracer_tb.py tests/test_generate_signals_research.py tests/test_tb_label_invariants.py -q
 # 18 passed
 
-/home/hohla/git/SoSimple/.venv/bin/python -m ML.benchmark_triple_barrier_mt4_execution \
-  --signals-path /home/hohla/git/SoSimple/MT/MQL4/Files/ml_signals_tb.csv \
-  --labeled-path /home/hohla/git/SoSimple/DATA/Nero_validation_labeled.csv \
-  --rule /home/hohla/git/SoSimple/ML/reports/tb_selected_rule.json \
+.venv/bin/python -m ML.benchmark_triple_barrier_mt4_execution \
+  --signals-path MT/MQL4/Files/ml_signals_tb.csv \
+  --labeled-path DATA/Nero_validation_labeled.csv \
+  --rule ML/reports/tb_selected_rule.json \
   --output-trades /tmp/tb_validation_trades_rerun.csv \
   --output-summary /tmp/tb_validation_summary_rerun.json \
   --output-yearly /tmp/tb_validation_yearly_rerun.csv
 
-/home/hohla/git/SoSimple/.venv/bin/python -m ML.benchmark_triple_barrier_mt4_execution \
-  --signals-path /home/hohla/git/SoSimple/MT/MQL4/Files/ml_signals_tb.csv \
-  --labeled-path /home/hohla/git/SoSimple/DATA/Nero_test_labeled.csv \
-  --rule /home/hohla/git/SoSimple/ML/reports/tb_selected_rule.json \
+.venv/bin/python -m ML.benchmark_triple_barrier_mt4_execution \
+  --signals-path MT/MQL4/Files/ml_signals_tb.csv \
+  --labeled-path DATA/Nero_test_labeled.csv \
+  --rule ML/reports/tb_selected_rule.json \
   --output-trades /tmp/tb_test_trades_rerun.csv \
   --output-summary /tmp/tb_test_summary_rerun.json \
   --output-yearly /tmp/tb_test_yearly_rerun.csv

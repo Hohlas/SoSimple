@@ -1,5 +1,5 @@
 {
-  "manifest_path": "/home/hohla/git/SoSimple/ML/reports/cross_instrument_robustness/generated/EURUSD/eurusd_transfer_manifest.json",
+  "manifest_path": "ML/reports/cross_instrument_robustness/generated/EURUSD/eurusd_transfer_manifest.json",
   "baseline_reference_path": "ML/reports/cross_instrument_robustness/metaquotes_baseline_reference.json",
   "summary": [
     {
@@ -35,7 +35,7 @@
       "provider": "Alpari",
       "kind": "cross_instrument_transfer",
       "alignment": {
-        "signals_path": "/home/hohla/git/SoSimple/ML/reports/cross_instrument_robustness/generated/EURUSD/quality_test_signals.csv",
+        "signals_path": "ML/reports/cross_instrument_robustness/generated/EURUSD/quality_test_signals.csv",
         "rows_total": 12436,
         "nonzero_rows": 13,
         "zero_rows": 12423,
@@ -97,7 +97,7 @@
       "provider": "Alpari",
       "kind": "cross_instrument_transfer",
       "alignment": {
-        "signals_path": "/home/hohla/git/SoSimple/ML/reports/cross_instrument_robustness/generated/EURUSD/frequency_test_signals.csv",
+        "signals_path": "ML/reports/cross_instrument_robustness/generated/EURUSD/frequency_test_signals.csv",
         "rows_total": 12436,
         "nonzero_rows": 113,
         "zero_rows": 12323,
@@ -172,7 +172,7 @@
       "provider": "Alpari",
       "kind": "cross_instrument_transfer",
       "alignment": {
-        "signals_path": "/home/hohla/git/SoSimple/ML/reports/cross_instrument_robustness/generated/EURUSD/original_plus_path_test_signals.csv",
+        "signals_path": "ML/reports/cross_instrument_robustness/generated/EURUSD/original_plus_path_test_signals.csv",
         "rows_total": 12436,
         "nonzero_rows": 55,
         "zero_rows": 12381,
@@ -237,7 +237,7 @@
       "provider": "Alpari",
       "kind": "cross_instrument_transfer",
       "alignment": {
-        "signals_path": "/home/hohla/git/SoSimple/ML/reports/cross_instrument_robustness/generated/EURUSD/quality_test_signals.csv",
+        "signals_path": "ML/reports/cross_instrument_robustness/generated/EURUSD/quality_test_signals.csv",
         "rows_total": 12436,
         "nonzero_rows": 13,
         "zero_rows": 12423,
@@ -299,7 +299,7 @@
       "provider": "Alpari",
       "kind": "cross_instrument_transfer",
       "alignment": {
-        "signals_path": "/home/hohla/git/SoSimple/ML/reports/cross_instrument_robustness/generated/EURUSD/frequency_test_signals.csv",
+        "signals_path": "ML/reports/cross_instrument_robustness/generated/EURUSD/frequency_test_signals.csv",
         "rows_total": 12436,
         "nonzero_rows": 113,
         "zero_rows": 12323,
@@ -374,7 +374,7 @@
       "provider": "Alpari",
       "kind": "cross_instrument_transfer",
       "alignment": {
-        "signals_path": "/home/hohla/git/SoSimple/ML/reports/cross_instrument_robustness/generated/EURUSD/original_plus_path_test_signals.csv",
+        "signals_path": "ML/reports/cross_instrument_robustness/generated/EURUSD/original_plus_path_test_signals.csv",
         "rows_total": 12436,
         "nonzero_rows": 55,
         "zero_rows": 12381,

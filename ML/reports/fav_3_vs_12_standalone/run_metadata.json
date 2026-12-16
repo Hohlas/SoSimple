@@ -12,11 +12,11 @@
     "window_size": 5
   },
   "output_dir": "ML/reports/fav_3_vs_12_standalone",
-  "seed_dir": "/home/hohla/git/SoSimple/ML/reports/entry_path_v1_quantile_robustness/seed_007",
+  "seed_dir": "ML/reports/entry_path_v1_quantile_robustness/seed_007",
   "selection_split": "validation",
   "test_input": "ML/reports/quantile_fav_composition/updn_active_source/test_active_updn_predictions.csv",
   "test_policy": "single_confirmation_after_validation_selection",
-  "test_quantile_input": "/home/hohla/git/SoSimple/ML/reports/entry_path_v1_quantile_robustness/seed_007/entry_path_v1_quantile_test_predictions.csv",
+  "test_quantile_input": "ML/reports/entry_path_v1_quantile_robustness/seed_007/entry_path_v1_quantile_test_predictions.csv",
   "test_rows": 480,
   "thresholds": [
     0.2,
@@ -73,6 +73,6 @@
   ],
   "updn_active_dir": "ML/reports/quantile_fav_composition/updn_active_source",
   "validation_input": "ML/reports/quantile_fav_composition/updn_active_source/validation_active_updn_predictions.csv",
-  "validation_quantile_input": "/home/hohla/git/SoSimple/ML/reports/entry_path_v1_quantile_robustness/seed_007/entry_path_v1_quantile_validation_predictions.csv",
+  "validation_quantile_input": "ML/reports/entry_path_v1_quantile_robustness/seed_007/entry_path_v1_quantile_validation_predictions.csv",
   "validation_rows": 473
 }

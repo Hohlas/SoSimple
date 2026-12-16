@@ -88,8 +88,8 @@ InpMT5_MaxPositions` (default `=1` — канонический single-position 
 ## Compile verification (per `13b-mt5-execution-parity.md`)
 
 ```
-WINEPREFIX=/home/hohla/.mt5 xvfb-run -a wine \
-  '/home/hohla/.mt5/drive_c/Program Files/MetaTrader 5/MetaEditor64.exe' \
+WINEPREFIX=~/.mt5 xvfb-run -a wine \
+  '~/.mt5/drive_c/Program Files/MetaTrader 5/MetaEditor64.exe' \
   /compile:'.../MT/MQL5/Experts/$o$imple.mq5' \
   /log:'/tmp/sosimple_mt5_compile.log'
 ```

@@ -116,7 +116,7 @@ def test_summarize_selected_trades_counts_pf_and_year_failures():
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_quantile_relaxed_composition.py -q
+.venv/bin/python -m pytest tests/test_benchmark_quantile_relaxed_composition.py -q
 ```
 
 Expected: import failure because module does not exist yet.
@@ -174,7 +174,7 @@ def summarize_selected_trades(frame: pd.DataFrame, min_year_trades: int) -> dict
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_quantile_relaxed_composition.py -q
+.venv/bin/python -m pytest tests/test_benchmark_quantile_relaxed_composition.py -q
 ```
 
 Expected: `2 passed`.
@@ -249,7 +249,7 @@ def test_choose_relaxed_baseline_returns_not_viable_when_target_is_missed():
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_quantile_relaxed_composition.py::test_choose_relaxed_baseline_prefers_first_candidate_that_hits_trade_target -q
+.venv/bin/python -m pytest tests/test_benchmark_quantile_relaxed_composition.py::test_choose_relaxed_baseline_prefers_first_candidate_that_hits_trade_target -q
 ```
 
 Expected: missing functions.
@@ -340,7 +340,7 @@ def choose_relaxed_baseline(
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_quantile_relaxed_composition.py -q
+.venv/bin/python -m pytest tests/test_benchmark_quantile_relaxed_composition.py -q
 ```
 
 Expected: all tests pass.
@@ -350,7 +350,7 @@ Expected: all tests pass.
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m ML.benchmark_quantile_relaxed_composition \
+.venv/bin/python -m ML.benchmark_quantile_relaxed_composition \
   --mode baseline_only \
   --validation-predictions ML/reports/entry_path_v1_quantile_validation_predictions.csv \
   --baseline-validation-predictions ML/reports/entry_path_v1_validation_predictions.csv \
@@ -425,7 +425,7 @@ def test_apply_pred_adv_filter_keeps_values_below_threshold():
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_quantile_relaxed_composition.py::test_apply_session_filter_excludes_ny_rows -q
+.venv/bin/python -m pytest tests/test_benchmark_quantile_relaxed_composition.py::test_apply_session_filter_excludes_ny_rows -q
 ```
 
 Expected: missing functions.
@@ -469,7 +469,7 @@ def evaluate_filters(selected_frame: pd.DataFrame, min_year_trades: int) -> pd.D
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_quantile_relaxed_composition.py -q
+.venv/bin/python -m pytest tests/test_benchmark_quantile_relaxed_composition.py -q
 ```
 
 Expected: all tests pass.
@@ -479,7 +479,7 @@ Expected: all tests pass.
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m ML.benchmark_quantile_relaxed_composition \
+.venv/bin/python -m ML.benchmark_quantile_relaxed_composition \
   --mode filters_only \
   --validation-predictions ML/reports/entry_path_v1_quantile_validation_predictions.csv \
   --baseline-validation-predictions ML/reports/entry_path_v1_validation_predictions.csv \
@@ -535,7 +535,7 @@ def test_should_run_combined_filter_requires_meaningful_standalone_result():
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_quantile_relaxed_composition.py::test_should_run_combined_filter_requires_meaningful_standalone_result -q
+.venv/bin/python -m pytest tests/test_benchmark_quantile_relaxed_composition.py::test_should_run_combined_filter_requires_meaningful_standalone_result -q
 ```
 
 Expected: missing function.
@@ -571,7 +571,7 @@ def evaluate_combined_filter(selected_frame: pd.DataFrame, min_year_trades: int)
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_quantile_relaxed_composition.py -q
+.venv/bin/python -m pytest tests/test_benchmark_quantile_relaxed_composition.py -q
 ```
 
 Expected: all tests pass.
@@ -581,7 +581,7 @@ Expected: all tests pass.
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m ML.benchmark_quantile_relaxed_composition \
+.venv/bin/python -m ML.benchmark_quantile_relaxed_composition \
   --mode full \
   --validation-predictions ML/reports/entry_path_v1_quantile_validation_predictions.csv \
   --test-predictions ML/reports/entry_path_v1_quantile_test_predictions.csv \
@@ -673,7 +673,7 @@ Update:
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python wiki/wiki.py generate
+.venv/bin/python wiki/wiki.py generate
 ```
 
 Expected:
@@ -687,7 +687,7 @@ wiki/REPO_integrity.md updated
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_quantile_relaxed_composition.py -q
+.venv/bin/python -m pytest tests/test_benchmark_quantile_relaxed_composition.py -q
 ```
 
 Expected: full suite green.

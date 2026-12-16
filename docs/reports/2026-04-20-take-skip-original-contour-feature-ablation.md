@@ -54,7 +54,7 @@ Runner автоматически использовал только досту
 Фокусные тесты:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest \
+.venv/bin/python -m pytest \
   tests/test_take_skip_original_contour_feature_matrix.py \
   tests/test_take_skip_trailing_stop_v2_task.py \
   tests/test_take_skip_lib_pic_feature_matrix.py \
@@ -72,7 +72,7 @@ Runner автоматически использовал только досту
 Wiki integrity:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python wiki/wiki.py verify
+.venv/bin/python wiki/wiki.py verify
 ```
 
 Результат:

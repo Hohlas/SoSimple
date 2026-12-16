@@ -52,13 +52,13 @@
 ## Verification
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest \
+.venv/bin/python -m pytest \
   tests/test_trailing_stop_target_labels.py \
   tests/test_take_skip_trailing_stop_v2_task.py \
   tests/test_benchmark_take_skip_trailing_stop_v2.py \
   tests/test_benchmark_take_skip_trailing_stop_v2_followup.py -q
 
-/home/hohla/git/SoSimple/.venv/bin/python -m ML.benchmark_take_skip_trailing_stop_v2_followup \
+.venv/bin/python -m ML.benchmark_take_skip_trailing_stop_v2_followup \
   --validation-csv ML/reports/take_skip_trailing_stop_v2_followup_tmp/seq50_exports/validation.csv \
   --test-csv ML/reports/take_skip_trailing_stop_v2_followup_tmp/seq50_exports/test.csv \
   --output-dir ML/reports/take_skip_trailing_stop_v2_followup/seq50 \

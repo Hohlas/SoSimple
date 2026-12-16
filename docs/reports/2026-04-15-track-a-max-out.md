@@ -60,7 +60,7 @@
 ## Verification
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest \
+.venv/bin/python -m pytest \
   tests/test_entry_path_feature_bank.py \
   tests/test_entry_path_task.py \
   tests/test_entry_path_model.py \
@@ -71,11 +71,11 @@
   tests/test_entry_path_v1_quantile_reports.py -q
 # 33 passed, 15 warnings
 
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest \
+.venv/bin/python -m pytest \
   tests/test_track_a_max_out_matrix.py -q
 # 2 passed
 
-MPLCONFIGDIR=/tmp/matplotlib /home/hohla/git/SoSimple/.venv/bin/python \
+MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python \
   -m ML.run_track_a_max_out_matrix \
   --output-dir ML/reports/track_a_max_out_matrix \
   --epochs 3 \
@@ -84,7 +84,7 @@ MPLCONFIGDIR=/tmp/matplotlib /home/hohla/git/SoSimple/.venv/bin/python \
   --min-pf 1.0 \
   --target-trades-per-year 40
 
-MPLCONFIGDIR=/tmp/matplotlib /home/hohla/git/SoSimple/.venv/bin/python \
+MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python \
   -m ML.run_track_a_max_out_matrix \
   --output-dir ML/reports/track_a_max_out_matrix_deep \
   --epochs 10 \

@@ -49,13 +49,13 @@
 ## Verification
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest \
+.venv/bin/python -m pytest \
   tests/test_take_skip_trailing_stop_task.py \
   tests/test_benchmark_take_skip_trailing_stop.py \
   tests/test_run_take_skip_trailing_stop_matrix.py -q
 # 20 passed
 
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest \
+.venv/bin/python -m pytest \
   tests/test_trailing_stop_target_labels.py \
   tests/test_trailing_stop_target_task.py \
   tests/test_take_skip_trailing_stop_task.py \
@@ -63,7 +63,7 @@
   tests/test_run_take_skip_trailing_stop_matrix.py -q
 # 37 passed
 
-MPLCONFIGDIR=/tmp/matplotlib /home/hohla/git/SoSimple/.venv/bin/python \
+MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python \
   -m ML.run_take_skip_trailing_stop_matrix \
   --output-dir ML/reports/take_skip_trailing_stop_matrix \
   --seq-lens 20 50 100 \

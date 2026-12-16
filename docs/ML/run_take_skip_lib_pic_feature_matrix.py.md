@@ -57,7 +57,7 @@ ML/reports/take_skip_lib_pic_feature_matrix/<feature_profile>_seq<seq_len>/
 ## Запуск
 
 ```bash
-MPLCONFIGDIR=/tmp/matplotlib /home/hohla/git/SoSimple/.venv/bin/python \
+MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python \
   -m ML.run_take_skip_lib_pic_feature_matrix \
   --output-dir ML/reports/take_skip_lib_pic_feature_matrix \
   --feature-profiles baseline_clean baseline_clean_path baseline_clean_geometry_path \
@@ -77,7 +77,7 @@ MPLCONFIGDIR=/tmp/matplotlib /home/hohla/git/SoSimple/.venv/bin/python \
 Для принудительного запуска только старой сетки:
 
 ```bash
-MPLCONFIGDIR=/tmp/matplotlib /home/hohla/git/SoSimple/.venv/bin/python \
+MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python \
   -m ML.run_take_skip_lib_pic_feature_matrix \
   --output-dir ML/reports/take_skip_lib_pic_feature_matrix \
   --feature-profiles baseline_clean baseline_clean_path baseline_clean_geometry_path \

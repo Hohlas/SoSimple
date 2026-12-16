@@ -8415,7 +8415,7 @@
       "live-ready"
     ]
   },
-  "rows_path": "/home/hohla/git/SoSimple/ML/reports/fractal0_price_entry_mechanics_rows.csv",
+  "rows_path": "ML/reports/fractal0_price_entry_mechanics_rows.csv",
   "started_at": "2026-07-20T06:35:29.322275+00:00",
   "finished_at": "2026-07-20T06:39:12.984976+00:00"
 }

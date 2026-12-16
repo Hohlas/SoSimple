@@ -82,7 +82,7 @@ Extend expected columns with:
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_trailing_stop_target_labels.py -q
+.venv/bin/python -m pytest tests/test_trailing_stop_target_labels.py -q
 ```
 
 Expected: FAIL because `x10/x12` columns do not exist yet.
@@ -100,7 +100,7 @@ TRAILING_STOP_ATR_MULTIPLIERS_V2 = (2, 4, 8, 10, 12)
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_trailing_stop_target_labels.py -q
+.venv/bin/python -m pytest tests/test_trailing_stop_target_labels.py -q
 ```
 
 Expected: PASS.
@@ -137,7 +137,7 @@ and the matching `TAKE_SKIP_TRUE_PNL_V2_COLUMNS`.
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_take_skip_trailing_stop_v2_task.py -q
+.venv/bin/python -m pytest tests/test_take_skip_trailing_stop_v2_task.py -q
 ```
 
 Expected: FAIL because task contract still stops at `x8`.
@@ -155,7 +155,7 @@ take = 1 if trail_pnl >= 0.5 else 0
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_take_skip_trailing_stop_v2_task.py -q
+.venv/bin/python -m pytest tests/test_take_skip_trailing_stop_v2_task.py -q
 ```
 
 Expected: PASS.
@@ -190,7 +190,7 @@ Cover three contracts:
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_take_skip_trailing_stop_v2_followup.py -q
+.venv/bin/python -m pytest tests/test_benchmark_take_skip_trailing_stop_v2_followup.py -q
 ```
 
 Expected: FAIL because module does not exist.
@@ -219,7 +219,7 @@ top_k = [0.01, 0.02, 0.03, 0.05, 0.07, 0.10, 0.15, 0.20]
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_take_skip_trailing_stop_v2_followup.py -q
+.venv/bin/python -m pytest tests/test_benchmark_take_skip_trailing_stop_v2_followup.py -q
 ```
 
 Expected: PASS.
@@ -247,7 +247,7 @@ Only if the local split CSV do not yet contain `trail_*_x10/x12`.
 Run the new module against the current best base family:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m ML.benchmark_take_skip_trailing_stop_v2_followup \
+.venv/bin/python -m ML.benchmark_take_skip_trailing_stop_v2_followup \
   --input-dir ML/reports/take_skip_trailing_stop_v2_matrix \
   --output-dir ML/reports/take_skip_trailing_stop_v2_followup
 ```
@@ -300,7 +300,7 @@ Keep changelog short; handoff should name the new preferred candidate and next a
 Update `wiki/research/execution-tracks.md`, `wiki/index.md`, `wiki/log.md`, then regenerate integrity:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python wiki/wiki.py generate
+.venv/bin/python wiki/wiki.py generate
 ```
 
 - [ ] **Step 4: Commit stage close**

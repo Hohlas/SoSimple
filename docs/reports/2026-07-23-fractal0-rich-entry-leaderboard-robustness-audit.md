@@ -52,8 +52,8 @@ are diagnostics only and do not authorize `locked_test`.
   `research_only` and cannot support stronger interpretation.
 - `normalization_config.mode=normalized_atr_unit`.
 - `normalization_config.fit_split=train_core`.
-- `normalization_config_json=/home/hohla/git/SoSimple/ML/reports/fractal0_rich_entry_quality_normalized_normalization_config.json`.
-- `normalized_feature_distribution_audit_csv=/home/hohla/git/SoSimple/ML/reports/fractal0_rich_entry_quality_normalized_normalized_feature_distribution_audit.csv`.
+- `normalization_config_json=ML/reports/fractal0_rich_entry_quality_normalized_normalization_config.json`.
+- `normalized_feature_distribution_audit_csv=ML/reports/fractal0_rich_entry_quality_normalized_normalized_feature_distribution_audit.csv`.
 - Source structural `flag_statuses=['PASS']`.
 - `locked_test` was not used to choose normalization, scaler, clipping or transformations.
 

@@ -20,10 +20,10 @@
 
 ## What Was Done
 
-- В [MT/MQL4/Include/MAIN.mqh](/home/hohla/git/SoSimple/MT/MQL4/Include/MAIN.mqh) выбор прямого режима `iSignal=3` перенесён на место после `EXPERT_SET()`, чтобы эксперт использовал уже реальные входные параметры.
-- В [MT/MQL4/Include/lib_ML_Signal.mqh](/home/hohla/git/SoSimple/MT/MQL4/Include/lib_ML_Signal.mqh) возвращена функция `ML_DIAG_PRINT()`, которую безусловно вызывает `OnTester()`.
+- В [MT/MQL4/Include/MAIN.mqh](../../MT/MQL4/Include/MAIN.mqh) выбор прямого режима `iSignal=3` перенесён на место после `EXPERT_SET()`, чтобы эксперт использовал уже реальные входные параметры.
+- В [MT/MQL4/Include/lib_ML_Signal.mqh](../../MT/MQL4/Include/lib_ML_Signal.mqh) возвращена функция `ML_DIAG_PRINT()`, которую безусловно вызывает `OnTester()`.
 - Там же BUY back-stop зажат снизу минимальной положительной ценой, чтобы не получать ошибку `4107` на больших значениях `ATR`.
-- В [docs/MT/trading_strategy.md](/home/hohla/git/SoSimple/docs/MT/trading_strategy.md) уточнена инструкция по тесту и исправлен псевдокод `MAIN()`, чтобы документация совпадала с реальным порядком вызовов.
+- В [docs/MT/trading_strategy.md](../MT/trading_strategy.md) уточнена инструкция по тесту и исправлен псевдокод `MAIN()`, чтобы документация совпадала с реальным порядком вызовов.
 - Из уже замороженного победителя выпущен предфильтрованный `ml_signals.csv` для тестера и рабочего каталога MT4:
   - `MT/tester/files/ml_signals.csv`
   - `MT/MQL4/Files/ml_signals.csv`

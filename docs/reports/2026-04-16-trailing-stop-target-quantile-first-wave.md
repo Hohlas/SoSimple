@@ -30,7 +30,7 @@
 ## Verification
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest \
+.venv/bin/python -m pytest \
   tests/test_trailing_stop_target_quantile_task.py \
   tests/test_trailing_stop_target_quantile_model.py \
   tests/test_benchmark_trailing_stop_target_quantile.py \
@@ -41,7 +41,7 @@
 Focused Task 3 regression suite after benchmark hardening:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest \
+.venv/bin/python -m pytest \
   tests/test_benchmark_trailing_stop_target_quantile.py \
   tests/test_run_trailing_stop_target_quantile.py -q
 # 12 passed

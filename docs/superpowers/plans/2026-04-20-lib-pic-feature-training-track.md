@@ -33,7 +33,7 @@ Expected behavior:
 - [x] **Step 2: Run red test**
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_take_skip_lib_pic_feature_matrix.py::test_take_skip_dual_stream_model_outputs_logits -q
+.venv/bin/python -m pytest tests/test_take_skip_lib_pic_feature_matrix.py::test_take_skip_dual_stream_model_outputs_logits -q
 ```
 
 Expected: fails with missing module/model.
@@ -52,7 +52,7 @@ Use the same sequence encoder pattern as `EntryPathDualStreamTransformer`, but a
 - [x] **Step 4: Run green test**
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_take_skip_lib_pic_feature_matrix.py::test_take_skip_dual_stream_model_outputs_logits -q
+.venv/bin/python -m pytest tests/test_take_skip_lib_pic_feature_matrix.py::test_take_skip_dual_stream_model_outputs_logits -q
 ```
 
 Expected: pass.
@@ -70,7 +70,7 @@ Test behavior:
 - [x] **Step 2: Run red test**
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_take_skip_lib_pic_feature_matrix.py::test_build_feature_dataset_uses_profile_and_targets -q
+.venv/bin/python -m pytest tests/test_take_skip_lib_pic_feature_matrix.py::test_build_feature_dataset_uses_profile_and_targets -q
 ```
 
 Expected: fails with missing function.
@@ -88,7 +88,7 @@ In `ML/run_take_skip_lib_pic_feature_matrix.py`:
 - [x] **Step 4: Run green test**
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_take_skip_lib_pic_feature_matrix.py::test_build_feature_dataset_uses_profile_and_targets -q
+.venv/bin/python -m pytest tests/test_take_skip_lib_pic_feature_matrix.py::test_build_feature_dataset_uses_profile_and_targets -q
 ```
 
 Expected: pass.
@@ -106,7 +106,7 @@ Test behavior:
 - [x] **Step 2: Run red test**
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_take_skip_lib_pic_feature_matrix.py::test_run_single_config_writes_summary_and_exports -q
+.venv/bin/python -m pytest tests/test_take_skip_lib_pic_feature_matrix.py::test_run_single_config_writes_summary_and_exports -q
 ```
 
 Expected: fails with missing runner.
@@ -116,7 +116,7 @@ Expected: fails with missing runner.
 Create CLI:
 
 ```bash
-MPLCONFIGDIR=/tmp/matplotlib /home/hohla/git/SoSimple/.venv/bin/python \
+MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python \
   -m ML.run_take_skip_lib_pic_feature_matrix \
   --output-dir ML/reports/take_skip_lib_pic_feature_matrix \
   --feature-profiles baseline_clean baseline_clean_path baseline_clean_geometry_path \
@@ -138,7 +138,7 @@ Runner must:
 - [x] **Step 4: Run green tests**
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_take_skip_lib_pic_feature_matrix.py -q
+.venv/bin/python -m pytest tests/test_take_skip_lib_pic_feature_matrix.py -q
 ```
 
 Expected: all tests pass.
@@ -151,7 +151,7 @@ Expected: all tests pass.
 - [x] Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_take_skip_lib_pic_feature_matrix.py tests/test_take_skip_trailing_stop_v2_task.py -q
+.venv/bin/python -m pytest tests/test_take_skip_lib_pic_feature_matrix.py tests/test_take_skip_trailing_stop_v2_task.py -q
 ```
 
 - [ ] Commit implementation.

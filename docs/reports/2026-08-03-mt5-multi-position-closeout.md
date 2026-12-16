@@ -49,7 +49,7 @@ Scope: только `iSignal == 3` (`ML_TRADE`, `MT5_DiagnosticExecutor=true`).
 | 6 | «усиление A5 фактически не проверяет компакцию» (ветка `or "close_logged"`) | PASS | assertion ужесточён до `assert "MT5_TrackedPositionCount--" in ml_signal` (коммит `278ab99`) |
 | 7 | «Task 8 Step 2: строка для замены цитируется неточно» («not a bug refactoring plan» vs фактическая русская формулировка) | PASS | использована точная цитата `docs/reports/2026-08-02-mt5-multi-position-probe.md:158` на момент коммита `1351e48` (версия аудита closeout-плана); заменено на «blocking gap in multi-position lifecycle coverage» (коммит `e9f0089`) |
 | 8 | «мелкий сдвиг номеров строк `INPUT.mqh`» (16-27, а не 18-32) | CLOSED/NOTED | документационное замечание; кодовых изменений не требует |
-| 9 | «где физически искать `ambiguous_fills_in_window`» | PASS | путь зафиксирован: `/home/hohla/.mt5/drive_c/Program Files/MetaTrader 5/Tester/logs/<дата>.log` и `.../Tester/Agent-127.0.0.1-3000/logs/<дата>.log`; grep по обоим журналам → 0 совпадений |
+| 9 | «где физически искать `ambiguous_fills_in_window`» | PASS | путь зафиксирован: `~/.mt5/drive_c/Program Files/MetaTrader 5/Tester/logs/<дата>.log` и `.../Tester/Agent-127.0.0.1-3000/logs/<дата>.log`; grep по обоим журналам → 0 совпадений |
 | 10 | «воспроизводимость ссылок на `docs/superpowers/audit.md`» | PASS | в данном отчёте каждая строка таблицы содержит цитату, а в Related Materials — SHA коммитов с версиями audit.md |
 
 Пункты прежнего аудита, встроенные в текст closeout-плана под идентификаторами
@@ -104,7 +104,7 @@ U2/U4/U5, V1-V3, A2/A4/A5/A6/A8/A10/A13/A14, закрыты самой реал�
 
 ## Verification
 
-Все команды выполнялись из `/home/hohla/git/SoSimple`.
+Все команды выполнялись из `~/git/SoSimple`.
 
 ```bash
 ./.venv/bin/python -m pytest tests/test_mt5_mql5_multiposition_contract.py tests/test_mt5_batch_runtime_contract.py tests/test_parse_mt5_execution_report.py tests/test_mt5_signal_executor_schema.py -q
@@ -115,9 +115,9 @@ rg -n "\(int\)OrderTicket\(\)|\(int\)Pos\[|\(int\)ticket|\(int\)MT5_" MT/MQL5/In
 # → пусто (остаток только в комментарии)
 rg -n "MT5_TrackedMagic|MT5_TrackedTicket|MT5_TrackedIdx|MT5_TrackedOpenLogged" MT/MQL5/Include/
 # → пусто
-WINEPREFIX=/home/hohla/.mt5 xvfb-run -a wine \
-  '/home/hohla/.mt5/drive_c/Program Files/MetaTrader 5/MetaEditor64.exe' \
-  /compile:'/home/hohla/git/SoSimple/MT/MQL5/Experts/$o$imple.mq5' \
+WINEPREFIX=~/.mt5 xvfb-run -a wine \
+  '~/.mt5/drive_c/Program Files/MetaTrader 5/MetaEditor64.exe' \
+  /compile:'MT/MQL5/Experts/$o$imple.mq5' \
   /log:'/tmp/sosimple_mt5_compile_closeout.log'
 iconv -f UTF-16LE -t UTF-8 /tmp/sosimple_mt5_compile_closeout.log | tail -n 2
 # → Result: 0 errors, 0 warnings, 5515 ms elapsed, cpu='X64 Regular'

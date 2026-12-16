@@ -32,7 +32,7 @@
 ## Verification
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest \
+.venv/bin/python -m pytest \
   tests/test_trailing_stop_target_labels.py \
   tests/test_trailing_stop_target_task.py \
   tests/test_benchmark_trailing_stop_target.py \
@@ -43,10 +43,10 @@
 Дополнительно после фикса `seq_len` override:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_trailing_stop_target_task.py -q
+.venv/bin/python -m pytest tests/test_trailing_stop_target_task.py -q
 # 8 passed
 
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_run_trailing_stop_target_matrix.py -q
+.venv/bin/python -m pytest tests/test_run_trailing_stop_target_matrix.py -q
 # 5 passed
 ```
 

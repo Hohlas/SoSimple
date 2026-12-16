@@ -42,13 +42,13 @@
 
 ```bash
 # компиляция
-WINEPREFIX=/home/hohla/.mt5 xvfb-run -a wine \
-  '/home/hohla/.mt5/drive_c/Program Files/MetaTrader 5/MetaEditor64.exe' \
-  /compile:'/home/hohla/git/SoSimple/MT/MQL5/Experts/$o$imple.mq5' \
+WINEPREFIX=~/.mt5 xvfb-run -a wine \
+  '~/.mt5/drive_c/Program Files/MetaTrader 5/MetaEditor64.exe' \
+  /compile:'MT/MQL5/Experts/$o$imple.mq5' \
   /log:'/tmp/sosimple_mt5_compile.log'
 # полный прогон
-WINEPREFIX=/home/hohla/.mt5 xvfb-run -a wine \
-  '/home/hohla/.mt5/drive_c/Program Files/MetaTrader 5/terminal64.exe' \
+WINEPREFIX=~/.mt5 xvfb-run -a wine \
+  '~/.mt5/drive_c/Program Files/MetaTrader 5/terminal64.exe' \
   '/config:C:\mt5_tx_full.ini'
 # парсинг + reconciliation
 ./.venv/bin/python -m ML.baseline.parse_mt5_execution_report \

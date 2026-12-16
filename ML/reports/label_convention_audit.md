@@ -77,7 +77,7 @@
 ## Verification
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_triple_barrier_mt4_execution.py tests/test_triple_barrier_first_touch.py tests/test_triple_barrier_calibration.py tests/test_triple_barrier_training.py tests/test_signal_tracer_tb.py tests/test_generate_signals_research.py tests/test_tb_label_invariants.py -q
+.venv/bin/python -m pytest tests/test_triple_barrier_mt4_execution.py tests/test_triple_barrier_first_touch.py tests/test_triple_barrier_calibration.py tests/test_triple_barrier_training.py tests/test_signal_tracer_tb.py tests/test_generate_signals_research.py tests/test_tb_label_invariants.py -q
 # 18 passed
 ```
 

@@ -10,7 +10,7 @@
 
 ## Global Constraints
 
-- Work from repository root `/home/hohla/git/SoSimple`.
+- Work from repository root `~/git/SoSimple`.
 - Use `./.venv/bin/python` for Python commands.
 - CSV files in this project use `sep=";"`; read large CSVs with `nrows`, `usecols`, or `chunksize`.
 - Do not use `locked_test` for any selection, cutoff, feature, entry, exit, stop, spread, or PnL convention decision.

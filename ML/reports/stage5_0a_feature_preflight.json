@@ -16293,10 +16293,10 @@
     }
   },
   "artifacts": {
-    "json": "/home/hohla/git/SoSimple/ML/reports/stage5_0a_feature_preflight.json",
-    "stats_csv": "/home/hohla/git/SoSimple/ML/reports/stage5_0a_feature_stats_normalized.csv",
-    "summary_csv": "/home/hohla/git/SoSimple/ML/reports/stage5_0a_profile_summary.csv",
-    "per_position_csv": "/home/hohla/git/SoSimple/ML/reports/stage5_0a_feature_stats_per_position.csv"
+    "json": "ML/reports/stage5_0a_feature_preflight.json",
+    "stats_csv": "ML/reports/stage5_0a_feature_stats_normalized.csv",
+    "summary_csv": "ML/reports/stage5_0a_profile_summary.csv",
+    "per_position_csv": "ML/reports/stage5_0a_feature_stats_per_position.csv"
   },
   "decision_policy": {
     "selection_basis": "train and val_stop only",

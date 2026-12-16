@@ -109,7 +109,7 @@ def test_compute_variant_metrics_counts_pf():
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_quantile_execution_improvement.py -q
+.venv/bin/python -m pytest tests/test_benchmark_quantile_execution_improvement.py -q
 ```
 
 Expected: import failure because module does not exist yet.
@@ -175,7 +175,7 @@ def compute_variant_metrics(frame: pd.DataFrame) -> dict[str, Any]:
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_quantile_execution_improvement.py -q
+.venv/bin/python -m pytest tests/test_benchmark_quantile_execution_improvement.py -q
 ```
 
 Expected: `2 passed`.
@@ -225,7 +225,7 @@ def test_evaluate_variants_returns_one_row_per_variant():
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_quantile_execution_improvement.py::test_evaluate_variants_returns_one_row_per_variant -q
+.venv/bin/python -m pytest tests/test_benchmark_quantile_execution_improvement.py::test_evaluate_variants_returns_one_row_per_variant -q
 ```
 
 Expected: missing function.
@@ -248,7 +248,7 @@ def evaluate_variants(frame: pd.DataFrame, variants: list[str]) -> pd.DataFrame:
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_quantile_execution_improvement.py -q
+.venv/bin/python -m pytest tests/test_benchmark_quantile_execution_improvement.py -q
 ```
 
 Expected: all tests pass.
@@ -339,7 +339,7 @@ def test_main_writes_variant_artifacts(tmp_path: Path):
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_quantile_execution_improvement.py -q
+.venv/bin/python -m pytest tests/test_benchmark_quantile_execution_improvement.py -q
 ```
 
 Expected: missing functions.
@@ -385,7 +385,7 @@ Return:
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_quantile_execution_improvement.py -q
+.venv/bin/python -m pytest tests/test_benchmark_quantile_execution_improvement.py -q
 ```
 
 Expected: all tests pass.
@@ -413,7 +413,7 @@ git commit -m "quantile: add execution improvement cli"
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m ML.benchmark_quantile_execution_improvement \
+.venv/bin/python -m ML.benchmark_quantile_execution_improvement \
   --validation-predictions ML/reports/entry_path_v1_quantile_robustness/seed_007/entry_path_v1_quantile_validation_predictions.csv \
   --test-predictions ML/reports/entry_path_v1_quantile_robustness/seed_007/entry_path_v1_quantile_test_predictions.csv \
   --output-dir ML/reports/quantile_execution_improvement
@@ -510,7 +510,7 @@ No complex multi-condition logic.
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_quantile_execution_improvement.py -q
+.venv/bin/python -m pytest tests/test_benchmark_quantile_execution_improvement.py -q
 ```
 
 - [ ] **Step 5.5: Commit**
@@ -549,7 +549,7 @@ with the execution verdict and the practical next step.
 Ingest the new report into `wiki/research/execution-tracks.md`, update `wiki/index.md`, append `wiki/log.md`, then run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python wiki/wiki.py generate
+.venv/bin/python wiki/wiki.py generate
 ```
 
 - [ ] **Step 6.3: Final verification**
@@ -557,7 +557,7 @@ Ingest the new report into `wiki/research/execution-tracks.md`, update `wiki/ind
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_quantile_execution_improvement.py -q
+.venv/bin/python -m pytest tests/test_benchmark_quantile_execution_improvement.py -q
 ```
 
 Expected: all tests pass.

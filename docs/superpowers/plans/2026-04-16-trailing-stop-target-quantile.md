@@ -134,7 +134,7 @@ def test_quantile_model_returns_three_scalar_heads():
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest \
+.venv/bin/python -m pytest \
   tests/test_trailing_stop_target_quantile_task.py \
   tests/test_trailing_stop_target_quantile_model.py -q
 ```
@@ -261,7 +261,7 @@ class TrailingStopTargetQuantileTransformer(nn.Module):
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest \
+.venv/bin/python -m pytest \
   tests/test_trailing_stop_target_quantile_task.py \
   tests/test_trailing_stop_target_quantile_model.py -q
 ```
@@ -378,7 +378,7 @@ def test_generate_signals_exports_trailing_stop_quantile_columns(monkeypatch, tm
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest \
+.venv/bin/python -m pytest \
   tests/test_trailing_stop_target_quantile_task.py -q
 ```
 
@@ -485,7 +485,7 @@ if task == TRAILING_STOP_TARGET_QUANTILE_TARGET:
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest \
+.venv/bin/python -m pytest \
   tests/test_trailing_stop_target_quantile_task.py -q
 ```
 
@@ -599,7 +599,7 @@ def test_single_run_writes_summary_and_benchmark(monkeypatch, tmp_path):
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest \
+.venv/bin/python -m pytest \
   tests/test_benchmark_trailing_stop_target_quantile.py \
   tests/test_run_trailing_stop_target_quantile.py -q
 ```
@@ -710,7 +710,7 @@ def run_single_config(*, output_dir: Path, epochs: int, patience: int, batch_siz
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest \
+.venv/bin/python -m pytest \
   tests/test_benchmark_trailing_stop_target_quantile.py \
   tests/test_run_trailing_stop_target_quantile.py -q
 ```
@@ -740,7 +740,7 @@ git commit -m "ml: add trailing-stop quantile benchmark"
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest \
+.venv/bin/python -m pytest \
   tests/test_trailing_stop_target_quantile_task.py \
   tests/test_trailing_stop_target_quantile_model.py \
   tests/test_benchmark_trailing_stop_target_quantile.py \
@@ -754,7 +754,7 @@ Expected: PASS.
 Run:
 
 ```bash
-MPLCONFIGDIR=/tmp/matplotlib /home/hohla/git/SoSimple/.venv/bin/python \
+MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python \
   -m ML.run_trailing_stop_target_quantile \
   --output-dir ML/reports/trailing_stop_target_quantile \
   --epochs 3 \

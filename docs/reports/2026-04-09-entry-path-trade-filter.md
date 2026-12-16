@@ -18,20 +18,20 @@
 
 ## What Was Done
 
-- Добавлен новый модуль [ML/entry_path_trade_filter.py](/home/hohla/git/SoSimple/.worktrees/entry-path-trade-filter/ML/entry_path_trade_filter.py) с:
+- Добавлен новый модуль [ML/entry_path_trade_filter.py](../../ML/entry_path_trade_filter.py) с:
   - простым фильтром `A` по `pred_ret_24_dir_atr`;
   - составным фильтром `B` по `ret_*`, `fav/adv` и `path_6`;
   - расчётом `PF`, доли выигрышных сделок, средней прибыли в ATR, проверки по периодам и последовательной проверки.
-- Добавлен CLI-скрипт проверки [ML/benchmark_entry_path_trade_filter.py](/home/hohla/git/SoSimple/.worktrees/entry-path-trade-filter/ML/benchmark_entry_path_trade_filter.py), который:
+- Добавлен CLI-скрипт проверки [ML/benchmark_entry_path_trade_filter.py](../../ML/benchmark_entry_path_trade_filter.py), который:
   - подбирает порог только на validation;
   - замораживает правило;
   - применяет его на test без нового подбора.
-- Добавлены тесты [tests/test_entry_path_trade_filter.py](/home/hohla/git/SoSimple/.worktrees/entry-path-trade-filter/tests/test_entry_path_trade_filter.py).
-- В [ML/models/entry_path_transformer.py](/home/hohla/git/SoSimple/.worktrees/entry-path-trade-filter/ML/models/entry_path_transformer.py) сначала разделены последние блоки модели по головам `ret`, `path_reg`, `path_cls`.
+- Добавлены тесты [tests/test_entry_path_trade_filter.py](../../tests/test_entry_path_trade_filter.py).
+- В [ML/models/entry_path_transformer.py](../../ML/models/entry_path_transformer.py) сначала разделены последние блоки модели по головам `ret`, `path_reg`, `path_cls`.
 - Затем для `path_cls` добавлен отдельный проход по последовательности, чтобы эта голова смотрела не только на общий итоговый вектор, но и на форму временного ряда.
-- В [ML/entry_path_task.py](/home/hohla/git/SoSimple/.worktrees/entry-path-trade-filter/ML/entry_path_task.py) и [ML/train.py](/home/hohla/git/SoSimple/.worktrees/entry-path-trade-filter/ML/train.py) добавлены и уточнены active-only метрики для `path_6_class`.
+- В [ML/entry_path_task.py](../../ML/entry_path_task.py) и [ML/train.py](../../ML/train.py) добавлены и уточнены active-only метрики для `path_6_class`.
 - Выяснено, что без защитного правила скрипт проверки выбирает слишком маленький хвост сделок.
-- После этого правило выбора победителя в [ML/entry_path_trade_filter.py](/home/hohla/git/SoSimple/.worktrees/entry-path-trade-filter/ML/entry_path_trade_filter.py) ужесточено:
+- После этого правило выбора победителя в [ML/entry_path_trade_filter.py](../../ML/entry_path_trade_filter.py) ужесточено:
   - режимы с числом сделок меньше `30` не считаются рабочими, если есть более живые альтернативы;
   - нужен хотя бы `1` пригодный период, если такие режимы вообще есть.
 
@@ -58,10 +58,10 @@
 ## Verification
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_entry_path_trade_filter.py tests/test_entry_path_model.py tests/test_entry_path_training.py tests/test_entry_path_reports.py -q
-/home/hohla/git/SoSimple/.venv/bin/python -m ML.train --model transformer --task entry_path_v1 --epochs 5 --seed 42
-/home/hohla/git/SoSimple/.venv/bin/python -m ML.evaluate_test --task entry_path_v1 --checkpoint ML/checkpoints/transformer_entry_path_v1_best.pt
-/home/hohla/git/SoSimple/.venv/bin/python -m ML.benchmark_entry_path_trade_filter --validation-csv ML/reports/entry_path_v1_validation_predictions.csv --test-csv ML/reports/entry_path_test_predictions.csv --output-dir ML/reports --coverage-grid 0.05 0.075 0.10 0.125 0.15 0.20 0.25 0.30
+.venv/bin/python -m pytest tests/test_entry_path_trade_filter.py tests/test_entry_path_model.py tests/test_entry_path_training.py tests/test_entry_path_reports.py -q
+.venv/bin/python -m ML.train --model transformer --task entry_path_v1 --epochs 5 --seed 42
+.venv/bin/python -m ML.evaluate_test --task entry_path_v1 --checkpoint ML/checkpoints/transformer_entry_path_v1_best.pt
+.venv/bin/python -m ML.benchmark_entry_path_trade_filter --validation-csv ML/reports/entry_path_v1_validation_predictions.csv --test-csv ML/reports/entry_path_test_predictions.csv --output-dir ML/reports --coverage-grid 0.05 0.075 0.10 0.125 0.15 0.20 0.25 0.30
 ```
 
 Observed:

@@ -18,9 +18,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[3]
 OUT_DIR = ROOT / "ML/reports/fractal0_fixed11_retained_mt4_parity"
 RULE_ID = "rank05_time_only_linear_target_entry_avoid_sl_top30"
-HST_DIR = Path(
-    "/home/hohla/.mt4/drive_c/Program Files (x86)/MetaTrader 4/history/MetaQuotes-Demo"
-)
+HST_DIR = Path.home() / ".mt4/drive_c/Program Files (x86)/MetaTrader 4/history/MetaQuotes-Demo"
 
 
 FILES = {

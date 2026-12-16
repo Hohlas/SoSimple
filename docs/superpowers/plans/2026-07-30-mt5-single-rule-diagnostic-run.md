@@ -269,9 +269,9 @@ Expected: all six inputs are present. If any input is missing, stop this task an
 Run:
 
 ```bash
-WINEPREFIX=/home/hohla/.mt5 xvfb-run -a wine \
-  '/home/hohla/.mt5/drive_c/Program Files/MetaTrader 5/MetaEditor64.exe' \
-  /compile:'/home/hohla/git/SoSimple/MT/MQL5/Experts/$o$imple.mq5' \
+WINEPREFIX=~/.mt5 xvfb-run -a wine \
+  '~/.mt5/drive_c/Program Files/MetaTrader 5/MetaEditor64.exe' \
+  /compile:'MT/MQL5/Experts/$o$imple.mq5' \
   /log:'/tmp/sosimple_mt5_compile.log'
 ```
 

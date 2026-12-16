@@ -34,7 +34,7 @@ ML/reports/take_skip_lib_pic_selection/final_verdict.json
 ## Команда
 
 ```bash
-MPLCONFIGDIR=/tmp/matplotlib /home/hohla/git/SoSimple/.venv/bin/python \
+MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python \
   -m ML.benchmark_take_skip_lib_pic_selection \
   --validation-predictions ML/reports/take_skip_trailing_stop_v2_followup_tmp/seq50_exports/validation.csv \
   --test-predictions ML/reports/take_skip_trailing_stop_v2_followup_tmp/seq50_exports/test.csv \

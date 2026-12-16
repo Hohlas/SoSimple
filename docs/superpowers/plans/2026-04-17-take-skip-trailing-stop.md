@@ -84,7 +84,7 @@ def test_trailing_stop_target_columns_cover_expanded_grid():
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest \
+.venv/bin/python -m pytest \
   tests/test_trailing_stop_target_labels.py \
   tests/test_trailing_stop_target_task.py -q
 ```
@@ -129,7 +129,7 @@ TRAILING_STOP_TARGET_COLUMNS = [
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest \
+.venv/bin/python -m pytest \
   tests/test_trailing_stop_target_labels.py \
   tests/test_trailing_stop_target_task.py -q
 ```
@@ -283,7 +283,7 @@ def test_compute_take_skip_metrics_reports_positive_rates():
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_take_skip_trailing_stop_task.py -q
+.venv/bin/python -m pytest tests/test_take_skip_trailing_stop_task.py -q
 ```
 
 Expected: FAIL because `ML/take_skip_trailing_stop_task.py` does not exist.
@@ -371,7 +371,7 @@ def compute_take_skip_metrics(y_true: np.ndarray, y_prob: np.ndarray) -> dict[st
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_take_skip_trailing_stop_task.py -q
+.venv/bin/python -m pytest tests/test_take_skip_trailing_stop_task.py -q
 ```
 
 Expected: PASS.
@@ -418,7 +418,7 @@ If `RESEARCH_EXPORT_TASKS` does not exist yet, Task 3 must create it as a small 
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_take_skip_trailing_stop_task.py -q
+.venv/bin/python -m pytest tests/test_take_skip_trailing_stop_task.py -q
 ```
 
 Expected: FAIL because the new task is not registered.
@@ -597,7 +597,7 @@ Use `build_take_skip_export_frame()`.
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_take_skip_trailing_stop_task.py -q
+.venv/bin/python -m pytest tests/test_take_skip_trailing_stop_task.py -q
 ```
 
 Expected: PASS.
@@ -730,7 +730,7 @@ def test_run_benchmark_selects_on_validation_and_freezes_to_test(tmp_path):
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_take_skip_trailing_stop.py -q
+.venv/bin/python -m pytest tests/test_benchmark_take_skip_trailing_stop.py -q
 ```
 
 Expected: FAIL because benchmark module does not exist.
@@ -779,7 +779,7 @@ eligible.sort_values(
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_take_skip_trailing_stop.py -q
+.venv/bin/python -m pytest tests/test_benchmark_take_skip_trailing_stop.py -q
 ```
 
 Expected: PASS.
@@ -919,7 +919,7 @@ def test_single_config_fails_when_checkpoint_missing(monkeypatch, tmp_path):
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_run_take_skip_trailing_stop_matrix.py -q
+.venv/bin/python -m pytest tests/test_run_take_skip_trailing_stop_matrix.py -q
 ```
 
 Expected: FAIL because runner does not exist.
@@ -1037,7 +1037,7 @@ MPLCONFIGDIR=/tmp/matplotlib /path/to/.venv/bin/python \
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest \
+.venv/bin/python -m pytest \
   tests/test_take_skip_trailing_stop_task.py \
   tests/test_benchmark_take_skip_trailing_stop.py \
   tests/test_run_take_skip_trailing_stop_matrix.py -q
@@ -1050,7 +1050,7 @@ Expected: PASS.
 Run:
 
 ```bash
-MPLCONFIGDIR=/tmp/matplotlib /home/hohla/git/SoSimple/.venv/bin/python \
+MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python \
   -m ML.run_take_skip_trailing_stop_matrix \
   --output-dir ML/reports/take_skip_trailing_stop_matrix_smoke \
   --seq-lens 20 \
@@ -1089,7 +1089,7 @@ git commit -m "ml: add take-skip trailing-stop matrix runner"
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest \
+.venv/bin/python -m pytest \
   tests/test_trailing_stop_target_labels.py \
   tests/test_trailing_stop_target_task.py \
   tests/test_take_skip_trailing_stop_task.py \

@@ -156,7 +156,7 @@ Create `docs/reports/2026-04-01-signal-research-variant-2.md` by adapting the ex
 Run:
 
 ```bash
-cd /home/hohla/git/SoSimple && ls docs/reports && sed -n '1,80p' docs/reports/README.md && sed -n '1,120p' docs/reports/2026-04-01-signal-research-variant-2.md
+cd ~/git/SoSimple && ls docs/reports && sed -n '1,80p' docs/reports/README.md && sed -n '1,120p' docs/reports/2026-04-01-signal-research-variant-2.md
 ```
 
 Expected:
@@ -213,7 +213,7 @@ If the old ad hoc findings file is still worth keeping, leave it referenced from
 Run:
 
 ```bash
-cd /home/hohla/git/SoSimple && rg -n "docs/reports|Подробный отчёт|git commit|CONTEXT_HANDOFF|.claude/memory" AGENTS.md CHANGELOG.md
+cd ~/git/SoSimple && rg -n "docs/reports|Подробный отчёт|git commit|CONTEXT_HANDOFF|.claude/memory" AGENTS.md CHANGELOG.md
 ```
 
 Expected:
@@ -312,7 +312,7 @@ Replace the old git rule with:
 Run:
 
 ```bash
-cd /home/hohla/git/SoSimple && sed -n '1,120p' CONTEXT_HANDOFF.md && sed -n '1,120p' .claude/memory/MEMORY.md && sed -n '1,220p' .claude/memory/project_ml_status.md && sed -n '1,120p' .claude/memory/feedback_ml_approach.md
+cd ~/git/SoSimple && sed -n '1,120p' CONTEXT_HANDOFF.md && sed -n '1,120p' .claude/memory/MEMORY.md && sed -n '1,220p' .claude/memory/project_ml_status.md && sed -n '1,120p' .claude/memory/feedback_ml_approach.md
 ```
 
 Expected:
@@ -379,7 +379,7 @@ The skill body should include:
 Run:
 
 ```bash
-cd /home/hohla/git/SoSimple && sed -n '1,220p' .codex/skills/stage-reporting/SKILL.md
+cd ~/git/SoSimple && sed -n '1,220p' .codex/skills/stage-reporting/SKILL.md
 ```
 
 Expected:
@@ -407,7 +407,7 @@ Expected:
 Run:
 
 ```bash
-cd /home/hohla/git/SoSimple && rg -n "docs/reports|stage-reporting|Current Stage|Latest Report|Подробный отчёт|git push|закрыть этап" AGENTS.md CHANGELOG.md CONTEXT_HANDOFF.md .claude/memory .codex/skills docs/reports
+cd ~/git/SoSimple && rg -n "docs/reports|stage-reporting|Current Stage|Latest Report|Подробный отчёт|git push|закрыть этап" AGENTS.md CHANGELOG.md CONTEXT_HANDOFF.md .claude/memory .codex/skills docs/reports
 ```
 
 Expected:
@@ -420,7 +420,7 @@ Expected:
 Run:
 
 ```bash
-cd /home/hohla/git/SoSimple && git diff -- AGENTS.md CHANGELOG.md CONTEXT_HANDOFF.md .claude/memory docs/reports .codex/skills/stage-reporting
+cd ~/git/SoSimple && git diff -- AGENTS.md CHANGELOG.md CONTEXT_HANDOFF.md .claude/memory docs/reports .codex/skills/stage-reporting
 ```
 
 Expected:

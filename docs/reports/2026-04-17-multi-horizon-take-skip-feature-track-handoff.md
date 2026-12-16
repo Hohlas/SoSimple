@@ -58,26 +58,26 @@
 ## Verification
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_trailing_stop_target_labels.py -q
+.venv/bin/python -m pytest tests/test_trailing_stop_target_labels.py -q
 # 8 passed
 
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_multi_scale_fractal_features.py -q
+.venv/bin/python -m pytest tests/test_multi_scale_fractal_features.py -q
 # 4 passed
 
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_take_skip_trailing_stop_v2_task.py -q
+.venv/bin/python -m pytest tests/test_take_skip_trailing_stop_v2_task.py -q
 # 11 passed
 
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_take_skip_trailing_stop_v2.py -q
+.venv/bin/python -m pytest tests/test_benchmark_take_skip_trailing_stop_v2.py -q
 # 5 passed
 
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest \
+.venv/bin/python -m pytest \
   tests/test_multi_scale_fractal_features.py \
   tests/test_take_skip_trailing_stop_v2_task.py \
   tests/test_benchmark_take_skip_trailing_stop_v2.py \
   tests/test_run_take_skip_trailing_stop_v2_matrix.py -q
 # 23 passed
 
-MPLCONFIGDIR=/tmp/matplotlib /home/hohla/git/SoSimple/.venv/bin/python \
+MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python \
   -m ML.run_take_skip_trailing_stop_v2_matrix \
   --output-dir ML/reports/take_skip_trailing_stop_v2_matrix_smoke \
   --seq-lens 20 \
@@ -154,7 +154,7 @@ Frozen test check:
 Запустить полный bounded matrix на сервере:
 
 ```bash
-MPLCONFIGDIR=/tmp/matplotlib /home/hohla/git/SoSimple/.venv/bin/python \
+MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python \
   -m ML.run_take_skip_trailing_stop_v2_matrix \
   --output-dir ML/reports/take_skip_trailing_stop_v2_matrix \
   --seq-lens 20 50 100 \

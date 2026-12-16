@@ -590,12 +590,12 @@
     "input_artifacts": [
       {
         "id": "movement_freeze_json",
-        "path": "/home/hohla/git/SoSimple/ML/reports/entry_based_movement_filter_freeze.json",
+        "path": "ML/reports/entry_based_movement_filter_freeze.json",
         "sha256": "52c3340150dde391e94db3d9023150275d94777ac76da6647505b4741155abaa"
       },
       {
         "id": "ohlc",
-        "path": "/home/hohla/git/SoSimple/DATA/XAUUSD_H1_OHLC.csv",
+        "path": "DATA/XAUUSD_H1_OHLC.csv",
         "sha256": "4bf7a23ab79f41824713fa881078d06fb84fd7c484b2840c3cdec0bfdfda5aff",
         "columns": [
           "time",
@@ -609,7 +609,7 @@
       },
       {
         "id": "train_core",
-        "path": "/home/hohla/git/SoSimple/DATA/Nero_XAUUSD_train_labeled.csv",
+        "path": "DATA/Nero_XAUUSD_train_labeled.csv",
         "sha256": "5cc0c1180d96966ac08c4832947be6b2770f1d14b0b572a4f63f0f28b3e49b62",
         "columns": [
           "time",
@@ -796,7 +796,7 @@
       },
       {
         "id": "validation",
-        "path": "/home/hohla/git/SoSimple/DATA/Nero_XAUUSD_validation_labeled.csv",
+        "path": "DATA/Nero_XAUUSD_validation_labeled.csv",
         "sha256": "f31d54f8e47b29675cbd21f78f457ee4b135936480698baac54180c5a83f14fd",
         "columns": [
           "time",
@@ -983,7 +983,7 @@
       },
       {
         "id": "movement_freeze_scores",
-        "path": "/home/hohla/git/SoSimple/ML/reports/entry_based_movement_filter_freeze_scores.csv",
+        "path": "ML/reports/entry_based_movement_filter_freeze_scores.csv",
         "sha256": "385dc1c125e9b2ba9ec9a278e4a56f60fe3f2c10a66a425ff92fd5b9cb105eae",
         "columns": [
           "split",
@@ -997,7 +997,7 @@
       },
       {
         "id": "execution_ohlc",
-        "path": "/home/hohla/git/SoSimple/MT/MQL4/Files/XAUUSD_M5_OHLC.csv",
+        "path": "MT/MQL4/Files/XAUUSD_M5_OHLC.csv",
         "sha256": "504666ce286b27f3ae61679d5e722a629a0d8662d93a428c4f8dd5e6b2ce4f60",
         "columns": [
           "time",
@@ -1030,16 +1030,16 @@
       "execution_ohlc": ";"
     },
     "stop_grid_artifact": {
-      "path": "/home/hohla/git/SoSimple/ML/reports/fractal0_stop_grid_m5.json",
+      "path": "ML/reports/fractal0_stop_grid_m5.json",
       "sha256": "20e6931a1b47d7d2fe3c5455e698d8bb3160bd570a418a35a0a0ea083358e0b6"
     }
   },
   "artifacts": {
-    "summary_csv": "/home/hohla/git/SoSimple/ML/reports/fractal0_entry_quality_filter_summary.csv",
-    "trades_csv": "/home/hohla/git/SoSimple/ML/reports/fractal0_entry_quality_filter_trades.csv",
-    "scores_csv": "/home/hohla/git/SoSimple/ML/reports/fractal0_entry_quality_filter_scores.csv",
-    "yearly_csv": "/home/hohla/git/SoSimple/ML/reports/fractal0_entry_quality_filter_yearly.csv",
-    "score_diagnostics_csv": "/home/hohla/git/SoSimple/ML/reports/fractal0_entry_quality_filter_score_diagnostics.csv",
-    "permutation_csv": "/home/hohla/git/SoSimple/ML/reports/fractal0_entry_quality_filter_permutation.csv"
+    "summary_csv": "ML/reports/fractal0_entry_quality_filter_summary.csv",
+    "trades_csv": "ML/reports/fractal0_entry_quality_filter_trades.csv",
+    "scores_csv": "ML/reports/fractal0_entry_quality_filter_scores.csv",
+    "yearly_csv": "ML/reports/fractal0_entry_quality_filter_yearly.csv",
+    "score_diagnostics_csv": "ML/reports/fractal0_entry_quality_filter_score_diagnostics.csv",
+    "permutation_csv": "ML/reports/fractal0_entry_quality_filter_permutation.csv"
   }
 }

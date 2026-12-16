@@ -24547,8 +24547,8 @@
       "missing_policy": "missing indicators are schema columns, not split-dependent columns; no silent missing-as-real-zero",
       "padding_policy": "padded fractal token fields remain 0.0 and are excluded from scaler fit by fractalN_present"
     },
-    "normalization_config_json": "/home/hohla/git/SoSimple/ML/reports/fractal0_rich_entry_quality_normalized_normalization_config.json",
-    "normalized_feature_distribution_audit_csv": "/home/hohla/git/SoSimple/ML/reports/fractal0_rich_entry_quality_normalized_normalized_feature_distribution_audit.csv",
+    "normalization_config_json": "ML/reports/fractal0_rich_entry_quality_normalized_normalization_config.json",
+    "normalized_feature_distribution_audit_csv": "ML/reports/fractal0_rich_entry_quality_normalized_normalized_feature_distribution_audit.csv",
     "normalized_feature_distribution_flag_counts": {
       "PASS": 6072,
       "WARNING": 6990

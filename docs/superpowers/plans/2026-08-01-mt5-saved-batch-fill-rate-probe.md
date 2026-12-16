@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- Work from repository root `/home/hohla/git/SoSimple`.
+- Work from repository root `~/git/SoSimple`.
 - Use `./.venv/bin/python` for Python commands.
 - Read `docs/methodology/README.md` first, then only the relevant methodology files listed below.
 - Use only current saved batch artifacts; do not rerun MT5 tester in this plan.

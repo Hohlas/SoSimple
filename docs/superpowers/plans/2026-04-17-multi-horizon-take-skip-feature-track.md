@@ -98,7 +98,7 @@ expected = [
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_trailing_stop_target_labels.py -q
+.venv/bin/python -m pytest tests/test_trailing_stop_target_labels.py -q
 ```
 
 Expected: FAIL because only old horizon/grid columns exist.
@@ -134,7 +134,7 @@ for horizon in TRAILING_STOP_HORIZONS:
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_trailing_stop_target_labels.py -q
+.venv/bin/python -m pytest tests/test_trailing_stop_target_labels.py -q
 ```
 
 Expected: PASS.
@@ -180,7 +180,7 @@ assert np.isfinite(summary).all()
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_multi_scale_fractal_features.py -q
+.venv/bin/python -m pytest tests/test_multi_scale_fractal_features.py -q
 ```
 
 Expected: FAIL because module does not exist.
@@ -207,7 +207,7 @@ Keep implementation deterministic and finite-safe.
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_multi_scale_fractal_features.py -q
+.venv/bin/python -m pytest tests/test_multi_scale_fractal_features.py -q
 ```
 
 Expected: PASS.
@@ -251,7 +251,7 @@ Also test:
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_take_skip_trailing_stop_v2_task.py -q
+.venv/bin/python -m pytest tests/test_take_skip_trailing_stop_v2_task.py -q
 ```
 
 Expected: FAIL because module does not exist.
@@ -278,7 +278,7 @@ Metrics contract:
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_take_skip_trailing_stop_v2_task.py -q
+.venv/bin/python -m pytest tests/test_take_skip_trailing_stop_v2_task.py -q
 ```
 
 Expected: PASS.
@@ -314,7 +314,7 @@ Add assertions that:
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_take_skip_trailing_stop_v2_task.py -q
+.venv/bin/python -m pytest tests/test_take_skip_trailing_stop_v2_task.py -q
 ```
 
 Expected: FAIL because the stack does not know the new task.
@@ -344,7 +344,7 @@ In `ML/evaluate_test.py` and `API/generate_signals.py`:
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest \
+.venv/bin/python -m pytest \
   tests/test_multi_scale_fractal_features.py \
   tests/test_take_skip_trailing_stop_v2_task.py -q
 ```
@@ -383,7 +383,7 @@ Cover:
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_take_skip_trailing_stop_v2.py -q
+.venv/bin/python -m pytest tests/test_benchmark_take_skip_trailing_stop_v2.py -q
 ```
 
 Expected: FAIL because module does not exist.
@@ -414,7 +414,7 @@ DEFAULT_TOP_K = (0.005, 0.01, 0.02, 0.03, 0.05, 0.075, 0.10)
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_take_skip_trailing_stop_v2.py -q
+.venv/bin/python -m pytest tests/test_benchmark_take_skip_trailing_stop_v2.py -q
 ```
 
 Expected: PASS.
@@ -452,7 +452,7 @@ Cover:
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_run_take_skip_trailing_stop_v2_matrix.py -q
+.venv/bin/python -m pytest tests/test_run_take_skip_trailing_stop_v2_matrix.py -q
 ```
 
 Expected: FAIL because runner does not exist.
@@ -485,7 +485,7 @@ Runner responsibilities:
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_run_take_skip_trailing_stop_v2_matrix.py -q
+.venv/bin/python -m pytest tests/test_run_take_skip_trailing_stop_v2_matrix.py -q
 ```
 
 Expected: PASS.
@@ -495,7 +495,7 @@ Expected: PASS.
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest \
+.venv/bin/python -m pytest \
   tests/test_multi_scale_fractal_features.py \
   tests/test_take_skip_trailing_stop_v2_task.py \
   tests/test_benchmark_take_skip_trailing_stop_v2.py \
@@ -509,7 +509,7 @@ Expected: PASS.
 Run:
 
 ```bash
-MPLCONFIGDIR=/tmp/matplotlib /home/hohla/git/SoSimple/.venv/bin/python \
+MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python \
   -m ML.run_take_skip_trailing_stop_v2_matrix \
   --output-dir ML/reports/take_skip_trailing_stop_v2_matrix_smoke \
   --seq-lens 20 \

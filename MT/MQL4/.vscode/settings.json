@@ -28,6 +28,6 @@
     },
     "editor.tabSize": 3,
     "C_Cpp.default.forcedInclude": [
-        "/home/hohla/.vscode/extensions/l-i-v.mql-tools-2.2.0/data/mql4_en.mqh"
+        "~/.vscode/extensions/l-i-v.mql-tools-2.2.0/data/mql4_en.mqh"
     ]
 }

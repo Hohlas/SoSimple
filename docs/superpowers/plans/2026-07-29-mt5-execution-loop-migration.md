@@ -138,8 +138,8 @@ Create `ML/reports/mt5_execution_loop/mt5_environment_manifest.json` with this s
 {
   "status": "DIAGNOSTIC_ONLY",
   "mt5_source_root": "MT/MQL5",
-  "mt5_terminal_executable_path": "/home/hohla/.mt5/drive_c/Program Files/MetaTrader 5/terminal64.exe",
-  "mt5_metaeditor_executable_path": "/home/hohla/.mt5/drive_c/Program Files/MetaTrader 5/MetaEditor64.exe",
+  "mt5_terminal_executable_path": "~/.mt5/drive_c/Program Files/MetaTrader 5/terminal64.exe",
+  "mt5_metaeditor_executable_path": "~/.mt5/drive_c/Program Files/MetaTrader 5/MetaEditor64.exe",
   "mt5_compile_log": "/tmp/sosimple_mt5_compile.log",
   "agent_can_run_mt5_tester": false,
   "manual_user_run_required": true,
@@ -187,8 +187,8 @@ Create `docs/reports/2026-07-29-mt5-feasibility.md`:
 
 ## Unknowns
 
-- MT5 terminal path is known: `/home/hohla/.mt5/drive_c/Program Files/MetaTrader 5/terminal64.exe`.
-- MetaEditor path is known: `/home/hohla/.mt5/drive_c/Program Files/MetaTrader 5/MetaEditor64.exe`.
+- MT5 terminal path is known: `~/.mt5/drive_c/Program Files/MetaTrader 5/terminal64.exe`.
+- MetaEditor path is known: `~/.mt5/drive_c/Program Files/MetaTrader 5/MetaEditor64.exe`.
 - Automated tester launch is unknown.
 - ONNX/model execution path is unknown.
 - Compile status of existing `$o$imple.mq5` must be checked with the `13b` MetaEditor command before tester run.
@@ -1070,9 +1070,9 @@ Use this logger only in diagnostic path first. Do not rewrite all order code in 
 Run the MetaEditor compile check from `docs/methodology/13b-mt5-execution-parity.md`:
 
 ```bash
-WINEPREFIX=/home/hohla/.mt5 xvfb-run -a wine \
-  '/home/hohla/.mt5/drive_c/Program Files/MetaTrader 5/MetaEditor64.exe' \
-  /compile:'/home/hohla/git/SoSimple/MT/MQL5/Experts/$o$imple.mq5' \
+WINEPREFIX=~/.mt5 xvfb-run -a wine \
+  '~/.mt5/drive_c/Program Files/MetaTrader 5/MetaEditor64.exe' \
+  /compile:'MT/MQL5/Experts/$o$imple.mq5' \
   /log:'/tmp/sosimple_mt5_compile.log'
 iconv -f UTF-16LE -t UTF-8 /tmp/sosimple_mt5_compile.log | tail -n 20
 ```
@@ -1790,9 +1790,9 @@ All MT5 prototype Python tests pass.
 Compile MQL5 after any `.mq5/.mqh` changes:
 
 ```bash
-WINEPREFIX=/home/hohla/.mt5 xvfb-run -a wine \
-  '/home/hohla/.mt5/drive_c/Program Files/MetaTrader 5/MetaEditor64.exe' \
-  /compile:'/home/hohla/git/SoSimple/MT/MQL5/Experts/$o$imple.mq5' \
+WINEPREFIX=~/.mt5 xvfb-run -a wine \
+  '~/.mt5/drive_c/Program Files/MetaTrader 5/MetaEditor64.exe' \
+  /compile:'MT/MQL5/Experts/$o$imple.mq5' \
   /log:'/tmp/sosimple_mt5_compile.log'
 iconv -f UTF-16LE -t UTF-8 /tmp/sosimple_mt5_compile.log | tail -n 20
 stat -c '%y %n' MT/MQL5/Experts/'$o$imple.ex5'

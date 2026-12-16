@@ -21,12 +21,12 @@
 
 ## Unknowns
 
-- MT5 terminal path is known: `/home/hohla/.mt5/drive_c/Program Files/MetaTrader 5/terminal64.exe`.
-- MetaEditor path is known: `/home/hohla/.mt5/drive_c/Program Files/MetaTrader 5/MetaEditor64.exe`.
+- MT5 terminal path is known: `~/.mt5/drive_c/Program Files/MetaTrader 5/terminal64.exe`.
+- MetaEditor path is known: `~/.mt5/drive_c/Program Files/MetaTrader 5/MetaEditor64.exe`.
 - Automated tester launch by agent is not yet proven in this task; treat tester execution as a manual user step for now.
 - MT5 tester `Files` data path for signal/event exchange is not yet fixed and must be discovered from terminal runtime data.
 - ONNX or alternative local model-scoring path inside MT5 is not yet proven.
-- Methodology `13b` states terminal `MQL5` should be a symlink to repo `MT/MQL5`, but in the current environment `/home/hohla/.mt5/drive_c/Program Files/MetaTrader 5/MQL5` appears as a normal directory; compile was executed directly against the repo source path.
+- Methodology `13b` states terminal `MQL5` should be a symlink to repo `MT/MQL5`, but in the current environment `~/.mt5/drive_c/Program Files/MetaTrader 5/MQL5` appears as a normal directory; compile was executed directly against the repo source path.
 
 ## Decision
 

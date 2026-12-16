@@ -37,7 +37,7 @@
 
 ## Global Constraints
 
-- Work from repo root `/home/hohla/git/SoSimple`.
+- Work from repo root `~/git/SoSimple`.
 - Use `./.venv/bin/python` for Python.
 - Do NOT open `locked_test`. Do NOT select new winner/threshold/model.
 - Max verdict: `DIAGNOSTIC_ONLY`.
@@ -198,8 +198,8 @@ int FindPosIndexByTicket(int ticket) {
 - [ ] **Step 4: Compile test (raw structure)**
 
 ```bash
-WINEPREFIX=/home/hohla/.mt5 xvfb-run -a wine \
-  '/home/hohla/.mt5/drive_c/Program Files/MetaTrader 5/MetaEditor64.exe' \
+WINEPREFIX=~/.mt5 xvfb-run -a wine \
+  '~/.mt5/drive_c/Program Files/MetaTrader 5/MetaEditor64.exe' \
   /compile:'.../Experts/$o$imple.mq5' \
   /log:'/tmp/sosimple_mt5_compose.log'
 iconv -f UTF-16LE -t UTF-8 /tmp/sosimple_mt5_compose.log | tail -n 20

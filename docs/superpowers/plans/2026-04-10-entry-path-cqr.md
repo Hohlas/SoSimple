@@ -102,7 +102,7 @@ def test_lb_and_width_rules_return_boolean_masks():
 
 - [ ] **Step 2: Run the test to verify it fails**
 
-Run: `/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_entry_path_cqr.py -q`
+Run: `.venv/bin/python -m pytest tests/test_entry_path_cqr.py -q`
 
 Expected: FAIL with `ImportError`, because `ML/entry_path_cqr.py` does not exist yet.
 
@@ -213,7 +213,7 @@ def apply_width_rule(width, max_width: float) -> np.ndarray:
 
 - [ ] **Step 4: Run the focused test to verify it passes**
 
-Run: `/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_entry_path_cqr.py -q`
+Run: `.venv/bin/python -m pytest tests/test_entry_path_cqr.py -q`
 
 Expected: PASS for 4 tests.
 
@@ -338,7 +338,7 @@ def test_run_benchmark_writes_cqr_artifacts(tmp_path):
 
 - [ ] **Step 2: Run the test to verify it fails**
 
-Run: `/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_entry_path_cqr.py -q`
+Run: `.venv/bin/python -m pytest tests/test_entry_path_cqr.py -q`
 
 Expected: FAIL with missing `evaluate_candidate_grid`, `pick_best_cqr_candidate`, or `benchmark_entry_path_cqr`.
 
@@ -643,7 +643,7 @@ def run_benchmark(
 
 - [ ] **Step 5: Run the focused test to verify it passes**
 
-Run: `/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_entry_path_cqr.py -q`
+Run: `.venv/bin/python -m pytest tests/test_entry_path_cqr.py -q`
 
 Expected: PASS for 7 tests.
 
@@ -680,7 +680,7 @@ Expected: all 3 files exist.
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m ML.export_entry_path_predictions \
+.venv/bin/python -m ML.export_entry_path_predictions \
   --checkpoint ML/checkpoints/transformer_entry_path_v1_best.pt \
   --output-dir ML/reports \
   --splits train validation test \
@@ -694,7 +694,7 @@ Expected: three `✅` lines for `train`, `validation`, `test`.
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m ML.benchmark_entry_path_cqr \
+.venv/bin/python -m ML.benchmark_entry_path_cqr \
   --train-csv ML/reports/entry_path_v1_train_predictions.csv \
   --validation-csv ML/reports/entry_path_v1_validation_predictions.csv \
   --test-csv ML/reports/entry_path_test_predictions.csv \
@@ -724,7 +724,7 @@ Expected:
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest \
+.venv/bin/python -m pytest \
   tests/test_entry_path_export_predictions.py \
   tests/test_entry_path_cqr.py \
   tests/test_entry_path_trade_filter.py \

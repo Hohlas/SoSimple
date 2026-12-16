@@ -41,7 +41,7 @@
 - `#.csv` contract: `SERVICE.mqh:122-220` (`INPUT_FILE_READ`) читает `#.csv` в `EXP[]`; `EXP[e].Mgc` (int) генерируется `MAGIC_GENERATOR()` (`SERVICE.mqh:95-100`). План не меняет формат `#.csv` и `INPUT_FILE_READ`; добавляет только конвенцию `rule_id == "mt5_rule_" + IntegerToString(Mgc)`.
 - Magic is int: `MAGIC_GENERATOR` возвращает `MathAbs(int(MagicLong))` (`SERVICE.mqh:99`). Не использовать `run_id` с `_` и спецсимволами внутри MQL5; конвенция `mt5_rule_<int>` детерминирована и тестируема.
 - Run environment: `./.venv/bin/python` для всех Python-вызовов (AGENTS.md).
-- Compile OS: Wine + xvfb-run на Linux, `WINEPREFIX=/home/hohla/.mt5`.
+- Compile OS: Wine + xvfb-run на Linux, `WINEPREFIX=~/.mt5`.
 
 ## File Structure
 
@@ -297,9 +297,9 @@ Expected: список вызовов. Каждый вызов вне `ML_TRADE`
 - [ ] **Step 3: Compile gate**
 
 ```bash
-xvfb-run -a wine /home/hohla/.mt5/drive_c/Program\ Files/MetaTrader\ 5/metaeditor5.exe \
-  /compile:"/home/hohla/.mt5/drive_c/Program Files/MetaTrader 5/MQL5/Experts/\$o\$imple.mq5" \
-  /log /inc:"/home/hohla/.mt5/drive_c/Program Files/MetaTrader 5/MQL5/Include"
+xvfb-run -a wine ~/.mt5/drive_c/Program\ Files/MetaTrader\ 5/metaeditor5.exe \
+  /compile:"~/.mt5/drive_c/Program Files/MetaTrader 5/MQL5/Experts/\$o\$imple.mq5" \
+  /log /inc:"~/.mt5/drive_c/Program Files/MetaTrader 5/MQL5/Include"
 ```
 
 Expected: `0 errors, 0 warnings` в `compile.log`.
@@ -375,9 +375,9 @@ git commit -m "feat(mt5): per-magic rule_id filter in MT5_FindEntrySignal"
 - [ ] **Step 3: Compile gate**
 
 ```bash
-xvfb-run -a wine /home/hohla/.mt5/drive_c/Program\ Files/MetaTrader\ 5/metaeditor5.exe \
-  /compile:"/home/hohla/.mt5/drive_c/Program Files/MetaTrader 5/MQL5/Experts/\$o\$imple.mq5" \
-  /log /inc:"/home/hohla/.mt5/drive_c/Program Files/MetaTrader 5/MQL5/Include"
+xvfb-run -a wine ~/.mt5/drive_c/Program\ Files/MetaTrader\ 5/metaeditor5.exe \
+  /compile:"~/.mt5/drive_c/Program Files/MetaTrader 5/MQL5/Experts/\$o\$imple.mq5" \
+  /log /inc:"~/.mt5/drive_c/Program Files/MetaTrader 5/MQL5/Include"
 ```
 
 Expected: `0 errors, 0 warnings`.
@@ -649,11 +649,11 @@ git commit -m "feat(mt5): (magic, rule_id) grouping in parse_mt5_execution_repor
 - [ ] **Step 1: Compile full Expert (methodology-aligned command)**
 
 ```bash
-WINEPREFIX=/home/hohla/.mt5 xvfb-run -a wine \
-  '/home/hohla/.mt5/drive_c/Program Files/MetaTrader 5/MetaEditor64.exe' \
-  /compile:'/home/hohla/git/SoSimple/MT/MQL5/Experts/$o$imple.mq5' \
-  /log:'/home/hohla/git/SoSimple/MT/MQL5/Experts/compile.log'
-grep -E "errors|warnings" /home/hohla/git/SoSimple/MT/MQL5/Experts/compile.log
+WINEPREFIX=~/.mt5 xvfb-run -a wine \
+  '~/.mt5/drive_c/Program Files/MetaTrader 5/MetaEditor64.exe' \
+  /compile:'MT/MQL5/Experts/$o$imple.mq5' \
+  /log:'MT/MQL5/Experts/compile.log'
+grep -E "errors|warnings" MT/MQL5/Experts/compile.log
 ```
 
 > **Важно:** не считать exit-код `wine` verdict-ом компиляции

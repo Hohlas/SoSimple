@@ -46,14 +46,14 @@
 ## Verification
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_quantile_fav_composition.py -q
-/home/hohla/git/SoSimple/.venv/bin/python -m ML.export_updn_active_predictions \
-  --output-dir /home/hohla/git/SoSimple/.worktrees/quantile-fav-composition/ML/reports/quantile_fav_composition/updn_active_source
-/home/hohla/git/SoSimple/.venv/bin/python -m ML.benchmark_quantile_fav_composition \
-  --rule-path /home/hohla/git/SoSimple/ML/reports/entry_path_v1_quantile_selected_rule.json \
-  --seed-dir /home/hohla/git/SoSimple/ML/reports/entry_path_v1_quantile_robustness/seed_007 \
-  --updn-active-dir /home/hohla/git/SoSimple/.worktrees/quantile-fav-composition/ML/reports/quantile_fav_composition/updn_active_source \
-  --output-dir /home/hohla/git/SoSimple/.worktrees/quantile-fav-composition/ML/reports/quantile_fav_composition
+.venv/bin/python -m pytest tests/test_benchmark_quantile_fav_composition.py -q
+.venv/bin/python -m ML.export_updn_active_predictions \
+  --output-dir ML/reports/quantile_fav_composition/updn_active_source
+.venv/bin/python -m ML.benchmark_quantile_fav_composition \
+  --rule-path ML/reports/entry_path_v1_quantile_selected_rule.json \
+  --seed-dir ML/reports/entry_path_v1_quantile_robustness/seed_007 \
+  --updn-active-dir ML/reports/quantile_fav_composition/updn_active_source \
+  --output-dir ML/reports/quantile_fav_composition
 ```
 
 Result:

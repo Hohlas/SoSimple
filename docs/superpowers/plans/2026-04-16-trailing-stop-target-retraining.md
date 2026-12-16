@@ -100,7 +100,7 @@ def test_label_trailing_stop_targets_adds_x2_x3_x5_columns():
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_trailing_stop_target_labels.py::test_label_trailing_stop_targets_adds_x2_x3_x5_columns -q
+.venv/bin/python -m pytest tests/test_trailing_stop_target_labels.py::test_label_trailing_stop_targets_adds_x2_x3_x5_columns -q
 ```
 
 Expected: FAIL with `AttributeError: module 'processing.label_signals' has no attribute 'label_trailing_stop_targets'`.
@@ -131,7 +131,7 @@ def test_simulate_trailing_stop_exit_buy_closes_on_retrace_from_best_high():
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_trailing_stop_target_labels.py::test_simulate_trailing_stop_exit_buy_closes_on_retrace_from_best_high -q
+.venv/bin/python -m pytest tests/test_trailing_stop_target_labels.py::test_simulate_trailing_stop_exit_buy_closes_on_retrace_from_best_high -q
 ```
 
 Expected: FAIL with `AttributeError`.
@@ -237,7 +237,7 @@ labeled_df = label_trailing_stop_targets(labeled_df)
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_trailing_stop_target_labels.py -q
+.venv/bin/python -m pytest tests/test_trailing_stop_target_labels.py -q
 ```
 
 Expected: PASS.
@@ -306,7 +306,7 @@ def test_build_trailing_stop_export_frame_adds_pred_columns():
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_trailing_stop_target_task.py::test_trailing_stop_task_constants_match_design -q
+.venv/bin/python -m pytest tests/test_trailing_stop_target_task.py::test_trailing_stop_task_constants_match_design -q
 ```
 
 Expected: FAIL with `ModuleNotFoundError: No module named 'ML.trailing_stop_target_task'`.
@@ -402,7 +402,7 @@ In `ML/evaluate_test.py` and `API/generate_signals.py`, add the same task import
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_trailing_stop_target_task.py -q
+.venv/bin/python -m pytest tests/test_trailing_stop_target_task.py -q
 ```
 
 Expected: PASS.
@@ -448,7 +448,7 @@ def test_pick_validation_winner_prefers_pf_then_lower_ulcer():
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_trailing_stop_target.py::test_pick_validation_winner_prefers_pf_then_lower_ulcer -q
+.venv/bin/python -m pytest tests/test_benchmark_trailing_stop_target.py::test_pick_validation_winner_prefers_pf_then_lower_ulcer -q
 ```
 
 Expected: FAIL with `ModuleNotFoundError`.
@@ -502,7 +502,7 @@ def test_pick_validation_winner_ignores_sub_pf_one_rows_when_any_pf_one_exists()
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_trailing_stop_target.py -q
+.venv/bin/python -m pytest tests/test_benchmark_trailing_stop_target.py -q
 ```
 
 Expected: PASS.
@@ -547,7 +547,7 @@ def test_default_matrix_covers_three_x_values_and_three_sequence_lengths():
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_run_trailing_stop_target_matrix.py::test_default_matrix_covers_three_x_values_and_three_sequence_lengths -q
+.venv/bin/python -m pytest tests/test_run_trailing_stop_target_matrix.py::test_default_matrix_covers_three_x_values_and_three_sequence_lengths -q
 ```
 
 Expected: FAIL with `ModuleNotFoundError`.
@@ -599,7 +599,7 @@ def run_single_config(*, target_column, seq_len, output_dir, epochs, patience, b
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_run_trailing_stop_target_matrix.py -q
+.venv/bin/python -m pytest tests/test_run_trailing_stop_target_matrix.py -q
 ```
 
 Expected: PASS.
@@ -622,7 +622,7 @@ git commit -m "ml: add trailing-stop target matrix runner"
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m processing.label_main
+.venv/bin/python -m processing.label_main
 ```
 
 Expected: regenerated `DATA/Nero_{train,validation,test}_labeled.csv` now contain `trail_48_pnl_atr_x2/x3/x5`.
@@ -632,7 +632,7 @@ Expected: regenerated `DATA/Nero_{train,validation,test}_labeled.csv` now contai
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest \
+.venv/bin/python -m pytest \
   tests/test_trailing_stop_target_labels.py \
   tests/test_trailing_stop_target_task.py \
   tests/test_benchmark_trailing_stop_target.py \
@@ -646,7 +646,7 @@ Expected: PASS.
 Run:
 
 ```bash
-MPLCONFIGDIR=/tmp/matplotlib /home/hohla/git/SoSimple/.venv/bin/python \
+MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python \
   -m ML.run_trailing_stop_target_matrix \
   --output-dir ML/reports/trailing_stop_target_matrix \
   --epochs 5 \
@@ -661,7 +661,7 @@ Expected: writes nine run directories and one `manifest.json`.
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python - <<'PY'
+.venv/bin/python - <<'PY'
 import json
 from pathlib import Path
 
@@ -710,7 +710,7 @@ Add entries for:
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest \
+.venv/bin/python -m pytest \
   tests/test_trailing_stop_target_labels.py \
   tests/test_trailing_stop_target_task.py \
   tests/test_benchmark_trailing_stop_target.py \

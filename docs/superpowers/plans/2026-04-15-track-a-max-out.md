@@ -105,7 +105,7 @@ def test_build_entry_path_feature_bank_adds_multi_window_columns():
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_entry_path_feature_bank.py::test_build_entry_path_feature_bank_adds_multi_window_columns -q
+.venv/bin/python -m pytest tests/test_entry_path_feature_bank.py::test_build_entry_path_feature_bank_adds_multi_window_columns -q
 ```
 
 Expected: fail with `ModuleNotFoundError` for `ML.entry_path_feature_bank`.
@@ -196,7 +196,7 @@ def build_entry_path_feature_bank(frame: pd.DataFrame) -> pd.DataFrame:
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_entry_path_feature_bank.py -q
+.venv/bin/python -m pytest tests/test_entry_path_feature_bank.py -q
 ```
 
 Expected: pass.
@@ -235,7 +235,7 @@ def test_entry_path_task_exposes_feature_bank_columns():
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_entry_path_task.py::test_entry_path_task_exposes_feature_bank_columns -q
+.venv/bin/python -m pytest tests/test_entry_path_task.py::test_entry_path_task_exposes_feature_bank_columns -q
 ```
 
 Expected: fail because the new feature names are not in `ENTRY_PATH_V1_FEATURE_COLUMNS`.
@@ -305,7 +305,7 @@ ENTRY_PATH_V1_FEATURE_COLUMNS = ENTRY_PATH_V1_BASE_FEATURE_COLUMNS + ENTRY_PATH_
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_entry_path_task.py::test_entry_path_task_exposes_feature_bank_columns -q
+.venv/bin/python -m pytest tests/test_entry_path_task.py::test_entry_path_task_exposes_feature_bank_columns -q
 ```
 
 Expected: pass.
@@ -348,7 +348,7 @@ def test_entry_path_dataset_uses_full_engineered_feature_width():
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_entry_path_task.py::test_entry_path_dataset_uses_full_engineered_feature_width -q
+.venv/bin/python -m pytest tests/test_entry_path_task.py::test_entry_path_dataset_uses_full_engineered_feature_width -q
 ```
 
 Expected: fail if any hard-coded engineered width assumptions remain.
@@ -382,7 +382,7 @@ engineered.shape[1] == len(ENTRY_PATH_V1_FEATURE_COLUMNS)
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_entry_path_task.py tests/test_entry_path_training.py -q
+.venv/bin/python -m pytest tests/test_entry_path_task.py tests/test_entry_path_training.py -q
 ```
 
 Expected: pass.
@@ -461,7 +461,7 @@ def test_main_passes_seq_len_to_train_model_for_entry_path(monkeypatch, tmp_path
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_entry_path_training.py::test_main_passes_seq_len_to_train_model_for_entry_path -q
+.venv/bin/python -m pytest tests/test_entry_path_training.py::test_main_passes_seq_len_to_train_model_for_entry_path -q
 ```
 
 Expected: fail only if entry-path CLI plumbing ignores `seq_len`.
@@ -496,7 +496,7 @@ test_loader = create_test_loader(
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_entry_path_training.py -q
+.venv/bin/python -m pytest tests/test_entry_path_training.py -q
 ```
 
 Expected: pass.
@@ -541,7 +541,7 @@ def test_entry_path_transformer_accepts_large_engineered_feature_dim():
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_entry_path_model.py::test_entry_path_transformer_accepts_large_engineered_feature_dim -q
+.venv/bin/python -m pytest tests/test_entry_path_model.py::test_entry_path_transformer_accepts_large_engineered_feature_dim -q
 ```
 
 Expected: fail if model still assumes the old engineered width or weak fusion block.
@@ -566,7 +566,7 @@ self.entry_path_projection = nn.Sequential(
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_entry_path_model.py -q
+.venv/bin/python -m pytest tests/test_entry_path_model.py -q
 ```
 
 Expected: pass.
@@ -625,7 +625,7 @@ def test_entry_path_dual_stream_transformer_returns_expected_shapes():
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_entry_path_dual_stream_transformer.py -q
+.venv/bin/python -m pytest tests/test_entry_path_dual_stream_transformer.py -q
 ```
 
 Expected: `ModuleNotFoundError`.
@@ -717,7 +717,7 @@ if model_name == 'entry_path_dual_stream':
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_entry_path_dual_stream_transformer.py -q
+.venv/bin/python -m pytest tests/test_entry_path_dual_stream_transformer.py -q
 ```
 
 Expected: pass.
@@ -762,7 +762,7 @@ def test_entry_path_transformer_supports_seq_len_100():
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_entry_path_model.py::test_entry_path_transformer_supports_seq_len_100 -q
+.venv/bin/python -m pytest tests/test_entry_path_model.py::test_entry_path_transformer_supports_seq_len_100 -q
 ```
 
 Expected: fail if positional encoding or fusion path still assumes shorter context.
@@ -782,7 +782,7 @@ and make sure no pooling logic assumes `20`.
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_entry_path_model.py -q
+.venv/bin/python -m pytest tests/test_entry_path_model.py -q
 ```
 
 Expected: pass.
@@ -804,7 +804,7 @@ git commit -m "entry_path: validate long-context transformer mode"
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m ML.train --model transformer --task entry_path_v1 --epochs 30 --seed 42 --seq-len 20
+.venv/bin/python -m ML.train --model transformer --task entry_path_v1 --epochs 30 --seed 42 --seq-len 20
 ```
 
 Expected: writes updated `ML/checkpoints/transformer_entry_path_v1_best.pt` and result JSON.
@@ -814,7 +814,7 @@ Expected: writes updated `ML/checkpoints/transformer_entry_path_v1_best.pt` and 
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m ML.train --model transformer --task entry_path_v1 --epochs 30 --seed 42 --seq-len 50
+.venv/bin/python -m ML.train --model transformer --task entry_path_v1 --epochs 30 --seed 42 --seq-len 50
 ```
 
 Expected: complete without shape/cache errors.
@@ -824,7 +824,7 @@ Expected: complete without shape/cache errors.
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m ML.train --model transformer --task entry_path_v1 --epochs 30 --seed 42 --seq-len 100
+.venv/bin/python -m ML.train --model transformer --task entry_path_v1 --epochs 30 --seed 42 --seq-len 100
 ```
 
 Expected: complete without shape/cache errors.
@@ -834,7 +834,7 @@ Expected: complete without shape/cache errors.
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m ML.train --model entry_path_dual_stream --task entry_path_v1 --epochs 30 --seed 42 --seq-len 50
+.venv/bin/python -m ML.train --model entry_path_dual_stream --task entry_path_v1 --epochs 30 --seed 42 --seq-len 50
 ```
 
 Expected: complete and produce checkpoint.
@@ -844,7 +844,7 @@ Expected: complete and produce checkpoint.
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m ML.train --model transformer --task entry_path_v1 --epochs 30 --seed 42 --seq-len 100 --model-kwargs '{"d_model":96,"dim_feedforward":192}'
+.venv/bin/python -m ML.train --model transformer --task entry_path_v1 --epochs 30 --seed 42 --seq-len 100 --model-kwargs '{"d_model":96,"dim_feedforward":192}'
 ```
 
 Expected: complete and produce checkpoint for the wider long-context variant.
@@ -876,7 +876,7 @@ git commit -m "entry_path: run bounded track a max-out matrix"
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m ML.evaluate_test --task entry_path_v1 --checkpoint ML/checkpoints/transformer_entry_path_v1_best.pt
+.venv/bin/python -m ML.evaluate_test --task entry_path_v1 --checkpoint ML/checkpoints/transformer_entry_path_v1_best.pt
 ```
 
 Expected: rewrites `ML/reports/evaluate_test_entry_path_v1.md`.
@@ -886,7 +886,7 @@ Expected: rewrites `ML/reports/evaluate_test_entry_path_v1.md`.
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m API.generate_signals --task entry_path_v1 --model transformer --research-out-prefix ML/reports/entry_path_v1
+.venv/bin/python -m API.generate_signals --task entry_path_v1 --model transformer --research-out-prefix ML/reports/entry_path_v1
 ```
 
 Expected: rewrites:
@@ -901,7 +901,7 @@ Run:
 ```bash
 rm -rf ML/reports/entry_path_v1_frequency_v2
 mkdir -p ML/reports/entry_path_v1_frequency_v2
-/home/hohla/git/SoSimple/.venv/bin/python -m ML.benchmark_entry_path_v2 \
+.venv/bin/python -m ML.benchmark_entry_path_v2 \
   --validation-csv ML/reports/entry_path_v1_validation_predictions.csv \
   --test-csv ML/reports/entry_path_v1_test_predictions.csv \
   --output-dir ML/reports/entry_path_v1_frequency_v2

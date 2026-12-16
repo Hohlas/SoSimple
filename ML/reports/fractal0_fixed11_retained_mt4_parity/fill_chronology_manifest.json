@@ -3,231 +3,231 @@
     "current_data_h1": {
       "exists": true,
       "mtime_utc": "2026-07-29T11:29:36",
-      "path": "/home/hohla/git/SoSimple/DATA/XAUUSD_H1_OHLC.csv",
+      "path": "DATA/XAUUSD_H1_OHLC.csv",
       "sha256": "affd627e55ad777cd763a4f5105420e38cefdf6e4ae94974f14c33509865029f",
       "size_bytes": 7569866
     },
     "hst_h1": {
       "exists": true,
       "mtime_utc": "2026-07-28T16:04:19",
-      "path": "/home/hohla/.mt4/drive_c/Program Files (x86)/MetaTrader 4/history/MetaQuotes-Demo/XAUUSD60.hst",
+      "path": "~/.mt4/drive_c/Program Files (x86)/MetaTrader 4/history/MetaQuotes-Demo/XAUUSD60.hst",
       "sha256": "b12c67871a97e39ca88c9c88d5a28b57664a2ad3ab212e5e2d35c3e5ff3b72b9",
       "size_bytes": 7720888
     },
     "hst_m1": {
       "exists": true,
       "mtime_utc": "2026-07-28T16:04:19",
-      "path": "/home/hohla/.mt4/drive_c/Program Files (x86)/MetaTrader 4/history/MetaQuotes-Demo/XAUUSD1.hst",
+      "path": "~/.mt4/drive_c/Program Files (x86)/MetaTrader 4/history/MetaQuotes-Demo/XAUUSD1.hst",
       "sha256": "2813ecf5da16ceec0e030e73c97aac750873a7a3c40a6aa4c9afb08c17bf9e8e",
       "size_bytes": 419808328
     },
     "hst_m5": {
       "exists": true,
       "mtime_utc": "2026-07-28T05:57:07",
-      "path": "/home/hohla/.mt4/drive_c/Program Files (x86)/MetaTrader 4/history/MetaQuotes-Demo/XAUUSD5.hst",
+      "path": "~/.mt4/drive_c/Program Files (x86)/MetaTrader 4/history/MetaQuotes-Demo/XAUUSD5.hst",
       "sha256": "6080a9605ec53f9d7789f50ecf84ac216b35671cbe3f2f92352e33248bff43b2",
       "size_bytes": 89091088
     },
     "labeled_locked_test": {
       "exists": true,
       "mtime_utc": "2026-07-02T11:27:20",
-      "path": "/home/hohla/git/SoSimple/DATA/Nero_XAUUSD_test_labeled.csv",
+      "path": "DATA/Nero_XAUUSD_test_labeled.csv",
       "sha256": "5beb70f29ee27caa2b20a8cd80376879b64179d4ef0e5197a29357b58483f535",
       "size_bytes": 183388722
     },
     "m5_csv": {
       "exists": true,
       "mtime_utc": "2026-07-29T12:28:44",
-      "path": "/home/hohla/git/SoSimple/MT/MQL4/Files/XAUUSD_M5_OHLC.csv",
+      "path": "MT/MQL4/Files/XAUUSD_M5_OHLC.csv",
       "sha256": "85e6bbc49bc7e4049810cfb4a3d603576b9cd7b363c7b2f52bc43b59ef8c9a9b",
       "size_bytes": 85878931
     },
     "mql4_ml_exits_fixed11_rule01.csv": {
       "exists": true,
       "mtime_utc": "2026-07-27T18:13:29",
-      "path": "/home/hohla/git/SoSimple/MT/MQL4/Files/ml_exits_fixed11_rule01.csv",
+      "path": "MT/MQL4/Files/ml_exits_fixed11_rule01.csv",
       "sha256": "4f95893961698399bca9406d742c088485cd044032efd4f9c2a3e869dd722569",
       "size_bytes": 38680
     },
     "mql4_ml_exits_fixed11_rule02.csv": {
       "exists": true,
       "mtime_utc": "2026-07-27T18:13:29",
-      "path": "/home/hohla/git/SoSimple/MT/MQL4/Files/ml_exits_fixed11_rule02.csv",
+      "path": "MT/MQL4/Files/ml_exits_fixed11_rule02.csv",
       "sha256": "a4210a4796ed4dd2649b51015b4bea7b57612175d9336f28e2caa9ae0524fe96",
       "size_bytes": 58094
     },
     "mql4_ml_exits_fixed11_rule03.csv": {
       "exists": true,
       "mtime_utc": "2026-07-27T18:13:29",
-      "path": "/home/hohla/git/SoSimple/MT/MQL4/Files/ml_exits_fixed11_rule03.csv",
+      "path": "MT/MQL4/Files/ml_exits_fixed11_rule03.csv",
       "sha256": "742bef29fe31114716cea7b909f8700c119b7502ce0cce8ddbbe10557c8ef994",
       "size_bytes": 22530
     },
     "mql4_ml_exits_fixed11_rule04.csv": {
       "exists": true,
       "mtime_utc": "2026-07-27T18:13:30",
-      "path": "/home/hohla/git/SoSimple/MT/MQL4/Files/ml_exits_fixed11_rule04.csv",
+      "path": "MT/MQL4/Files/ml_exits_fixed11_rule04.csv",
       "sha256": "a827dfaf310a0de39b51c1e0f34d7ac57cf147ce2f8efc2136d343b81afca181",
       "size_bytes": 73666
     },
     "mql4_ml_exits_fixed11_rule05.csv": {
       "exists": true,
       "mtime_utc": "2026-07-27T18:13:30",
-      "path": "/home/hohla/git/SoSimple/MT/MQL4/Files/ml_exits_fixed11_rule05.csv",
+      "path": "MT/MQL4/Files/ml_exits_fixed11_rule05.csv",
       "sha256": "683ffc650ea2ca7b73008241aa9f2c287dceb16fd4ab6fcde3fde923b3f9ecc8",
       "size_bytes": 7876
     },
     "mql4_ml_signals_fixed11_rule01.csv": {
       "exists": true,
       "mtime_utc": "2026-07-27T15:08:10",
-      "path": "/home/hohla/git/SoSimple/MT/MQL4/Files/ml_signals_fixed11_rule01.csv",
+      "path": "MT/MQL4/Files/ml_signals_fixed11_rule01.csv",
       "sha256": "e228d56bf2aa1ef594ab4ece7192e554e6cbb6c3eb00a17c42209e995a36b386",
       "size_bytes": 51049
     },
     "mql4_ml_signals_fixed11_rule02.csv": {
       "exists": true,
       "mtime_utc": "2026-07-27T15:08:10",
-      "path": "/home/hohla/git/SoSimple/MT/MQL4/Files/ml_signals_fixed11_rule02.csv",
+      "path": "MT/MQL4/Files/ml_signals_fixed11_rule02.csv",
       "sha256": "18c39ab3be1eda277e4b55f21aff0198d1cf7c108231db829a4fa711a72422da",
       "size_bytes": 76578
     },
     "mql4_ml_signals_fixed11_rule03.csv": {
       "exists": true,
       "mtime_utc": "2026-07-27T15:08:10",
-      "path": "/home/hohla/git/SoSimple/MT/MQL4/Files/ml_signals_fixed11_rule03.csv",
+      "path": "MT/MQL4/Files/ml_signals_fixed11_rule03.csv",
       "sha256": "bf97f95af39219dc187a84d5ff5d00aff8802a8c024ebc457ea885399472e343",
       "size_bytes": 29730
     },
     "mql4_ml_signals_fixed11_rule04.csv": {
       "exists": true,
       "mtime_utc": "2026-07-27T15:08:11",
-      "path": "/home/hohla/git/SoSimple/MT/MQL4/Files/ml_signals_fixed11_rule04.csv",
+      "path": "MT/MQL4/Files/ml_signals_fixed11_rule04.csv",
       "sha256": "5e840220637fcf0588cd860765a9bd9c4e85a0553215113d8baa3df79003d2e9",
       "size_bytes": 97107
     },
     "mql4_ml_signals_fixed11_rule05.csv": {
       "exists": true,
       "mtime_utc": "2026-07-27T15:08:11",
-      "path": "/home/hohla/git/SoSimple/MT/MQL4/Files/ml_signals_fixed11_rule05.csv",
+      "path": "MT/MQL4/Files/ml_signals_fixed11_rule05.csv",
       "sha256": "a13de1b1a31f420212798bb2b2d3653e02b054ab136bcfbfb99072a6241b0b9e",
       "size_bytes": 10415
     },
     "mt4_event_log": {
       "exists": true,
       "mtime_utc": "2026-07-28T16:04:46",
-      "path": "/home/hohla/git/SoSimple/MT/tester/files/ML_Trade_Events_SoSimple_1709200448.csv",
+      "path": "MT/tester/files/ML_Trade_Events_SoSimple_1709200448.csv",
       "sha256": "b0e017cdf6556935e914b609b8b0e0970ae9150e080572f88fe134661dac53b9",
       "size_bytes": 863405
     },
     "mt4_exported_h1": {
       "exists": true,
       "mtime_utc": "2026-07-29T11:29:36",
-      "path": "/home/hohla/git/SoSimple/MT/MQL4/Files/XAUUSD_H1_OHLC.csv",
+      "path": "MT/MQL4/Files/XAUUSD_H1_OHLC.csv",
       "sha256": "affd627e55ad777cd763a4f5105420e38cefdf6e4ae94974f14c33509865029f",
       "size_bytes": 7569866
     },
     "previous_python_h1": {
       "exists": true,
       "mtime_utc": "2026-07-01T08:21:59",
-      "path": "/home/hohla/git/SoSimple/DATA/XAUUSD_H1_OHLC_prev_20260701.csv",
+      "path": "DATA/XAUUSD_H1_OHLC_prev_20260701.csv",
       "sha256": "4bf7a23ab79f41824713fa881078d06fb84fd7c484b2840c3cdec0bfdfda5aff",
       "size_bytes": 7545493
     },
     "python_metadata": {
       "exists": true,
       "mtime_utc": "2026-07-24T14:27:44",
-      "path": "/home/hohla/git/SoSimple/ML/reports/fractal0_fixed11_rich_entry_locked_test.json",
+      "path": "ML/reports/fractal0_fixed11_rich_entry_locked_test.json",
       "sha256": "db737be2012a45aa251bbc7eb33a67c3ae062b5158c379d0e0bfc7d01b355e97",
       "size_bytes": 2496
     },
     "python_trades": {
       "exists": true,
       "mtime_utc": "2026-07-24T14:27:44",
-      "path": "/home/hohla/git/SoSimple/ML/reports/fractal0_fixed11_rich_entry_locked_test_trades.csv",
+      "path": "ML/reports/fractal0_fixed11_rich_entry_locked_test_trades.csv",
       "sha256": "5f73f3399968099a674b1e533be45c69a3f11e4e6c45521fea00148b6dd9b0b6",
       "size_bytes": 8480827
     },
     "source_artifact": {
       "exists": true,
       "mtime_utc": "2026-07-21T13:32:33",
-      "path": "/home/hohla/git/SoSimple/ML/reports/fractal0_stop_grid_m5.json",
+      "path": "ML/reports/fractal0_stop_grid_m5.json",
       "sha256": "20e6931a1b47d7d2fe3c5455e698d8bb3160bd570a418a35a0a0ea083358e0b6",
       "size_bytes": 53044
     },
     "source_rules_csv": {
       "exists": true,
       "mtime_utc": "2026-07-23T11:52:14",
-      "path": "/home/hohla/git/SoSimple/ML/reports/leaderboard_closure_audit_rules.csv",
+      "path": "ML/reports/leaderboard_closure_audit_rules.csv",
       "sha256": "d98c1194d954e20aaa7d7a132547a9ac52caf1c7073f5ce98997cda1ee3b808c",
       "size_bytes": 2267
     },
     "tester_ml_exits_fixed11_rule01.csv": {
       "exists": true,
       "mtime_utc": "2026-07-27T18:13:29",
-      "path": "/home/hohla/git/SoSimple/MT/tester/files/ml_exits_fixed11_rule01.csv",
+      "path": "MT/tester/files/ml_exits_fixed11_rule01.csv",
       "sha256": "4f95893961698399bca9406d742c088485cd044032efd4f9c2a3e869dd722569",
       "size_bytes": 38680
     },
     "tester_ml_exits_fixed11_rule02.csv": {
       "exists": true,
       "mtime_utc": "2026-07-27T18:13:29",
-      "path": "/home/hohla/git/SoSimple/MT/tester/files/ml_exits_fixed11_rule02.csv",
+      "path": "MT/tester/files/ml_exits_fixed11_rule02.csv",
       "sha256": "a4210a4796ed4dd2649b51015b4bea7b57612175d9336f28e2caa9ae0524fe96",
       "size_bytes": 58094
     },
     "tester_ml_exits_fixed11_rule03.csv": {
       "exists": true,
       "mtime_utc": "2026-07-27T18:13:29",
-      "path": "/home/hohla/git/SoSimple/MT/tester/files/ml_exits_fixed11_rule03.csv",
+      "path": "MT/tester/files/ml_exits_fixed11_rule03.csv",
       "sha256": "742bef29fe31114716cea7b909f8700c119b7502ce0cce8ddbbe10557c8ef994",
       "size_bytes": 22530
     },
     "tester_ml_exits_fixed11_rule04.csv": {
       "exists": true,
       "mtime_utc": "2026-07-27T18:13:30",
-      "path": "/home/hohla/git/SoSimple/MT/tester/files/ml_exits_fixed11_rule04.csv",
+      "path": "MT/tester/files/ml_exits_fixed11_rule04.csv",
       "sha256": "a827dfaf310a0de39b51c1e0f34d7ac57cf147ce2f8efc2136d343b81afca181",
       "size_bytes": 73666
     },
     "tester_ml_exits_fixed11_rule05.csv": {
       "exists": true,
       "mtime_utc": "2026-07-27T18:13:30",
-      "path": "/home/hohla/git/SoSimple/MT/tester/files/ml_exits_fixed11_rule05.csv",
+      "path": "MT/tester/files/ml_exits_fixed11_rule05.csv",
       "sha256": "683ffc650ea2ca7b73008241aa9f2c287dceb16fd4ab6fcde3fde923b3f9ecc8",
       "size_bytes": 7876
     },
     "tester_ml_signals_fixed11_rule01.csv": {
       "exists": true,
       "mtime_utc": "2026-07-27T15:08:10",
-      "path": "/home/hohla/git/SoSimple/MT/tester/files/ml_signals_fixed11_rule01.csv",
+      "path": "MT/tester/files/ml_signals_fixed11_rule01.csv",
       "sha256": "e228d56bf2aa1ef594ab4ece7192e554e6cbb6c3eb00a17c42209e995a36b386",
       "size_bytes": 51049
     },
     "tester_ml_signals_fixed11_rule02.csv": {
       "exists": true,
       "mtime_utc": "2026-07-27T15:08:10",
-      "path": "/home/hohla/git/SoSimple/MT/tester/files/ml_signals_fixed11_rule02.csv",
+      "path": "MT/tester/files/ml_signals_fixed11_rule02.csv",
       "sha256": "18c39ab3be1eda277e4b55f21aff0198d1cf7c108231db829a4fa711a72422da",
       "size_bytes": 76578
     },
     "tester_ml_signals_fixed11_rule03.csv": {
       "exists": true,
       "mtime_utc": "2026-07-27T15:08:10",
-      "path": "/home/hohla/git/SoSimple/MT/tester/files/ml_signals_fixed11_rule03.csv",
+      "path": "MT/tester/files/ml_signals_fixed11_rule03.csv",
       "sha256": "bf97f95af39219dc187a84d5ff5d00aff8802a8c024ebc457ea885399472e343",
       "size_bytes": 29730
     },
     "tester_ml_signals_fixed11_rule04.csv": {
       "exists": true,
       "mtime_utc": "2026-07-27T15:08:11",
-      "path": "/home/hohla/git/SoSimple/MT/tester/files/ml_signals_fixed11_rule04.csv",
+      "path": "MT/tester/files/ml_signals_fixed11_rule04.csv",
       "sha256": "5e840220637fcf0588cd860765a9bd9c4e85a0553215113d8baa3df79003d2e9",
       "size_bytes": 97107
     },
     "tester_ml_signals_fixed11_rule05.csv": {
       "exists": true,
       "mtime_utc": "2026-07-27T15:08:11",
-      "path": "/home/hohla/git/SoSimple/MT/tester/files/ml_signals_fixed11_rule05.csv",
+      "path": "MT/tester/files/ml_signals_fixed11_rule05.csv",
       "sha256": "a13de1b1a31f420212798bb2b2d3653e02b054ab136bcfbfb99072a6241b0b9e",
       "size_bytes": 10415
     }

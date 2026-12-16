@@ -8,7 +8,7 @@
 
 **Tech Stack:** Python 3.11+, pandas, NumPy, scikit-learn (`KMeans`, `DecisionTreeClassifier`), pytest, existing signal/OHLC CSV pipeline
 
-**Repo note:** This plan intentionally omits `git commit` steps because [AGENTS.md](/home/hohla/git/SoSimple/AGENTS.md) allows commits only on explicit user request or during explicit stage-closing work.
+**Repo note:** This plan intentionally omits `git commit` steps because [AGENTS.md](../../../AGENTS.md) allows commits only on explicit user request or during explicit stage-closing work.
 
 ---
 

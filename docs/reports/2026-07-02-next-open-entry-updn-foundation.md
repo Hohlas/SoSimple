@@ -40,8 +40,8 @@
 
 - `./.venv/bin/python -m pytest tests/test_next_open_entry_updn_foundation.py -q`
 - Полный прогон runner завершён и записал:
-  - [next_open_entry_updn_foundation.json](/home/hohla/git/SoSimple/ML/reports/next_open_entry_updn_foundation.json)
-  - [next_open_entry_updn_rows.csv](/home/hohla/git/SoSimple/ML/reports/next_open_entry_updn_rows.csv)
+  - [next_open_entry_updn_foundation.json](../../ML/reports/next_open_entry_updn_foundation.json)
+  - [next_open_entry_updn_rows.csv](../../ML/reports/next_open_entry_updn_rows.csv)
 - `Rows CSV` сохранён с разделителем `;`.
 
 ## Results

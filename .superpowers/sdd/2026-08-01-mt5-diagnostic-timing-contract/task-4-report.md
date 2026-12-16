@@ -20,7 +20,7 @@
 
 ## Compile Attempt
 - Command run exactly as required:
-  - `WINEPREFIX=/home/hohla/.mt5 xvfb-run -a wine '/home/hohla/.mt5/drive_c/Program Files/MetaTrader 5/MetaEditor64.exe' /compile:'/home/hohla/git/SoSimple/MT/MQL5/Experts/$o$imple.mq5' /log:'/tmp/sosimple_mt5_compile.log'`
+  - `WINEPREFIX=~/.mt5 xvfb-run -a wine '~/.mt5/drive_c/Program Files/MetaTrader 5/MetaEditor64.exe' /compile:'MT/MQL5/Experts/$o$imple.mq5' /log:'/tmp/sosimple_mt5_compile.log'`
 - Runtime behavior:
   - initial sandbox run failed with `Bad system call (core dumped)`;
   - escalated rerun produced Wine/Xvfb shutdown noise and exit code `1`;

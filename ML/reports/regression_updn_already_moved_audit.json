@@ -975,5 +975,5 @@
       }
     }
   },
-  "row_artifact": "/home/hohla/git/SoSimple/ML/reports/regression_updn_already_moved_audit_rows.csv"
+  "row_artifact": "ML/reports/regression_updn_already_moved_audit_rows.csv"
 }

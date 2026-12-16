@@ -155,7 +155,7 @@ def test_decide_hold12_gate_rejects_pf_collapse():
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_quantile_early_timeout.py -q
+.venv/bin/python -m pytest tests/test_benchmark_quantile_early_timeout.py -q
 ```
 
 Expected: `ModuleNotFoundError: No module named 'ML.benchmark_quantile_early_timeout'`.
@@ -248,7 +248,7 @@ def decide_hold12_gate(
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_quantile_early_timeout.py -q
+.venv/bin/python -m pytest tests/test_benchmark_quantile_early_timeout.py -q
 ```
 
 Expected: `4 passed`.
@@ -319,7 +319,7 @@ def test_select_quantile_trades_uses_baseline_and_lb_rule():
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_quantile_early_timeout.py::test_select_quantile_trades_uses_baseline_and_lb_rule -q
+.venv/bin/python -m pytest tests/test_benchmark_quantile_early_timeout.py::test_select_quantile_trades_uses_baseline_and_lb_rule -q
 ```
 
 Expected: import failure for `select_quantile_trades`.
@@ -378,7 +378,7 @@ def select_quantile_trades(
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_quantile_early_timeout.py -q
+.venv/bin/python -m pytest tests/test_benchmark_quantile_early_timeout.py -q
 ```
 
 Expected: all tests pass.
@@ -450,7 +450,7 @@ def test_evaluate_split_compares_hold12_and_hold24():
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_quantile_early_timeout.py::test_evaluate_split_compares_hold12_and_hold24 -q
+.venv/bin/python -m pytest tests/test_benchmark_quantile_early_timeout.py::test_evaluate_split_compares_hold12_and_hold24 -q
 ```
 
 Expected: import failure for `evaluate_split`.
@@ -515,7 +515,7 @@ def evaluate_split(frame: pd.DataFrame, split: str, min_year_trades: int = 3) ->
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_quantile_early_timeout.py -q
+.venv/bin/python -m pytest tests/test_benchmark_quantile_early_timeout.py -q
 ```
 
 Expected: all tests pass.
@@ -613,7 +613,7 @@ def test_main_writes_summary_files(tmp_path: Path):
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_quantile_early_timeout.py::test_main_writes_summary_files -q
+.venv/bin/python -m pytest tests/test_benchmark_quantile_early_timeout.py::test_main_writes_summary_files -q
 ```
 
 Expected: import failure for `main`.
@@ -745,7 +745,7 @@ if __name__ == "__main__":
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_quantile_early_timeout.py -q
+.venv/bin/python -m pytest tests/test_benchmark_quantile_early_timeout.py -q
 ```
 
 Expected: all tests pass.
@@ -755,7 +755,7 @@ Expected: all tests pass.
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m ML.benchmark_quantile_early_timeout \
+.venv/bin/python -m ML.benchmark_quantile_early_timeout \
   --validation-predictions ML/reports/entry_path_v1_quantile_robustness/seed_007/entry_path_v1_quantile_validation_predictions.csv \
   --test-predictions ML/reports/entry_path_v1_quantile_robustness/seed_007/entry_path_v1_quantile_test_predictions.csv \
   --baseline-validation-predictions ML/reports/entry_path_v1_validation_predictions.csv \
@@ -811,7 +811,7 @@ def test_summarize_seed_results_builds_seed_table_and_gate_values():
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_quantile_early_timeout.py::test_summarize_seed_results_builds_seed_table_and_gate_values -q
+.venv/bin/python -m pytest tests/test_benchmark_quantile_early_timeout.py::test_summarize_seed_results_builds_seed_table_and_gate_values -q
 ```
 
 Expected: import failure for `summarize_seed_results`.
@@ -900,7 +900,7 @@ run_benchmark(
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_quantile_early_timeout.py -q
+.venv/bin/python -m pytest tests/test_benchmark_quantile_early_timeout.py -q
 ```
 
 Expected: all tests pass.
@@ -910,7 +910,7 @@ Expected: all tests pass.
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m ML.benchmark_quantile_early_timeout \
+.venv/bin/python -m ML.benchmark_quantile_early_timeout \
   --validation-predictions ML/reports/entry_path_v1_quantile_robustness/seed_007/entry_path_v1_quantile_validation_predictions.csv \
   --test-predictions ML/reports/entry_path_v1_quantile_robustness/seed_007/entry_path_v1_quantile_test_predictions.csv \
   --baseline-validation-predictions ML/reports/entry_path_v1_validation_predictions.csv \
@@ -1096,7 +1096,7 @@ Update:
 Use `.codex/skills/wiki/SKILL.md` and run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python wiki/wiki.py generate
+.venv/bin/python wiki/wiki.py generate
 ```
 
 Expected:
@@ -1111,8 +1111,8 @@ Expected:
 Run:
 
 ```bash
-/home/hohla/git/SoSimple/.venv/bin/python -m pytest tests/test_benchmark_quantile_early_timeout.py -q
-/home/hohla/git/SoSimple/.venv/bin/python wiki/wiki.py verify
+.venv/bin/python -m pytest tests/test_benchmark_quantile_early_timeout.py -q
+.venv/bin/python wiki/wiki.py verify
 ```
 
 Expected:

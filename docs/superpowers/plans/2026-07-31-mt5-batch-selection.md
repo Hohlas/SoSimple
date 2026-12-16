@@ -372,9 +372,9 @@ Experts в runtime — hardlink на `MT/MQL5/Experts/` (один файл).
 #### Компиляция (docs/methodology/13b-mt5-execution-parity.md:126)
 
 ```bash
-WINEPREFIX=/home/hohla/.mt5 xvfb-run -a wine \
-  '/home/hohla/.mt5/drive_c/Program Files/MetaTrader 5/MetaEditor64.exe' \
-  /compile:'/home/hohla/git/SoSimple/MT/MQL5/Experts/$o$imple.mq5' \
+WINEPREFIX=~/.mt5 xvfb-run -a wine \
+  '~/.mt5/drive_c/Program Files/MetaTrader 5/MetaEditor64.exe' \
+  /compile:'MT/MQL5/Experts/$o$imple.mq5' \
   /log:'/tmp/sosimple_mt5_compile.log'
 
 # Проверка:
@@ -519,4 +519,4 @@ run_id = f"{row['profile']}_{row['model_key']}_{int(row['horizon'])}h_thr{row['t
 - Python: `./.venv/bin/python` (виртуальное окружение в корне repo)
 - Тесты: `./.venv/bin/python -m pytest tests/test_mt5_signal_executor_schema.py tests/test_parse_mt5_execution_report.py -q`
 - Wine: 9.0, xvfb-run для headless
-- Рабочая директория: `/home/hohla/git/SoSimple`
+- Рабочая директория: `~/git/SoSimple`

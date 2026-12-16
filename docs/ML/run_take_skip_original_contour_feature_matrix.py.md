@@ -75,7 +75,7 @@ ML/reports/take_skip_original_contour_feature_matrix/<feature_mode>_seq<seq_len>
 Сначала нужно проверить только `original_baseline_seq50`:
 
 ```bash
-PYTHONUNBUFFERED=1 MPLCONFIGDIR=/tmp/matplotlib /home/hohla/git/SoSimple/.venv/bin/python \
+PYTHONUNBUFFERED=1 MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python \
   -m ML.run_take_skip_original_contour_feature_matrix \
   --output-dir ML/reports/take_skip_original_contour_feature_matrix_control \
   --feature-modes original_baseline \
@@ -97,7 +97,7 @@ PYTHONUNBUFFERED=1 MPLCONFIGDIR=/tmp/matplotlib /home/hohla/git/SoSimple/.venv/b
 ## Полная матрица
 
 ```bash
-PYTHONUNBUFFERED=1 MPLCONFIGDIR=/tmp/matplotlib /home/hohla/git/SoSimple/.venv/bin/python \
+PYTHONUNBUFFERED=1 MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python \
   -m ML.run_take_skip_original_contour_feature_matrix \
   --output-dir ML/reports/take_skip_original_contour_feature_matrix \
   --feature-modes original_baseline original_plus_path original_plus_geometry_path \
@@ -119,7 +119,7 @@ PYTHONUNBUFFERED=1 MPLCONFIGDIR=/tmp/matplotlib /home/hohla/git/SoSimple/.venv/b
 Проверка старой take/skip идеи без future-derived row-признаков:
 
 ```bash
-PYTHONUNBUFFERED=1 MPLCONFIGDIR=/tmp/matplotlib /home/hohla/git/SoSimple/.venv/bin/python \
+PYTHONUNBUFFERED=1 MPLCONFIGDIR=/tmp/matplotlib .venv/bin/python \
   -m ML.run_take_skip_original_contour_feature_matrix \
   --output-dir ML/reports/take_skip_live_safe_baseline \
   --feature-modes live_safe_baseline \

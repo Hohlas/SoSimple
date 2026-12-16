@@ -21,7 +21,7 @@
 - current H1 OHLC source: `DATA/XAUUSD_H1_OHLC.csv`;
 - M5 execution OHLC: `MT/MQL4/Files/XAUUSD_M5_OHLC.csv`;
 - current MT4-exported H1 OHLC: `MT/MQL4/Files/XAUUSD_H1_OHLC.csv`;
-- MT4 tester history checked from `/home/hohla/.mt4/drive_c/Program Files (x86)/MetaTrader 4/history/MetaQuotes-Demo/XAUUSD60.hst`,
+- MT4 tester history checked from `~/.mt4/drive_c/Program Files (x86)/MetaTrader 4/history/MetaQuotes-Demo/XAUUSD60.hst`,
   `XAUUSD5.hst`, `XAUUSD1.hst`;
 - inspected runner: `ML/baseline/benchmark_fractal0_entry_exit_grid.py`.
 
@@ -176,7 +176,7 @@ OPEN_FAILED=404
 
 Сравнение старого locked-test H1 source
 `DATA/XAUUSD_H1_OHLC_prev_20260701.csv` с текущим MT4 history file
-`/home/hohla/.mt4/drive_c/Program Files (x86)/MetaTrader 4/history/MetaQuotes-Demo/XAUUSD60.hst`
+`~/.mt4/drive_c/Program Files (x86)/MetaTrader 4/history/MetaQuotes-Demo/XAUUSD60.hst`
 через `reconcile_fill_chronology.py` показало:
 
 ```text
