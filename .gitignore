@@ -354,3 +354,15 @@ GRAPH_TREE.html
 
 # LibreOffice lock-файлы (артефакт открытия CSV в редакторе)
 .~lock.*#
+
+# Крупные генерируемые ML-артефакты не версионируются:
+# веса, производные матрицы признаков, EDA-графики и исполненные ноутбуки.
+# Большие выгрузки отчётов (JSON/CSV на десятки МБ) тоже не коммитить —
+# в репозитории остаются их текстовые сводки в docs/reports/ и wiki/.
+ML/checkpoints/*.pt
+ML/reports/**/*.pt
+ML/reports/**/*.npz
+statistics/plots/
+statistics/EDA_files/
+statistics/reports/EDA_report_files/
+statistics/reports/EDA_executed.ipynb
