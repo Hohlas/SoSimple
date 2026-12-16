@@ -1,5 +1,5 @@
 # REPO Integrity Map — SoSimple
-> Auto-generated 2026-12-16 17:01 UTC · git `87ae3a5a`
+> Auto-generated 2026-12-16 17:11 UTC · git `d3eda42d`
 > Refresh: `python wiki/wiki.py generate`  ·  Verify: `python wiki/wiki.py verify`
 
 ## Agent Access Protocol
@@ -9,7 +9,7 @@
 3. Navigate via paths in the tables; use `wiki/research/` and `wiki/concepts/` for synthesized knowledge.
 4. After modifying significant files, run `generate` and commit `REPO_integrity.md`.
 
-**Tracked**: 1466 files  ·  **Commit**: `87ae3a5a`  ·  **Generated**: 2026-12-16 17:01 UTC
+**Tracked**: 1465 files  ·  **Commit**: `d3eda42d`  ·  **Generated**: 2026-12-16 17:11 UTC
 
 ## Root Docs
 
@@ -1247,7 +1247,6 @@
 | [statistics/feature_catalog.json](../statistics/feature_catalog.json) |  |  | 2026-12-16 | 70KB | `bb41c2d1` |
 | [statistics/mi_upper_bound.py](../statistics/mi_upper_bound.py) | KSG-оценка MI (bits) между live-safe признаками и таргетами t+1; диагностический потолок R² | ✅ | 2026-12-16 | 9KB | `943faec9` |
 | [statistics/nero_features_metadata.json](../statistics/nero_features_metadata.json) |  |  | 2026-12-16 | 6KB | `fc79c23a` |
-| [statistics/reports/EDA_executed.ipynb](../statistics/reports/EDA_executed.ipynb) |  |  | 2026-12-16 | 3MB | `--------` |
 | [statistics/reports/EDA_report.md](../statistics/reports/EDA_report.md) |  |  | 2026-12-16 | 59KB | `01e9ac82` |
 | [statistics/run_mi_upper_bound.py](../statistics/run_mi_upper_bound.py) | Runner MI: split'ы, per-feature, группы, rolling, графики | ✅ | 2026-12-16 | 10KB | `15de412a` |
 | [statistics/signal_tracer.py](../statistics/signal_tracer.py) | Trade-level reconciliation: ML vs MT4 | ✅ | 2026-12-16 | 49KB | `0088ddc3` |
