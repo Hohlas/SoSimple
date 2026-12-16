@@ -1,5 +1,5 @@
 # REPO Integrity Map — SoSimple
-> Auto-generated 2026-12-16 17:43 UTC · git `9f6ffc61`
+> Auto-generated 2026-12-16 18:14 UTC · git `0b516d08`
 > Refresh: `python wiki/wiki.py generate`  ·  Verify: `python wiki/wiki.py verify`
 
 ## Agent Access Protocol
@@ -9,14 +9,14 @@
 3. Navigate via paths in the tables; use `wiki/research/` and `wiki/concepts/` for synthesized knowledge.
 4. After modifying significant files, run `generate` and commit `REPO_integrity.md`.
 
-**Tracked**: 1466 files  ·  **Commit**: `9f6ffc61`  ·  **Generated**: 2026-12-16 17:43 UTC
+**Tracked**: 1466 files  ·  **Commit**: `0b516d08`  ·  **Generated**: 2026-12-16 18:14 UTC
 
 ## Root Docs
 
 | Path | Description | Modified | Size | Hash |
 |------|-------------|----------|------|------|
 | [AGENTS.md](../AGENTS.md) |  | 2026-12-16 | 10KB | `8b0976f5` |
-| [CHANGELOG.md](../CHANGELOG.md) |  | 2026-12-16 | 182KB | `a73c36e5` |
+| [CHANGELOG.md](../CHANGELOG.md) |  | 2026-12-16 | 182KB | `c8a0be84` |
 | [CLAUDE.md](../CLAUDE.md) |  | 2026-12-16 | 288B | `9c4cf5c6` |
 | [CONTEXT_HANDOFF.md](../CONTEXT_HANDOFF.md) |  | 2026-12-16 | 6KB | `31daf382` |
 | [MODULE_INDEX.md](../MODULE_INDEX.md) |  | 2026-12-16 | 61KB | `556002f9` |
@@ -28,7 +28,7 @@
 |------|-------------|----------|------|------|
 | [docs/API/api_server.py.md](../docs/API/api_server.py.md) | Документация экспериментального REST API inference-пути | 2026-12-16 | 1KB | `c7573738` |
 | [docs/API/telemetry_signal_watcher.py.md](../docs/API/telemetry_signal_watcher.py.md) |  | 2026-12-16 | 20KB | `bb5a5097` |
-| [docs/ARTIFACTS.md](../docs/ARTIFACTS.md) |  | 2026-12-16 | 2KB | `61b030a3` |
+| [docs/ARTIFACTS.md](../docs/ARTIFACTS.md) |  | 2026-12-16 | 2KB | `565f9e0d` |
 | [docs/DATA_FLOW.md](../docs/DATA_FLOW.md) | Поток данных + навигация по этапам | 2026-12-16 | 26KB | `e29295c8` |
 | [docs/ML/analyze_stage6_2_range_w1_postmortem.py.md](../docs/ML/analyze_stage6_2_range_w1_postmortem.py.md) |  | 2026-12-16 | 1KB | `24414c2c` |
 | [docs/ML/audit_fractal0_fixed11_candidate.py.md](../docs/ML/audit_fractal0_fixed11_candidate.py.md) |  | 2026-12-16 | 2KB | `97f60ae2` |
